@@ -1,6 +1,7 @@
 import React, { useEffect, useRef } from "react";
 import L from "leaflet";
 import "leaflet/dist/leaflet.css";
+import { apiUrl } from "../config/api";
 
 /**
  * Spatial map of verified independent validation points from validation_points_v3 (1).csv
@@ -25,7 +26,7 @@ export default function ValidationMap({ boundary, points = [], filterMode = "all
       attribution: "&copy; OpenStreetMap contributors",
       maxZoom: 18,
     }).addTo(map);
-    L.tileLayer("/api/tiles/landcover/{z}/{x}/{y}.png", {
+    L.tileLayer(apiUrl("/api/tiles/landcover/{z}/{x}/{y}.png"), {
       opacity: 0.42,
       maxZoom: 16,
       zIndex: 100,

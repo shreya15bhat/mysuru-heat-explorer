@@ -1,6 +1,7 @@
 import React, { useEffect, useRef } from "react";
 import L from "leaflet";
 import "leaflet/dist/leaflet.css";
+import { apiUrl } from "../config/api";
 
 /**
  * Seamless dark satellite & Landsat 8/9 LST visual of the verified Mysuru study area.
@@ -49,7 +50,7 @@ export default function StudyAreaVisual({ boundary }) {
       }
     ).addTo(map);
 
-    L.tileLayer("/api/tiles/lst/{z}/{x}/{y}.png", {
+    L.tileLayer(apiUrl("/api/tiles/lst/{z}/{x}/{y}.png"), {
       maxZoom: 15,
       opacity: 0.96,
       zIndex: 100,

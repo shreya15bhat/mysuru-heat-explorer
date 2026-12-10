@@ -4,6 +4,7 @@ import { Columns, Flame, Layers, MapPin, X } from "lucide-react";
 import HeatMap from "../components/HeatMap";
 import LayerSelectorModal from "../components/LayerSelectorModal";
 import { useProjectData } from "../context/DataContext";
+import { apiUrl } from "../config/api";
 
 export default function MapExplorerPage() {
   const navigate = useNavigate();
@@ -15,7 +16,7 @@ export default function MapExplorerPage() {
 
   const handleSelectLocation = async (lat, lon) => {
     try {
-      const resp = await fetch(`/api/pixel?lat=${lat}&lon=${lon}`);
+      const resp = await fetch(apiUrl(`/api/pixel?lat=${lat}&lon=${lon}`));
       if (!resp.ok) return;
       const data = await resp.json();
       setPointA(data);
@@ -128,7 +129,7 @@ export default function MapExplorerPage() {
                 <button
                   type="button"
                   onClick={async () => {
-                    const resp = await fetch("/api/reports/area.pdf", {
+                    const resp = await fetch(apiUrl("/api/reports/area.pdf"), {
                       method: "POST",
                       headers: { "Content-Type": "application/json" },
                       body: JSON.stringify(polygonState.stats),

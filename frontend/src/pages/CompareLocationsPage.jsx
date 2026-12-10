@@ -13,6 +13,7 @@ import {
 } from "recharts";
 import HeatMap from "../components/HeatMap";
 import { useProjectData } from "../context/DataContext";
+import { apiUrl } from "../config/api";
 
 const TOOLTIP_STYLE = {
   backgroundColor: "#291C17",
@@ -91,7 +92,7 @@ function LocationSearchCard({
       setSearching(true);
       setNotice(null);
       try {
-        const resp = await fetch(`/api/geocode?q=${encodeURIComponent(trimmed)}&fast=1`, {
+        const resp = await fetch(apiUrl(`/api/geocode?q=${encodeURIComponent(trimmed)}&fast=1`), {
           signal: controller.signal,
         });
         if (!resp.ok) return;
@@ -143,9 +144,9 @@ function LocationSearchCard({
       setSearching(true);
       try {
         const resp = await fetch(
-          `/api/geocode/resolve?magic_key=${encodeURIComponent(resolved.magicKey)}&text=${encodeURIComponent(
+          apiUrl(`/api/geocode/resolve?magic_key=${encodeURIComponent(resolved.magicKey)}&text=${encodeURIComponent(
             resolved.rawText || resolved.name
-          )}`
+          )}`)
         );
         if (resp.ok) {
           const json = await resp.json();
@@ -187,7 +188,7 @@ function LocationSearchCard({
     setSearching(true);
     setNotice(null);
     try {
-      const resp = await fetch(`/api/geocode?q=${encodeURIComponent(trimmed)}`);
+      const resp = await fetch(apiUrl(`/api/geocode?q=${encodeURIComponent(trimmed)}`));
       if (!resp.ok) return;
       const json = await resp.json();
       const items = json.results || [];
@@ -417,7 +418,7 @@ export default function CompareLocationsPage() {
       setFocusView({ lat, lon, zoom: 13, sourceId: `ext-${Date.now()}` });
     }
     try {
-      const resp = await fetch(`/api/pixel?lat=${lat}&lon=${lon}`);
+      const resp = await fetch(apiUrl(`/api/pixel?lat=${lat}&lon=${lon}`));
       if (!resp.ok) throw new Error(`API error (${resp.status})`);
       const data = await resp.json();
       if (opts.preferredName && !data.area_name) {

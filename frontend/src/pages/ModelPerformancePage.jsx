@@ -23,6 +23,7 @@ import {
   YAxis,
 } from "recharts";
 import DownloadControls from "../components/DownloadControls";
+import { apiUrl } from "../config/api";
 import ValidationMap from "../components/ValidationMap";
 import { useProjectData } from "../context/DataContext";
 
@@ -205,7 +206,7 @@ export default function ModelPerformancePage() {
   const [mapFilter, setMapFilter] = useState("all");
 
   useEffect(() => {
-    fetch("/api/validation-points")
+    fetch(apiUrl("/api/validation-points"))
       .then((r) => (r.ok ? r.json() : null))
       .then((d) => {
         if (d?.points) setValPoints(d.points);
@@ -483,7 +484,7 @@ export default function ModelPerformancePage() {
             title="Feature Importance"
             right={
               <a
-                href="/api/charts/feature_importance.png"
+                href={apiUrl("/api/charts/feature_importance.png")}
                 download
                 className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg panel-alt hover:border-[#E4A46B] text-xs font-semibold text-[#E4A46B]"
               >

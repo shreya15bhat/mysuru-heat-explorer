@@ -1,4 +1,5 @@
 import React, { createContext, useContext, useEffect, useState } from "react";
+import { apiUrl } from "../config/api";
 
 const DataContext = createContext(null);
 
@@ -36,10 +37,10 @@ export function DataProvider({ children }) {
     setDownloadsError(null);
     try {
       const [sumRes, bndRes, znRes, dlRes] = await Promise.all([
-        fetchWithRetry("/api/summary"),
-        fetchWithRetry("/api/boundary"),
-        fetchWithRetry("/api/zones"),
-        fetchWithRetry("/api/downloads/list"),
+        fetchWithRetry(apiUrl("/api/summary")),
+        fetchWithRetry(apiUrl("/api/boundary")),
+        fetchWithRetry(apiUrl("/api/zones")),
+        fetchWithRetry(apiUrl("/api/downloads/list")),
       ]);
       if (!sumRes.ok) throw new Error(`API error (${sumRes.status})`);
       const sumJson = await sumRes.json();

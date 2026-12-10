@@ -13,6 +13,7 @@ import {
 import DownloadControls from "../components/DownloadControls";
 import HeatMap from "../components/HeatMap";
 import { useProjectData } from "../context/DataContext";
+import { apiUrl } from "../config/api";
 
 const TOOLTIP_STYLE = {
   backgroundColor: "#291C17",
@@ -42,7 +43,7 @@ export default function HotspotAnalysisPage() {
   const selectReqRef = useRef(0);
 
   useEffect(() => {
-    fetch("/api/hotspot-context")
+    fetch(apiUrl("/api/hotspot-context"))
       .then((r) => (r.ok ? r.json() : null))
       .then((d) => {
         if (d) setAreaContext(d);
@@ -53,7 +54,7 @@ export default function HotspotAnalysisPage() {
   const handleSelectLocation = async (lat, lon) => {
     const reqId = ++selectReqRef.current;
     try {
-      const resp = await fetch(`/api/pixel?lat=${lat}&lon=${lon}`);
+      const resp = await fetch(apiUrl(`/api/pixel?lat=${lat}&lon=${lon}`));
       if (!resp.ok) return;
       const data = await resp.json();
       if (reqId === selectReqRef.current) {
@@ -69,7 +70,7 @@ export default function HotspotAnalysisPage() {
     setLoadingStats(true);
     const val = mode === "threshold" ? thresholdVal : percentileVal;
     const timer = setTimeout(() => {
-      fetch(`/api/hotspots?mode=${mode}&value=${encodeURIComponent(val)}`)
+      fetch(apiUrl(`/api/hotspots?mode=${mode}&value=${encodeURIComponent(val)}`))
         .then((r) => (r.ok ? r.json() : null))
         .then((d) => {
           if (!cancelled && d) setHotspotStats(d);
@@ -116,7 +117,7 @@ export default function HotspotAnalysisPage() {
         "Max Hotspot LST (°C)": hotspotStats.hotspot_max_lst_c ?? "Data not available",
         "Hotspot Pixels (30 m)": hotspotStats.hotspot_pixels,
       };
-      const resp = await fetch("/api/reports/area.pdf", {
+      const resp = await fetch(apiUrl("/api/reports/area.pdf"), {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(payload),

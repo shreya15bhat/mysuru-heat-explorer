@@ -18,6 +18,7 @@ import {
   AlertTriangle,
 } from "lucide-react";
 import MapLegend from "./MapLegend";
+import { apiUrl } from "../config/api";
 
 function haversineMeters(a, b) {
   const R = 6371000;
@@ -170,7 +171,7 @@ export default function HeatMap({
       if (onPolyRef.current) {
         onPolyRef.current({ loading: true });
         try {
-          const resp = await fetch("/api/polygon-stats", {
+          const resp = await fetch(apiUrl("/api/polygon-stats"), {
             method: "POST",
             headers: { "Content-Type": "application/json" },
             body: JSON.stringify({ geometry: gj.geometry }),
@@ -311,7 +312,7 @@ export default function HeatMap({
 
     const makeTile = (layerName, zIdx) => {
       let errCount = 0;
-      const tl = L.tileLayer(`/api/tiles/${layerName}/{z}/{x}/{y}.png`, {
+      const tl = L.tileLayer(apiUrl(`/api/tiles/${layerName}/{z}/{x}/{y}.png`), {
         opacity: initOpacity,
         maxZoom: 18,
         zIndex: zIdx,
@@ -411,7 +412,7 @@ export default function HeatMap({
     }
     if (hotspotEnabled) {
       hotspotRef.current = L.tileLayer(
-        `/api/tiles/hotspots/{z}/{x}/{y}.png?threshold=${encodeURIComponent(hotspotThreshold)}`,
+        apiUrl(`/api/tiles/hotspots/{z}/{x}/{y}.png?threshold=${encodeURIComponent(hotspotThreshold)}`),
         { opacity: 0.85, zIndex: 250, maxZoom: 18 }
       ).addTo(map);
     }
@@ -614,7 +615,7 @@ export default function HeatMap({
       setSearching(true);
       setSearchNotice(null);
       try {
-        const resp = await fetch(`/api/geocode?q=${encodeURIComponent(trimmed)}&fast=1`, {
+        const resp = await fetch(apiUrl(`/api/geocode?q=${encodeURIComponent(trimmed)}&fast=1`), {
           signal: controller.signal,
         });
         if (!resp.ok) return;
@@ -669,7 +670,7 @@ export default function HeatMap({
       setSearching(true);
       try {
         const resp = await fetch(
-          `/api/geocode/resolve?magic_key=${encodeURIComponent(resolved.magicKey)}&text=${encodeURIComponent(resolved.rawText || resolved.name)}`
+          apiUrl(`/api/geocode/resolve?magic_key=${encodeURIComponent(resolved.magicKey)}&text=${encodeURIComponent(resolved.rawText || resolved.name)}`)
         );
         if (resp.ok) {
           const json = await resp.json();
@@ -742,7 +743,7 @@ export default function HeatMap({
     setSearching(true);
     setSearchNotice(null);
     try {
-      const resp = await fetch(`/api/geocode?q=${encodeURIComponent(trimmed)}`);
+      const resp = await fetch(apiUrl(`/api/geocode?q=${encodeURIComponent(trimmed)}`));
       if (!resp.ok) return;
       const json = await resp.json();
       const items = json.results || [];

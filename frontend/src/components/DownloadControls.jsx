@@ -1,5 +1,6 @@
 import React from "react";
 import { Download, FileBarChart2, FileSpreadsheet, FileText, Image } from "lucide-react";
+import { apiUrl } from "../config/api";
 
 const KIND_ICON = {
   geotiff: Download,
@@ -32,7 +33,7 @@ export default function DownloadControls({ items = [] }) {
           return (
             <a
               key={`${item.label}-${item.href}`}
-              href={item.href}
+              href={apiUrl(item.href)}
               download
               className="group p-3 rounded-xl panel-alt hover:border-[#E4A46B] hover:bg-[#A95732]/15 transition-all flex items-center gap-3"
             >
