@@ -1,0 +1,274 @@
+{
+  "cogs": [
+    {
+      "source": "data/raw/rasters/Mysuru_V3_LandCover_Prediction.tif",
+      "cog": "data/processed/cogs/mysuru_landcover_v3_10m_cog.tif",
+      "cog_valid": true,
+      "cog_errors": [],
+      "cog_warnings": [],
+      "overview_resampling": "nearest",
+      "crs": "EPSG:32643",
+      "resolution": [
+        10.0,
+        10.0
+      ],
+      "width": 13271,
+      "height": 10167,
+      "count": 1,
+      "bounds_native": [
+        598570.0,
+        1297100.0,
+        731280.0,
+        1398770.0
+      ],
+      "nodata": 255.0,
+      "descriptions": [
+        null
+      ],
+      "matches_source_grid": true,
+      "size_bytes": 9563918
+    },
+    {
+      "source": "data/raw/rasters/Mysuru_V3_LandCover_30m.tif",
+      "cog": "data/processed/cogs/mysuru_landcover_v3_30m_cog.tif",
+      "cog_valid": true,
+      "cog_errors": [],
+      "cog_warnings": [],
+      "overview_resampling": "nearest",
+      "crs": "EPSG:32643",
+      "resolution": [
+        30.0,
+        30.0
+      ],
+      "width": 4424,
+      "height": 3390,
+      "count": 1,
+      "bounds_native": [
+        598560.0,
+        1297080.0,
+        731280.0,
+        1398780.0
+      ],
+      "nodata": 255.0,
+      "descriptions": [
+        null
+      ],
+      "matches_source_grid": true,
+      "size_bytes": 1415864
+    },
+    {
+      "source": "data/raw/rasters/mysuru_lst_2024.tif",
+      "cog": "data/processed/cogs/mysuru_lst_2024_30m_cog.tif",
+      "cog_valid": true,
+      "cog_errors": [],
+      "cog_warnings": [],
+      "overview_resampling": "bilinear",
+      "crs": "EPSG:32643",
+      "resolution": [
+        30.0,
+        30.0
+      ],
+      "width": 4424,
+      "height": 3390,
+      "count": 1,
+      "bounds_native": [
+        598560.0,
+        1297080.0,
+        731280.0,
+        1398780.0
+      ],
+      "nodata": -9999.0,
+      "descriptions": [
+        "LST_Celsius"
+      ],
+      "matches_source_grid": true,
+      "size_bytes": 25164312
+    },
+    {
+      "source": "data/raw/rasters/Mysuru_V3_Purity_30m.tif",
+      "cog": "data/processed/cogs/mysuru_purity_v3_30m_cog.tif",
+      "cog_valid": true,
+      "cog_errors": [],
+      "cog_warnings": [],
+      "overview_resampling": "bilinear",
+      "crs": "EPSG:32643",
+      "resolution": [
+        30.0,
+        30.0
+      ],
+      "width": 4424,
+      "height": 3390,
+      "count": 1,
+      "bounds_native": [
+        598560.0,
+        1297080.0,
+        731280.0,
+        1398780.0
+      ],
+      "nodata": null,
+      "descriptions": [
+        null
+      ],
+      "matches_source_grid": true,
+      "size_bytes": 7131980
+    },
+    {
+      "source": "data/raw/rasters/Mysuru_Elevation_SRTM_30m.tif",
+      "cog": "data/processed/cogs/mysuru_elevation_srtm_30m_cog.tif",
+      "cog_valid": true,
+      "cog_errors": [],
+      "cog_warnings": [],
+      "overview_resampling": "bilinear",
+      "crs": "EPSG:32643",
+      "resolution": [
+        30.0,
+        30.0
+      ],
+      "width": 4424,
+      "height": 3390,
+      "count": 1,
+      "bounds_native": [
+        598560.0,
+        1297080.0,
+        731280.0,
+        1398780.0
+      ],
+      "nodata": null,
+      "descriptions": [
+        "elevation"
+      ],
+      "matches_source_grid": true,
+      "size_bytes": 6158560
+    },
+    {
+      "source": "data/processed/_tmp/optical_tmp.tif",
+      "cog": "data/processed/cogs/mysuru_s2_optical_10m_cog.tif",
+      "cog_valid": true,
+      "cog_errors": [],
+      "cog_warnings": [],
+      "overview_resampling": "bilinear",
+      "crs": "EPSG:32643",
+      "resolution": [
+        10.0,
+        10.0
+      ],
+      "width": 13271,
+      "height": 10167,
+      "count": 6,
+      "bounds_native": [
+        598570.0,
+        1297100.0,
+        731280.0,
+        1398770.0
+      ],
+      "nodata": null,
+      "descriptions": [
+        "B2",
+        "B3",
+        "B4",
+        "B8",
+        "B11",
+        "B12"
+      ],
+      "matches_source_grid": true,
+      "size_bytes": 1205446468
+    },
+    {
+      "source": "data/processed/_tmp/ndvi_tmp.tif",
+      "cog": "data/processed/cogs/mysuru_ndvi_10m_cog.tif",
+      "cog_valid": true,
+      "cog_errors": [],
+      "cog_warnings": [],
+      "overview_resampling": "bilinear",
+      "crs": "EPSG:32643",
+      "resolution": [
+        10.0,
+        10.0
+      ],
+      "width": 13271,
+      "height": 10167,
+      "count": 1,
+      "bounds_native": [
+        598570.0,
+        1297100.0,
+        731280.0,
+        1398770.0
+      ],
+      "nodata": null,
+      "descriptions": [
+        "NDVI"
+      ],
+      "matches_source_grid": true,
+      "size_bytes": 293080500
+    },
+    {
+      "source": "data/processed/_tmp/ndbi_tmp.tif",
+      "cog": "data/processed/cogs/mysuru_ndbi_10m_cog.tif",
+      "cog_valid": true,
+      "cog_errors": [],
+      "cog_warnings": [],
+      "overview_resampling": "bilinear",
+      "crs": "EPSG:32643",
+      "resolution": [
+        10.0,
+        10.0
+      ],
+      "width": 13271,
+      "height": 10167,
+      "count": 1,
+      "bounds_native": [
+        598570.0,
+        1297100.0,
+        731280.0,
+        1398770.0
+      ],
+      "nodata": null,
+      "descriptions": [
+        "NDBI"
+      ],
+      "matches_source_grid": true,
+      "size_bytes": 301175276
+    },
+    {
+      "source": "data/processed/_tmp/ndwi_tmp.tif",
+      "cog": "data/processed/cogs/mysuru_ndwi_10m_cog.tif",
+      "cog_valid": true,
+      "cog_errors": [],
+      "cog_warnings": [],
+      "overview_resampling": "bilinear",
+      "crs": "EPSG:32643",
+      "resolution": [
+        10.0,
+        10.0
+      ],
+      "width": 13271,
+      "height": 10167,
+      "count": 1,
+      "bounds_native": [
+        598570.0,
+        1297100.0,
+        731280.0,
+        1398770.0
+      ],
+      "nodata": null,
+      "descriptions": [
+        "NDWI"
+      ],
+      "matches_source_grid": true,
+      "size_bytes": 290325463
+    }
+  ],
+  "boundary": {
+    "geojson_wgs84": "data/processed/mysuru_boundary_derived.geojson",
+    "geojson_utm43n": "data/processed/mysuru_boundary_derived_utm43n.geojson",
+    "status": "derived",
+    "polygon_parts_unioned": 1,
+    "area_km2_utm43n": 6307.2981,
+    "bounds_wgs84": [
+      75.90668827453493,
+      11.730285243201179,
+      77.1258705341724,
+      12.649789902801661
+    ]
+  }
+}

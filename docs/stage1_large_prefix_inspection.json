@@ -1,0 +1,592 @@
+[
+  {
+    "name": "Mysuru_District_UHI_2024-0000000000-0000000000.tif",
+    "full_size_bytes": 1622657069,
+    "prefix_bytes_read": 37386727,
+    "crs": "EPSG:32643",
+    "resolution": [
+      10.0,
+      10.0
+    ],
+    "width": 12544,
+    "height": 10167,
+    "band_count": 7,
+    "bounds_native": [
+      598570.0,
+      1297100.0,
+      724010.0,
+      1398770.0
+    ],
+    "bounds_wgs84": [
+      75.90456468496296,
+      11.726249730316097,
+      77.0624272237836,
+      12.651518550437267
+    ],
+    "nodata": null,
+    "driver": "GTiff",
+    "tags": {
+      "AREA_OR_POINT": "Area"
+    },
+    "bands": [
+      {
+        "band": 1,
+        "name": "B2",
+        "dtype": "float32",
+        "nodata": null,
+        "sampled_valid_pixels": 867459,
+        "sampled_min": 0.026750000193715096,
+        "sampled_max": 0.30640000104904175,
+        "sampled_mean": 0.07588211447000504,
+        "value_range_note": "sampled (first ~35 MB prefix)"
+      },
+      {
+        "band": 2,
+        "name": "B3",
+        "dtype": "float32",
+        "nodata": null,
+        "sampled_valid_pixels": 867459,
+        "sampled_min": 0.041200000792741776,
+        "sampled_max": 0.36559998989105225,
+        "sampled_mean": 0.10439836233854294,
+        "value_range_note": "sampled (first ~35 MB prefix)"
+      },
+      {
+        "band": 3,
+        "name": "B4",
+        "dtype": "float32",
+        "nodata": null,
+        "sampled_valid_pixels": 867459,
+        "sampled_min": 0.028599999845027924,
+        "sampled_max": 0.4336000084877014,
+        "sampled_mean": 0.13287857174873352,
+        "value_range_note": "sampled (first ~35 MB prefix)"
+      },
+      {
+        "band": 4,
+        "name": "B8",
+        "dtype": "float32",
+        "nodata": null,
+        "sampled_valid_pixels": 867459,
+        "sampled_min": 0.03734999895095825,
+        "sampled_max": 0.5532499551773071,
+        "sampled_mean": 0.2545783817768097,
+        "value_range_note": "sampled (first ~35 MB prefix)"
+      },
+      {
+        "band": 5,
+        "name": "B11",
+        "dtype": "float32",
+        "nodata": null,
+        "sampled_valid_pixels": 867459,
+        "sampled_min": 0.022199999541044235,
+        "sampled_max": 0.6073000431060791,
+        "sampled_mean": 0.3328913152217865,
+        "value_range_note": "sampled (first ~35 MB prefix)"
+      },
+      {
+        "band": 6,
+        "name": "B12",
+        "dtype": "float32",
+        "nodata": null,
+        "sampled_valid_pixels": 867459,
+        "sampled_min": 0.018449999392032623,
+        "sampled_max": 0.5080500245094299,
+        "sampled_mean": 0.24877811968326569,
+        "value_range_note": "sampled (first ~35 MB prefix)"
+      },
+      {
+        "band": 7,
+        "name": "LST_Celsius",
+        "dtype": "float32",
+        "nodata": null,
+        "sampled_valid_pixels": 867459,
+        "sampled_min": 31.286121368408203,
+        "sampled_max": 52.81409454345703,
+        "sampled_mean": 43.83648681640625,
+        "value_range_note": "sampled (first ~35 MB prefix)"
+      }
+    ]
+  },
+  {
+    "name": "Mysuru_District_UHI_2024_v1-0000000000-0000000000.tif",
+    "full_size_bytes": 2307967156,
+    "prefix_bytes_read": 40122827,
+    "crs": "EPSG:32643",
+    "resolution": [
+      10.0,
+      10.0
+    ],
+    "width": 12544,
+    "height": 10167,
+    "band_count": 7,
+    "bounds_native": [
+      598570.0,
+      1297100.0,
+      724010.0,
+      1398770.0
+    ],
+    "bounds_wgs84": [
+      75.90456468496296,
+      11.726249730316097,
+      77.0624272237836,
+      12.651518550437267
+    ],
+    "nodata": null,
+    "driver": "GTiff",
+    "tags": {
+      "AREA_OR_POINT": "Area"
+    },
+    "bands": [
+      {
+        "band": 1,
+        "name": "B2",
+        "dtype": "float32",
+        "nodata": null,
+        "sampled_valid_pixels": 0,
+        "value_range_note": "no valid pixels in leading prefix strips (masked/nodata border)"
+      },
+      {
+        "band": 2,
+        "name": "B3",
+        "dtype": "float32",
+        "nodata": null,
+        "sampled_valid_pixels": 0,
+        "value_range_note": "no valid pixels in leading prefix strips (masked/nodata border)"
+      },
+      {
+        "band": 3,
+        "name": "B4",
+        "dtype": "float32",
+        "nodata": null,
+        "sampled_valid_pixels": 0,
+        "value_range_note": "no valid pixels in leading prefix strips (masked/nodata border)"
+      },
+      {
+        "band": 4,
+        "name": "B8",
+        "dtype": "float32",
+        "nodata": null,
+        "sampled_valid_pixels": 0,
+        "value_range_note": "no valid pixels in leading prefix strips (masked/nodata border)"
+      },
+      {
+        "band": 5,
+        "name": "B11",
+        "dtype": "float32",
+        "nodata": null,
+        "sampled_valid_pixels": 0,
+        "value_range_note": "no valid pixels in leading prefix strips (masked/nodata border)"
+      },
+      {
+        "band": 6,
+        "name": "B12",
+        "dtype": "float32",
+        "nodata": null,
+        "sampled_valid_pixels": 0,
+        "value_range_note": "no valid pixels in leading prefix strips (masked/nodata border)"
+      },
+      {
+        "band": 7,
+        "name": "LST_Celsius",
+        "dtype": "float32",
+        "nodata": null,
+        "sampled_valid_pixels": 0,
+        "value_range_note": "no valid pixels in leading prefix strips (masked/nodata border)"
+      }
+    ]
+  },
+  {
+    "name": "Mysuru_V3_XGBoost_Predictors-0000000000-0000000000.tif",
+    "full_size_bytes": 2224488168,
+    "prefix_bytes_read": 40764037,
+    "crs": "EPSG:32643",
+    "resolution": [
+      10.0,
+      10.0
+    ],
+    "width": 11008,
+    "height": 10167,
+    "band_count": 9,
+    "bounds_native": [
+      598570.0,
+      1297100.0,
+      708650.0,
+      1398770.0
+    ],
+    "bounds_wgs84": [
+      75.90456468496296,
+      11.727227598641392,
+      76.92106786864981,
+      12.651518550437267
+    ],
+    "nodata": null,
+    "driver": "GTiff",
+    "tags": {
+      "AREA_OR_POINT": "Area"
+    },
+    "bands": [
+      {
+        "band": 1,
+        "name": "B2",
+        "dtype": "float32",
+        "nodata": null,
+        "sampled_valid_pixels": 867459,
+        "sampled_min": 0.026250001043081284,
+        "sampled_max": 0.29679998755455017,
+        "sampled_mean": 0.07617656141519547,
+        "value_range_note": "sampled (first ~35 MB prefix)"
+      },
+      {
+        "band": 2,
+        "name": "B3",
+        "dtype": "float32",
+        "nodata": null,
+        "sampled_valid_pixels": 867459,
+        "sampled_min": 0.04100000113248825,
+        "sampled_max": 0.35600000619888306,
+        "sampled_mean": 0.10432326048612595,
+        "value_range_note": "sampled (first ~35 MB prefix)"
+      },
+      {
+        "band": 3,
+        "name": "B4",
+        "dtype": "float32",
+        "nodata": null,
+        "sampled_valid_pixels": 867459,
+        "sampled_min": 0.0284000001847744,
+        "sampled_max": 0.43320000171661377,
+        "sampled_mean": 0.13273826241493225,
+        "value_range_note": "sampled (first ~35 MB prefix)"
+      },
+      {
+        "band": 4,
+        "name": "B8",
+        "dtype": "float32",
+        "nodata": null,
+        "sampled_valid_pixels": 867459,
+        "sampled_min": 0.03734999895095825,
+        "sampled_max": 0.5511999726295471,
+        "sampled_mean": 0.2543347477912903,
+        "value_range_note": "sampled (first ~35 MB prefix)"
+      },
+      {
+        "band": 5,
+        "name": "B11",
+        "dtype": "float32",
+        "nodata": null,
+        "sampled_valid_pixels": 867459,
+        "sampled_min": 0.02160000056028366,
+        "sampled_max": 0.6064000129699707,
+        "sampled_mean": 0.3323932886123657,
+        "value_range_note": "sampled (first ~35 MB prefix)"
+      },
+      {
+        "band": 6,
+        "name": "B12",
+        "dtype": "float32",
+        "nodata": null,
+        "sampled_valid_pixels": 867459,
+        "sampled_min": 0.017000000923871994,
+        "sampled_max": 0.4984000027179718,
+        "sampled_mean": 0.2485857903957367,
+        "value_range_note": "sampled (first ~35 MB prefix)"
+      },
+      {
+        "band": 7,
+        "name": "NDVI",
+        "dtype": "float32",
+        "nodata": null,
+        "sampled_valid_pixels": 867459,
+        "sampled_min": -0.27992796897888184,
+        "sampled_max": 0.8392922282218933,
+        "sampled_mean": 0.3272760510444641,
+        "value_range_note": "sampled (first ~35 MB prefix)"
+      },
+      {
+        "band": 8,
+        "name": "NDBI",
+        "dtype": "float32",
+        "nodata": null,
+        "sampled_valid_pixels": 867459,
+        "sampled_min": -0.5593398213386536,
+        "sampled_max": 0.5676012635231018,
+        "sampled_mean": 0.11705116182565689,
+        "value_range_note": "sampled (first ~35 MB prefix)"
+      },
+      {
+        "band": 9,
+        "name": "NDWI",
+        "dtype": "float32",
+        "nodata": null,
+        "sampled_valid_pixels": 867459,
+        "sampled_min": -0.7589244246482849,
+        "sampled_max": 0.4126284718513489,
+        "sampled_mean": -0.42053213715553284,
+        "value_range_note": "sampled (first ~35 MB prefix)"
+      }
+    ]
+  },
+  {
+    "name": "mysuru_xgb_predictors_2024-0000000000-0000000000.tif",
+    "full_size_bytes": 2224488168,
+    "prefix_bytes_read": 44906987,
+    "crs": "EPSG:32643",
+    "resolution": [
+      10.0,
+      10.0
+    ],
+    "width": 11008,
+    "height": 10167,
+    "band_count": 9,
+    "bounds_native": [
+      598570.0,
+      1297100.0,
+      708650.0,
+      1398770.0
+    ],
+    "bounds_wgs84": [
+      75.90456468496296,
+      11.727227598641392,
+      76.92106786864981,
+      12.651518550437267
+    ],
+    "nodata": null,
+    "driver": "GTiff",
+    "tags": {
+      "AREA_OR_POINT": "Area"
+    },
+    "bands": [
+      {
+        "band": 1,
+        "name": "B2",
+        "dtype": "float32",
+        "nodata": null,
+        "sampled_valid_pixels": 867459,
+        "sampled_min": 0.026250001043081284,
+        "sampled_max": 0.29679998755455017,
+        "sampled_mean": 0.07617656141519547,
+        "value_range_note": "sampled (first ~35 MB prefix)"
+      },
+      {
+        "band": 2,
+        "name": "B3",
+        "dtype": "float32",
+        "nodata": null,
+        "sampled_valid_pixels": 867459,
+        "sampled_min": 0.04100000113248825,
+        "sampled_max": 0.35600000619888306,
+        "sampled_mean": 0.10432326048612595,
+        "value_range_note": "sampled (first ~35 MB prefix)"
+      },
+      {
+        "band": 3,
+        "name": "B4",
+        "dtype": "float32",
+        "nodata": null,
+        "sampled_valid_pixels": 867459,
+        "sampled_min": 0.0284000001847744,
+        "sampled_max": 0.43320000171661377,
+        "sampled_mean": 0.13273826241493225,
+        "value_range_note": "sampled (first ~35 MB prefix)"
+      },
+      {
+        "band": 4,
+        "name": "B8",
+        "dtype": "float32",
+        "nodata": null,
+        "sampled_valid_pixels": 867459,
+        "sampled_min": 0.03734999895095825,
+        "sampled_max": 0.5511999726295471,
+        "sampled_mean": 0.2543347477912903,
+        "value_range_note": "sampled (first ~35 MB prefix)"
+      },
+      {
+        "band": 5,
+        "name": "B11",
+        "dtype": "float32",
+        "nodata": null,
+        "sampled_valid_pixels": 867459,
+        "sampled_min": 0.02160000056028366,
+        "sampled_max": 0.6064000129699707,
+        "sampled_mean": 0.3323932886123657,
+        "value_range_note": "sampled (first ~35 MB prefix)"
+      },
+      {
+        "band": 6,
+        "name": "B12",
+        "dtype": "float32",
+        "nodata": null,
+        "sampled_valid_pixels": 867459,
+        "sampled_min": 0.017000000923871994,
+        "sampled_max": 0.4984000027179718,
+        "sampled_mean": 0.2485857903957367,
+        "value_range_note": "sampled (first ~35 MB prefix)"
+      },
+      {
+        "band": 7,
+        "name": "NDVI",
+        "dtype": "float32",
+        "nodata": null,
+        "sampled_valid_pixels": 867459,
+        "sampled_min": -0.27992796897888184,
+        "sampled_max": 0.8392922282218933,
+        "sampled_mean": 0.3272760510444641,
+        "value_range_note": "sampled (first ~35 MB prefix)"
+      },
+      {
+        "band": 8,
+        "name": "NDBI",
+        "dtype": "float32",
+        "nodata": null,
+        "sampled_valid_pixels": 867459,
+        "sampled_min": -0.5593398213386536,
+        "sampled_max": 0.5676012635231018,
+        "sampled_mean": 0.11705116182565689,
+        "value_range_note": "sampled (first ~35 MB prefix)"
+      },
+      {
+        "band": 9,
+        "name": "NDWI",
+        "dtype": "float32",
+        "nodata": null,
+        "sampled_valid_pixels": 867459,
+        "sampled_min": -0.7589244246482849,
+        "sampled_max": 0.4126284718513489,
+        "sampled_mean": -0.42053213715553284,
+        "value_range_note": "sampled (first ~35 MB prefix)"
+      }
+    ]
+  },
+  {
+    "name": "Mysuru_XGBoost_Final_Predictors-0000000000-0000000000.tif",
+    "full_size_bytes": 2224514596,
+    "prefix_bytes_read": 43268565,
+    "crs": "EPSG:32643",
+    "resolution": [
+      10.0,
+      10.0
+    ],
+    "width": 11008,
+    "height": 10167,
+    "band_count": 9,
+    "bounds_native": [
+      598570.0,
+      1297100.0,
+      708650.0,
+      1398770.0
+    ],
+    "bounds_wgs84": [
+      75.90456468496296,
+      11.727227598641392,
+      76.92106786864981,
+      12.651518550437267
+    ],
+    "nodata": -9999.0,
+    "driver": "GTiff",
+    "tags": {
+      "AREA_OR_POINT": "Area"
+    },
+    "bands": [
+      {
+        "band": 1,
+        "name": "B2",
+        "dtype": "float32",
+        "nodata": -9999.0,
+        "sampled_valid_pixels": 867459,
+        "sampled_min": 0.026250001043081284,
+        "sampled_max": 0.29679998755455017,
+        "sampled_mean": 0.07617656141519547,
+        "value_range_note": "sampled (first ~35 MB prefix)"
+      },
+      {
+        "band": 2,
+        "name": "B3",
+        "dtype": "float32",
+        "nodata": -9999.0,
+        "sampled_valid_pixels": 867459,
+        "sampled_min": 0.04100000113248825,
+        "sampled_max": 0.35600000619888306,
+        "sampled_mean": 0.10432326048612595,
+        "value_range_note": "sampled (first ~35 MB prefix)"
+      },
+      {
+        "band": 3,
+        "name": "B4",
+        "dtype": "float32",
+        "nodata": -9999.0,
+        "sampled_valid_pixels": 867459,
+        "sampled_min": 0.0284000001847744,
+        "sampled_max": 0.43320000171661377,
+        "sampled_mean": 0.13273826241493225,
+        "value_range_note": "sampled (first ~35 MB prefix)"
+      },
+      {
+        "band": 4,
+        "name": "B8",
+        "dtype": "float32",
+        "nodata": -9999.0,
+        "sampled_valid_pixels": 867459,
+        "sampled_min": 0.03734999895095825,
+        "sampled_max": 0.5511999726295471,
+        "sampled_mean": 0.2543347477912903,
+        "value_range_note": "sampled (first ~35 MB prefix)"
+      },
+      {
+        "band": 5,
+        "name": "B11",
+        "dtype": "float32",
+        "nodata": -9999.0,
+        "sampled_valid_pixels": 867459,
+        "sampled_min": 0.02160000056028366,
+        "sampled_max": 0.6064000129699707,
+        "sampled_mean": 0.3323932886123657,
+        "value_range_note": "sampled (first ~35 MB prefix)"
+      },
+      {
+        "band": 6,
+        "name": "B12",
+        "dtype": "float32",
+        "nodata": -9999.0,
+        "sampled_valid_pixels": 867459,
+        "sampled_min": 0.017000000923871994,
+        "sampled_max": 0.4984000027179718,
+        "sampled_mean": 0.2485857903957367,
+        "value_range_note": "sampled (first ~35 MB prefix)"
+      },
+      {
+        "band": 7,
+        "name": "NDVI",
+        "dtype": "float32",
+        "nodata": -9999.0,
+        "sampled_valid_pixels": 867459,
+        "sampled_min": -0.27992796897888184,
+        "sampled_max": 0.8392922282218933,
+        "sampled_mean": 0.3272760510444641,
+        "value_range_note": "sampled (first ~35 MB prefix)"
+      },
+      {
+        "band": 8,
+        "name": "NDBI",
+        "dtype": "float32",
+        "nodata": -9999.0,
+        "sampled_valid_pixels": 867459,
+        "sampled_min": -0.5593398213386536,
+        "sampled_max": 0.5676012635231018,
+        "sampled_mean": 0.11705116182565689,
+        "value_range_note": "sampled (first ~35 MB prefix)"
+      },
+      {
+        "band": 9,
+        "name": "NDWI",
+        "dtype": "float32",
+        "nodata": -9999.0,
+        "sampled_valid_pixels": 867459,
+        "sampled_min": -0.7589244246482849,
+        "sampled_max": 0.4126284718513489,
+        "sampled_mean": -0.42053213715553284,
+        "value_range_note": "sampled (first ~35 MB prefix)"
+      }
+    ]
+  }
+]

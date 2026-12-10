@@ -1,0 +1,2805 @@
+{
+  "rasters": [
+    {
+      "rel_path": "data/raw/rasters/Bengaluru_District_UHI_2024.tif",
+      "size_bytes": 574364377,
+      "crs": "EPSG:32643",
+      "resolution": [
+        10.0,
+        10.0
+      ],
+      "width": 5478,
+      "height": 6361,
+      "band_count": 7,
+      "bounds_native": [
+        751920.0,
+        1399630.0,
+        806700.0,
+        1463240.0
+      ],
+      "bounds_wgs84": [
+        77.31932092987003,
+        12.645873543104786,
+        77.82973766461308,
+        13.225474568154617
+      ],
+      "nodata": null,
+      "driver": "GTiff",
+      "tags": {
+        "AREA_OR_POINT": "Area"
+      },
+      "bands": [
+        {
+          "band": 1,
+          "name": "B2",
+          "dtype": "float32",
+          "nodata": null,
+          "valid_pixels": 21832373,
+          "total_pixels": 34845558,
+          "tags": {},
+          "min": 0.009800000116229057,
+          "max": 1.6047999858856201,
+          "mean": 0.09318950138611133
+        },
+        {
+          "band": 2,
+          "name": "B3",
+          "dtype": "float32",
+          "nodata": null,
+          "valid_pixels": 21832373,
+          "total_pixels": 34845558,
+          "tags": {},
+          "min": 0.014949999749660492,
+          "max": 1.8351999521255493,
+          "mean": 0.12469670639219509
+        },
+        {
+          "band": 3,
+          "name": "B4",
+          "dtype": "float32",
+          "nodata": null,
+          "valid_pixels": 21832373,
+          "total_pixels": 34845558,
+          "tags": {},
+          "min": 0.004600000102072954,
+          "max": 1.8392000198364258,
+          "mean": 0.15779751653659818
+        },
+        {
+          "band": 4,
+          "name": "B8",
+          "dtype": "float32",
+          "nodata": null,
+          "valid_pixels": 21832373,
+          "total_pixels": 34845558,
+          "tags": {},
+          "min": 0.0,
+          "max": 1.7151999473571777,
+          "mean": 0.26010909092995965
+        },
+        {
+          "band": 5,
+          "name": "B11",
+          "dtype": "float32",
+          "nodata": null,
+          "valid_pixels": 21832373,
+          "total_pixels": 34845558,
+          "tags": {},
+          "min": 0.004800000227987766,
+          "max": 1.3866499662399292,
+          "mean": 0.3184238058345773
+        },
+        {
+          "band": 6,
+          "name": "B12",
+          "dtype": "float32",
+          "nodata": null,
+          "valid_pixels": 21832373,
+          "total_pixels": 34845558,
+          "tags": {},
+          "min": 0.006300000008195639,
+          "max": 1.524999976158142,
+          "mean": 0.25128676124999855
+        },
+        {
+          "band": 7,
+          "name": "LST_Celsius",
+          "dtype": "float32",
+          "nodata": null,
+          "valid_pixels": 21832373,
+          "total_pixels": 34845558,
+          "tags": {},
+          "min": 27.884288787841797,
+          "max": 55.777137756347656,
+          "mean": 42.51292660214868
+        }
+      ]
+    },
+    {
+      "rel_path": "data/raw/rasters/landcover_outputs/Mysuru_Final_XGBoost_LandCover.tif",
+      "size_bytes": 6118633,
+      "crs": "EPSG:32643",
+      "resolution": [
+        10.0,
+        10.0
+      ],
+      "width": 13271,
+      "height": 10167,
+      "band_count": 1,
+      "bounds_native": [
+        598570.0,
+        1297100.0,
+        731280.0,
+        1398770.0
+      ],
+      "bounds_wgs84": [
+        75.90456468496296,
+        11.725762740954725,
+        77.12932907751347,
+        12.651518550437267
+      ],
+      "nodata": 255.0,
+      "driver": "GTiff",
+      "tags": {
+        "AREA_OR_POINT": "Area"
+      },
+      "bands": [
+        {
+          "band": 1,
+          "name": null,
+          "dtype": "uint8",
+          "nodata": 255.0,
+          "valid_pixels": 62997684,
+          "total_pixels": 134926257,
+          "tags": {},
+          "min": 0.0,
+          "max": 3.0,
+          "mean": 2.4976468976224586,
+          "unique_values": {
+            "0": 1300178,
+            "1": 9399894,
+            "2": 8946760,
+            "3": 43350852
+          }
+        }
+      ]
+    },
+    {
+      "rel_path": "data/raw/rasters/landcover_outputs/Mysuru_LandCover_Aligned_30m.tif",
+      "size_bytes": 853857,
+      "crs": "EPSG:32643",
+      "resolution": [
+        30.0,
+        30.0
+      ],
+      "width": 4424,
+      "height": 3390,
+      "band_count": 1,
+      "bounds_native": [
+        598560.0,
+        1297080.0,
+        731280.0,
+        1398780.0
+      ],
+      "bounds_wgs84": [
+        75.90447233505698,
+        11.725581994520878,
+        77.12932982649191,
+        12.651609282321726
+      ],
+      "nodata": 255.0,
+      "driver": "GTiff",
+      "tags": {
+        "AREA_OR_POINT": "Area"
+      },
+      "bands": [
+        {
+          "band": 1,
+          "name": "LandCover",
+          "dtype": "uint8",
+          "nodata": 255.0,
+          "valid_pixels": 7008109,
+          "total_pixels": 14997360,
+          "tags": {},
+          "min": 0.0,
+          "max": 3.0,
+          "mean": 2.5157571036637703,
+          "unique_values": {
+            "0": 144753,
+            "1": 1037494,
+            "2": 884380,
+            "3": 4941482
+          }
+        }
+      ]
+    },
+    {
+      "rel_path": "data/raw/rasters/landcover_outputs/mysuru_xgb_landcover_2024-0000000000-0000000000.tif",
+      "size_bytes": 5597561,
+      "crs": "EPSG:32643",
+      "resolution": [
+        10.0,
+        10.0
+      ],
+      "width": 11008,
+      "height": 10167,
+      "band_count": 1,
+      "bounds_native": [
+        598570.0,
+        1297100.0,
+        708650.0,
+        1398770.0
+      ],
+      "bounds_wgs84": [
+        75.90456468496296,
+        11.727227598641392,
+        76.92106786864981,
+        12.651518550437267
+      ],
+      "nodata": 255.0,
+      "driver": "GTiff",
+      "tags": {
+        "AREA_OR_POINT": "Area"
+      },
+      "bands": [
+        {
+          "band": 1,
+          "name": "LandCover",
+          "dtype": "uint8",
+          "nodata": 255.0,
+          "valid_pixels": 60116801,
+          "total_pixels": 111918336,
+          "tags": {},
+          "min": 0.0,
+          "max": 3.0,
+          "mean": 2.5120639403284284,
+          "unique_values": {
+            "0": 1190067,
+            "1": 8977495,
+            "2": 7807964,
+            "3": 42141275
+          }
+        }
+      ]
+    },
+    {
+      "rel_path": "data/raw/rasters/landcover_outputs/mysuru_xgb_landcover_2024-0000000000-0000011008.tif",
+      "size_bytes": 521704,
+      "crs": "EPSG:32643",
+      "resolution": [
+        10.0,
+        10.0
+      ],
+      "width": 2263,
+      "height": 10167,
+      "band_count": 1,
+      "bounds_native": [
+        708650.0,
+        1297100.0,
+        731280.0,
+        1398770.0
+      ],
+      "bounds_wgs84": [
+        76.91446525881912,
+        11.725762740954725,
+        77.12932907751347,
+        12.646138097891008
+      ],
+      "nodata": 255.0,
+      "driver": "GTiff",
+      "tags": {
+        "AREA_OR_POINT": "Area"
+      },
+      "bands": [
+        {
+          "band": 1,
+          "name": "LandCover",
+          "dtype": "uint8",
+          "nodata": 255.0,
+          "valid_pixels": 2880883,
+          "total_pixels": 23007921,
+          "tags": {},
+          "min": 0.0,
+          "max": 3.0,
+          "mean": 2.196799384077729,
+          "unique_values": {
+            "0": 110111,
+            "1": 422399,
+            "2": 1138796,
+            "3": 1209577
+          }
+        }
+      ]
+    },
+    {
+      "rel_path": "data/raw/rasters/landcover_outputs_v2/Mysuru_Final_XGBoost_LandCover_V2.tif",
+      "size_bytes": 6118751,
+      "crs": "EPSG:32643",
+      "resolution": [
+        10.0,
+        10.0
+      ],
+      "width": 13271,
+      "height": 10167,
+      "band_count": 1,
+      "bounds_native": [
+        598570.0,
+        1297100.0,
+        731280.0,
+        1398770.0
+      ],
+      "bounds_wgs84": [
+        75.90456468496296,
+        11.725762740954725,
+        77.12932907751347,
+        12.651518550437267
+      ],
+      "nodata": 255.0,
+      "driver": "GTiff",
+      "tags": {
+        "AREA_OR_POINT": "Area"
+      },
+      "bands": [
+        {
+          "band": 1,
+          "name": "LandCover",
+          "dtype": "uint8",
+          "nodata": 255.0,
+          "valid_pixels": 62997684,
+          "total_pixels": 134926257,
+          "tags": {},
+          "min": 0.0,
+          "max": 3.0,
+          "mean": 2.4976468976224586,
+          "unique_values": {
+            "0": 1300178,
+            "1": 9399894,
+            "2": 8946760,
+            "3": 43350852
+          }
+        }
+      ]
+    },
+    {
+      "rel_path": "data/raw/rasters/landcover_outputs_v2/Mysuru_LandCover_Aligned_30m_V2.tif",
+      "size_bytes": 853857,
+      "crs": "EPSG:32643",
+      "resolution": [
+        30.0,
+        30.0
+      ],
+      "width": 4424,
+      "height": 3390,
+      "band_count": 1,
+      "bounds_native": [
+        598560.0,
+        1297080.0,
+        731280.0,
+        1398780.0
+      ],
+      "bounds_wgs84": [
+        75.90447233505698,
+        11.725581994520878,
+        77.12932982649191,
+        12.651609282321726
+      ],
+      "nodata": 255.0,
+      "driver": "GTiff",
+      "tags": {
+        "AREA_OR_POINT": "Area"
+      },
+      "bands": [
+        {
+          "band": 1,
+          "name": "LandCover",
+          "dtype": "uint8",
+          "nodata": 255.0,
+          "valid_pixels": 7008109,
+          "total_pixels": 14997360,
+          "tags": {},
+          "min": 0.0,
+          "max": 3.0,
+          "mean": 2.5157571036637703,
+          "unique_values": {
+            "0": 144753,
+            "1": 1037494,
+            "2": 884380,
+            "3": 4941482
+          }
+        }
+      ]
+    },
+    {
+      "rel_path": "data/raw/rasters/landcover_outputs_v2/Mysuru_XGBoost_V2_LandCover-0000000000-0000000000.tif",
+      "size_bytes": 5597561,
+      "crs": "EPSG:32643",
+      "resolution": [
+        10.0,
+        10.0
+      ],
+      "width": 11008,
+      "height": 10167,
+      "band_count": 1,
+      "bounds_native": [
+        598570.0,
+        1297100.0,
+        708650.0,
+        1398770.0
+      ],
+      "bounds_wgs84": [
+        75.90456468496296,
+        11.727227598641392,
+        76.92106786864981,
+        12.651518550437267
+      ],
+      "nodata": 255.0,
+      "driver": "GTiff",
+      "tags": {
+        "AREA_OR_POINT": "Area"
+      },
+      "bands": [
+        {
+          "band": 1,
+          "name": "LandCover",
+          "dtype": "uint8",
+          "nodata": 255.0,
+          "valid_pixels": 60116801,
+          "total_pixels": 111918336,
+          "tags": {},
+          "min": 0.0,
+          "max": 3.0,
+          "mean": 2.5120639403284284,
+          "unique_values": {
+            "0": 1190067,
+            "1": 8977495,
+            "2": 7807964,
+            "3": 42141275
+          }
+        }
+      ]
+    },
+    {
+      "rel_path": "data/raw/rasters/landcover_outputs_v2/Mysuru_XGBoost_V2_LandCover-0000000000-0000011008.tif",
+      "size_bytes": 521704,
+      "crs": "EPSG:32643",
+      "resolution": [
+        10.0,
+        10.0
+      ],
+      "width": 2263,
+      "height": 10167,
+      "band_count": 1,
+      "bounds_native": [
+        708650.0,
+        1297100.0,
+        731280.0,
+        1398770.0
+      ],
+      "bounds_wgs84": [
+        76.91446525881912,
+        11.725762740954725,
+        77.12932907751347,
+        12.646138097891008
+      ],
+      "nodata": 255.0,
+      "driver": "GTiff",
+      "tags": {
+        "AREA_OR_POINT": "Area"
+      },
+      "bands": [
+        {
+          "band": 1,
+          "name": "LandCover",
+          "dtype": "uint8",
+          "nodata": 255.0,
+          "valid_pixels": 2880883,
+          "total_pixels": 23007921,
+          "tags": {},
+          "min": 0.0,
+          "max": 3.0,
+          "mean": 2.196799384077729,
+          "unique_values": {
+            "0": 110111,
+            "1": 422399,
+            "2": 1138796,
+            "3": 1209577
+          }
+        }
+      ]
+    },
+    {
+      "rel_path": "data/raw/rasters/Mysuru_District_UHI_2024-0000000000-0000012544.tif",
+      "size_bytes": 8852892,
+      "crs": "EPSG:32643",
+      "resolution": [
+        10.0,
+        10.0
+      ],
+      "width": 727,
+      "height": 10167,
+      "band_count": 7,
+      "bounds_native": [
+        724010.0,
+        1297100.0,
+        731280.0,
+        1398770.0
+      ],
+      "bounds_wgs84": [
+        77.05533957584434,
+        11.725762740954725,
+        77.12932907751347,
+        12.645081248085479
+      ],
+      "nodata": null,
+      "driver": "GTiff",
+      "tags": {
+        "AREA_OR_POINT": "Area"
+      },
+      "bands": [
+        {
+          "band": 1,
+          "name": "B2",
+          "dtype": "float32",
+          "nodata": null,
+          "valid_pixels": 308272,
+          "total_pixels": 7391409,
+          "tags": {},
+          "min": 0.02070000022649765,
+          "max": 0.39959999918937683,
+          "mean": 0.07646027252112932
+        },
+        {
+          "band": 2,
+          "name": "B3",
+          "dtype": "float32",
+          "nodata": null,
+          "valid_pixels": 308272,
+          "total_pixels": 7391409,
+          "tags": {},
+          "min": 0.02539999969303608,
+          "max": 0.4327999949455261,
+          "mean": 0.10665819011736422
+        },
+        {
+          "band": 3,
+          "name": "B4",
+          "dtype": "float32",
+          "nodata": null,
+          "valid_pixels": 308272,
+          "total_pixels": 7391409,
+          "tags": {},
+          "min": 0.017899999395012856,
+          "max": 0.4544000029563904,
+          "mean": 0.1357724798968266
+        },
+        {
+          "band": 4,
+          "name": "B8",
+          "dtype": "float32",
+          "nodata": null,
+          "valid_pixels": 308272,
+          "total_pixels": 7391409,
+          "tags": {},
+          "min": 0.011300000362098217,
+          "max": 0.5767999887466431,
+          "mean": 0.2663989661140033
+        },
+        {
+          "band": 5,
+          "name": "B11",
+          "dtype": "float32",
+          "nodata": null,
+          "valid_pixels": 308272,
+          "total_pixels": 7391409,
+          "tags": {},
+          "min": 0.010599999688565731,
+          "max": 0.5870000123977661,
+          "mean": 0.2990761449428386
+        },
+        {
+          "band": 6,
+          "name": "B12",
+          "dtype": "float32",
+          "nodata": null,
+          "valid_pixels": 308272,
+          "total_pixels": 7391409,
+          "tags": {},
+          "min": 0.007000000216066837,
+          "max": 0.5769500136375427,
+          "mean": 0.21994193667940254
+        },
+        {
+          "band": 7,
+          "name": "LST_Celsius",
+          "dtype": "float32",
+          "nodata": null,
+          "valid_pixels": 308272,
+          "total_pixels": 7391409,
+          "tags": {},
+          "min": 30.397293090820312,
+          "max": 53.33847427368164,
+          "mean": 41.60517549118169
+        }
+      ]
+    },
+    {
+      "rel_path": "data/raw/rasters/Mysuru_District_UHI_2024_v1-0000000000-0000012544.tif",
+      "size_bytes": 12512024,
+      "crs": "EPSG:32643",
+      "resolution": [
+        10.0,
+        10.0
+      ],
+      "width": 727,
+      "height": 10167,
+      "band_count": 7,
+      "bounds_native": [
+        724010.0,
+        1297100.0,
+        731280.0,
+        1398770.0
+      ],
+      "bounds_wgs84": [
+        77.05533957584434,
+        11.725762740954725,
+        77.12932907751347,
+        12.645081248085479
+      ],
+      "nodata": null,
+      "driver": "GTiff",
+      "tags": {
+        "AREA_OR_POINT": "Area"
+      },
+      "bands": [
+        {
+          "band": 1,
+          "name": "B2",
+          "dtype": "float32",
+          "nodata": null,
+          "valid_pixels": 308272,
+          "total_pixels": 7391409,
+          "tags": {},
+          "min": 0.022199999541044235,
+          "max": 0.45320001244544983,
+          "mean": 0.07709000341521302
+        },
+        {
+          "band": 2,
+          "name": "B3",
+          "dtype": "float32",
+          "nodata": null,
+          "valid_pixels": 308272,
+          "total_pixels": 7391409,
+          "tags": {},
+          "min": 0.02410000003874302,
+          "max": 0.5080000162124634,
+          "mean": 0.10722919413696044
+        },
+        {
+          "band": 3,
+          "name": "B4",
+          "dtype": "float32",
+          "nodata": null,
+          "valid_pixels": 308272,
+          "total_pixels": 7391409,
+          "tags": {},
+          "min": 0.01510000042617321,
+          "max": 0.5171999931335449,
+          "mean": 0.13656354233012022
+        },
+        {
+          "band": 4,
+          "name": "B8",
+          "dtype": "float32",
+          "nodata": null,
+          "valid_pixels": 308272,
+          "total_pixels": 7391409,
+          "tags": {},
+          "min": 0.007400000002235174,
+          "max": 0.5767999887466431,
+          "mean": 0.2690237010740481
+        },
+        {
+          "band": 5,
+          "name": "B11",
+          "dtype": "float32",
+          "nodata": null,
+          "valid_pixels": 308272,
+          "total_pixels": 7391409,
+          "tags": {},
+          "min": 0.010700000450015068,
+          "max": 0.5870000123977661,
+          "mean": 0.3018651606694673
+        },
+        {
+          "band": 6,
+          "name": "B12",
+          "dtype": "float32",
+          "nodata": null,
+          "valid_pixels": 308272,
+          "total_pixels": 7391409,
+          "tags": {},
+          "min": 0.007000000216066837,
+          "max": 0.5769500136375427,
+          "mean": 0.22157686382237188
+        },
+        {
+          "band": 7,
+          "name": "LST_Celsius",
+          "dtype": "float32",
+          "nodata": null,
+          "valid_pixels": 308272,
+          "total_pixels": 7391409,
+          "tags": {},
+          "min": 30.253215789794922,
+          "max": 53.23109436035156,
+          "mean": 41.358877103330066
+        }
+      ]
+    },
+    {
+      "rel_path": "data/raw/rasters/Mysuru_Elevation_SRTM_30m.tif",
+      "size_bytes": 5164213,
+      "crs": "EPSG:32643",
+      "resolution": [
+        30.0,
+        30.0
+      ],
+      "width": 4424,
+      "height": 3390,
+      "band_count": 1,
+      "bounds_native": [
+        598560.0,
+        1297080.0,
+        731280.0,
+        1398780.0
+      ],
+      "bounds_wgs84": [
+        75.90447233505698,
+        11.725581994520878,
+        77.12932982649191,
+        12.651609282321726
+      ],
+      "nodata": null,
+      "driver": "GTiff",
+      "tags": {
+        "AREA_OR_POINT": "Area"
+      },
+      "bands": [
+        {
+          "band": 1,
+          "name": "elevation",
+          "dtype": "int16",
+          "nodata": null,
+          "valid_pixels": 14997360,
+          "total_pixels": 14997360,
+          "tags": {},
+          "min": 0.0,
+          "max": 1318.0,
+          "mean": 357.45142778462343
+        }
+      ]
+    },
+    {
+      "rel_path": "data/raw/rasters/mysuru_lst_2024.tif",
+      "size_bytes": 24364306,
+      "crs": "EPSG:32643",
+      "resolution": [
+        30.0,
+        30.0
+      ],
+      "width": 4424,
+      "height": 3390,
+      "band_count": 1,
+      "bounds_native": [
+        598560.0,
+        1297080.0,
+        731280.0,
+        1398780.0
+      ],
+      "bounds_wgs84": [
+        75.90447233505698,
+        11.725581994520878,
+        77.12932982649191,
+        12.651609282321726
+      ],
+      "nodata": -9999.0,
+      "driver": "GTiff",
+      "tags": {
+        "AREA_OR_POINT": "Area"
+      },
+      "bands": [
+        {
+          "band": 1,
+          "name": "LST_Celsius",
+          "dtype": "float32",
+          "nodata": -9999.0,
+          "valid_pixels": 6895939,
+          "total_pixels": 14997360,
+          "tags": {},
+          "min": 26.061725616455078,
+          "max": 56.11637496948242,
+          "mean": 43.341359005801436
+        }
+      ]
+    },
+    {
+      "rel_path": "data/raw/rasters/Mysuru_V3_LandCover_30m.tif",
+      "size_bytes": 897978,
+      "crs": "EPSG:32643",
+      "resolution": [
+        30.0,
+        30.0
+      ],
+      "width": 4424,
+      "height": 3390,
+      "band_count": 1,
+      "bounds_native": [
+        598560.0,
+        1297080.0,
+        731280.0,
+        1398780.0
+      ],
+      "bounds_wgs84": [
+        75.90447233505698,
+        11.725581994520878,
+        77.12932982649191,
+        12.651609282321726
+      ],
+      "nodata": 255.0,
+      "driver": "GTiff",
+      "tags": {
+        "AREA_OR_POINT": "Area"
+      },
+      "bands": [
+        {
+          "band": 1,
+          "name": null,
+          "dtype": "uint8",
+          "nodata": 255.0,
+          "valid_pixels": 7008109,
+          "total_pixels": 14997360,
+          "tags": {},
+          "min": 0.0,
+          "max": 3.0,
+          "mean": 2.250341996678419,
+          "unique_values": {
+            "0": 141786,
+            "1": 2116763,
+            "2": 594801,
+            "3": 4154759
+          }
+        }
+      ]
+    },
+    {
+      "rel_path": "data/raw/rasters/Mysuru_V3_LandCover_Prediction.tif",
+      "size_bytes": 6316643,
+      "crs": "EPSG:32643",
+      "resolution": [
+        10.0,
+        10.0
+      ],
+      "width": 13271,
+      "height": 10167,
+      "band_count": 1,
+      "bounds_native": [
+        598570.0,
+        1297100.0,
+        731280.0,
+        1398770.0
+      ],
+      "bounds_wgs84": [
+        75.90456468496296,
+        11.725762740954725,
+        77.12932907751347,
+        12.651518550437267
+      ],
+      "nodata": 255.0,
+      "driver": "GTiff",
+      "tags": {
+        "AREA_OR_POINT": "Area"
+      },
+      "bands": [
+        {
+          "band": 1,
+          "name": null,
+          "dtype": "uint8",
+          "nodata": 255.0,
+          "valid_pixels": 62997684,
+          "total_pixels": 134926257,
+          "tags": {},
+          "min": 0.0,
+          "max": 3.0,
+          "mean": 2.2435811291094447,
+          "unique_values": {
+            "0": 1252980,
+            "1": 18837281,
+            "2": 6219135,
+            "3": 36688288
+          }
+        }
+      ]
+    },
+    {
+      "rel_path": "data/raw/rasters/Mysuru_V3_Predictors_Combined.tif",
+      "size_bytes": 2334594842,
+      "crs": "EPSG:32643",
+      "resolution": [
+        10.0,
+        10.0
+      ],
+      "width": 13271,
+      "height": 10167,
+      "band_count": 9,
+      "bounds_native": [
+        598570.0,
+        1297100.0,
+        731280.0,
+        1398770.0
+      ],
+      "bounds_wgs84": [
+        75.90456468496296,
+        11.725762740954725,
+        77.12932907751347,
+        12.651518550437267
+      ],
+      "nodata": null,
+      "driver": "GTiff",
+      "tags": {
+        "AREA_OR_POINT": "Area"
+      },
+      "bands": [
+        {
+          "band": 1,
+          "name": null,
+          "dtype": "float32",
+          "nodata": null,
+          "valid_pixels": 62997684,
+          "total_pixels": 134926257,
+          "tags": {},
+          "min": 0.014149999246001244,
+          "max": 1.381600022315979,
+          "mean": 0.0677050638410994
+        },
+        {
+          "band": 2,
+          "name": null,
+          "dtype": "float32",
+          "nodata": null,
+          "valid_pixels": 62997684,
+          "total_pixels": 134926257,
+          "tags": {},
+          "min": 0.013700000010430813,
+          "max": 1.4143999814987183,
+          "mean": 0.0926507158807573
+        },
+        {
+          "band": 3,
+          "name": null,
+          "dtype": "float32",
+          "nodata": null,
+          "valid_pixels": 62997684,
+          "total_pixels": 134926257,
+          "tags": {},
+          "min": 0.008449999615550041,
+          "max": 1.4079999923706055,
+          "mean": 0.12076538741745607
+        },
+        {
+          "band": 4,
+          "name": null,
+          "dtype": "float32",
+          "nodata": null,
+          "valid_pixels": 62997684,
+          "total_pixels": 134926257,
+          "tags": {},
+          "min": 0.0,
+          "max": 1.6102999448776245,
+          "mean": 0.233853029269073
+        },
+        {
+          "band": 5,
+          "name": null,
+          "dtype": "float32",
+          "nodata": null,
+          "valid_pixels": 62997684,
+          "total_pixels": 134926257,
+          "tags": {},
+          "min": 0.00930000003427267,
+          "max": 1.4010000228881836,
+          "mean": 0.30330458523139703
+        },
+        {
+          "band": 6,
+          "name": null,
+          "dtype": "float32",
+          "nodata": null,
+          "valid_pixels": 62997684,
+          "total_pixels": 134926257,
+          "tags": {},
+          "min": 0.007000000216066837,
+          "max": 1.503100037574768,
+          "mean": 0.2262574502180278
+        },
+        {
+          "band": 7,
+          "name": null,
+          "dtype": "float32",
+          "nodata": null,
+          "valid_pixels": 62997684,
+          "total_pixels": 134926257,
+          "tags": {},
+          "min": -1.0,
+          "max": 0.9151321053504944,
+          "mean": 0.32493836292507283
+        },
+        {
+          "band": 8,
+          "name": null,
+          "dtype": "float32",
+          "nodata": null,
+          "valid_pixels": 62997684,
+          "total_pixels": 134926257,
+          "tags": {},
+          "min": -0.7563272714614868,
+          "max": 1.0,
+          "mean": 0.1224015001780975
+        },
+        {
+          "band": 9,
+          "name": null,
+          "dtype": "float32",
+          "nodata": null,
+          "valid_pixels": 62997684,
+          "total_pixels": 134926257,
+          "tags": {},
+          "min": -0.8305670619010925,
+          "max": 1.0,
+          "mean": -0.4271215274930093
+        }
+      ]
+    },
+    {
+      "rel_path": "data/raw/rasters/Mysuru_V3_Purity_30m.tif",
+      "size_bytes": 3094273,
+      "crs": "EPSG:32643",
+      "resolution": [
+        30.0,
+        30.0
+      ],
+      "width": 4424,
+      "height": 3390,
+      "band_count": 1,
+      "bounds_native": [
+        598560.0,
+        1297080.0,
+        731280.0,
+        1398780.0
+      ],
+      "bounds_wgs84": [
+        75.90447233505698,
+        11.725581994520878,
+        77.12932982649191,
+        12.651609282321726
+      ],
+      "nodata": null,
+      "driver": "GTiff",
+      "tags": {
+        "AREA_OR_POINT": "Area"
+      },
+      "bands": [
+        {
+          "band": 1,
+          "name": null,
+          "dtype": "float32",
+          "nodata": null,
+          "valid_pixels": 14997360,
+          "total_pixels": 14997360,
+          "tags": {},
+          "min": 0.0,
+          "max": 1.0,
+          "mean": 0.4191622358798319
+        }
+      ]
+    },
+    {
+      "rel_path": "data/raw/rasters/Mysuru_V3_XGBoost_Predictors-0000000000-0000011008.tif",
+      "size_bytes": 110117094,
+      "crs": "EPSG:32643",
+      "resolution": [
+        10.0,
+        10.0
+      ],
+      "width": 2263,
+      "height": 10167,
+      "band_count": 9,
+      "bounds_native": [
+        708650.0,
+        1297100.0,
+        731280.0,
+        1398770.0
+      ],
+      "bounds_wgs84": [
+        76.91446525881912,
+        11.725762740954725,
+        77.12932907751347,
+        12.646138097891008
+      ],
+      "nodata": null,
+      "driver": "GTiff",
+      "tags": {
+        "AREA_OR_POINT": "Area"
+      },
+      "bands": [
+        {
+          "band": 1,
+          "name": "B2",
+          "dtype": "float32",
+          "nodata": null,
+          "valid_pixels": 2880883,
+          "total_pixels": 23007921,
+          "tags": {},
+          "min": 0.016100000590085983,
+          "max": 0.45320001244544983,
+          "mean": 0.08155666787260098
+        },
+        {
+          "band": 2,
+          "name": "B3",
+          "dtype": "float32",
+          "nodata": null,
+          "valid_pixels": 2880883,
+          "total_pixels": 23007921,
+          "tags": {},
+          "min": 0.01590000092983246,
+          "max": 0.5080000162124634,
+          "mean": 0.1114900882631727
+        },
+        {
+          "band": 3,
+          "name": "B4",
+          "dtype": "float32",
+          "nodata": null,
+          "valid_pixels": 2880883,
+          "total_pixels": 23007921,
+          "tags": {},
+          "min": 0.009349999949336052,
+          "max": 0.5171999931335449,
+          "mean": 0.1414892344885036
+        },
+        {
+          "band": 4,
+          "name": "B8",
+          "dtype": "float32",
+          "nodata": null,
+          "valid_pixels": 2880883,
+          "total_pixels": 23007921,
+          "tags": {},
+          "min": 0.007400000002235174,
+          "max": 0.6109499931335449,
+          "mean": 0.27897832855216065
+        },
+        {
+          "band": 5,
+          "name": "B11",
+          "dtype": "float32",
+          "nodata": null,
+          "valid_pixels": 2880883,
+          "total_pixels": 23007921,
+          "tags": {},
+          "min": 0.010700000450015068,
+          "max": 0.6734499931335449,
+          "mean": 0.3121519898038279
+        },
+        {
+          "band": 6,
+          "name": "B12",
+          "dtype": "float32",
+          "nodata": null,
+          "valid_pixels": 2880883,
+          "total_pixels": 23007921,
+          "tags": {},
+          "min": 0.007000000216066837,
+          "max": 0.725849986076355,
+          "mean": 0.22833621094427153
+        },
+        {
+          "band": 7,
+          "name": "NDVI",
+          "dtype": "float32",
+          "nodata": null,
+          "valid_pixels": 2880883,
+          "total_pixels": 23007921,
+          "tags": {},
+          "min": -0.4606451690196991,
+          "max": 0.9064162373542786,
+          "mean": 0.3331143052745413
+        },
+        {
+          "band": 8,
+          "name": "NDBI",
+          "dtype": "float32",
+          "nodata": null,
+          "valid_pixels": 2880883,
+          "total_pixels": 23007921,
+          "tags": {},
+          "min": -0.6984967589378357,
+          "max": 0.6668429374694824,
+          "mean": 0.04253282268293872
+        },
+        {
+          "band": 9,
+          "name": "NDWI",
+          "dtype": "float32",
+          "nodata": null,
+          "valid_pixels": 2880883,
+          "total_pixels": 23007921,
+          "tags": {},
+          "min": -0.7932289242744446,
+          "max": 0.580381453037262,
+          "mean": -0.41738770819208326
+        }
+      ]
+    },
+    {
+      "rel_path": "data/raw/rasters/mysuru_xgb_predictors_2024-0000000000-0000011008.tif",
+      "size_bytes": 110117094,
+      "crs": "EPSG:32643",
+      "resolution": [
+        10.0,
+        10.0
+      ],
+      "width": 2263,
+      "height": 10167,
+      "band_count": 9,
+      "bounds_native": [
+        708650.0,
+        1297100.0,
+        731280.0,
+        1398770.0
+      ],
+      "bounds_wgs84": [
+        76.91446525881912,
+        11.725762740954725,
+        77.12932907751347,
+        12.646138097891008
+      ],
+      "nodata": null,
+      "driver": "GTiff",
+      "tags": {
+        "AREA_OR_POINT": "Area"
+      },
+      "bands": [
+        {
+          "band": 1,
+          "name": "B2",
+          "dtype": "float32",
+          "nodata": null,
+          "valid_pixels": 2880883,
+          "total_pixels": 23007921,
+          "tags": {},
+          "min": 0.016100000590085983,
+          "max": 0.45320001244544983,
+          "mean": 0.08155666787260098
+        },
+        {
+          "band": 2,
+          "name": "B3",
+          "dtype": "float32",
+          "nodata": null,
+          "valid_pixels": 2880883,
+          "total_pixels": 23007921,
+          "tags": {},
+          "min": 0.01590000092983246,
+          "max": 0.5080000162124634,
+          "mean": 0.1114900882631727
+        },
+        {
+          "band": 3,
+          "name": "B4",
+          "dtype": "float32",
+          "nodata": null,
+          "valid_pixels": 2880883,
+          "total_pixels": 23007921,
+          "tags": {},
+          "min": 0.009349999949336052,
+          "max": 0.5171999931335449,
+          "mean": 0.1414892344885036
+        },
+        {
+          "band": 4,
+          "name": "B8",
+          "dtype": "float32",
+          "nodata": null,
+          "valid_pixels": 2880883,
+          "total_pixels": 23007921,
+          "tags": {},
+          "min": 0.007400000002235174,
+          "max": 0.6109499931335449,
+          "mean": 0.27897832855216065
+        },
+        {
+          "band": 5,
+          "name": "B11",
+          "dtype": "float32",
+          "nodata": null,
+          "valid_pixels": 2880883,
+          "total_pixels": 23007921,
+          "tags": {},
+          "min": 0.010700000450015068,
+          "max": 0.6734499931335449,
+          "mean": 0.3121519898038279
+        },
+        {
+          "band": 6,
+          "name": "B12",
+          "dtype": "float32",
+          "nodata": null,
+          "valid_pixels": 2880883,
+          "total_pixels": 23007921,
+          "tags": {},
+          "min": 0.007000000216066837,
+          "max": 0.725849986076355,
+          "mean": 0.22833621094427153
+        },
+        {
+          "band": 7,
+          "name": "NDVI",
+          "dtype": "float32",
+          "nodata": null,
+          "valid_pixels": 2880883,
+          "total_pixels": 23007921,
+          "tags": {},
+          "min": -0.4606451690196991,
+          "max": 0.9064162373542786,
+          "mean": 0.3331143052745413
+        },
+        {
+          "band": 8,
+          "name": "NDBI",
+          "dtype": "float32",
+          "nodata": null,
+          "valid_pixels": 2880883,
+          "total_pixels": 23007921,
+          "tags": {},
+          "min": -0.6984967589378357,
+          "max": 0.6668429374694824,
+          "mean": 0.04253282268293872
+        },
+        {
+          "band": 9,
+          "name": "NDWI",
+          "dtype": "float32",
+          "nodata": null,
+          "valid_pixels": 2880883,
+          "total_pixels": 23007921,
+          "tags": {},
+          "min": -0.7932289242744446,
+          "max": 0.580381453037262,
+          "mean": -0.41738770819208326
+        }
+      ]
+    },
+    {
+      "rel_path": "data/raw/rasters/Mysuru_XGBoost_Final_Predictors-0000000000-0000011008.tif",
+      "size_bytes": 110121613,
+      "crs": "EPSG:32643",
+      "resolution": [
+        10.0,
+        10.0
+      ],
+      "width": 2263,
+      "height": 10167,
+      "band_count": 9,
+      "bounds_native": [
+        708650.0,
+        1297100.0,
+        731280.0,
+        1398770.0
+      ],
+      "bounds_wgs84": [
+        76.91446525881912,
+        11.725762740954725,
+        77.12932907751347,
+        12.646138097891008
+      ],
+      "nodata": -9999.0,
+      "driver": "GTiff",
+      "tags": {
+        "AREA_OR_POINT": "Area"
+      },
+      "bands": [
+        {
+          "band": 1,
+          "name": "B2",
+          "dtype": "float32",
+          "nodata": -9999.0,
+          "valid_pixels": 2880883,
+          "total_pixels": 23007921,
+          "tags": {},
+          "min": 0.016100000590085983,
+          "max": 0.45320001244544983,
+          "mean": 0.08155666787260098
+        },
+        {
+          "band": 2,
+          "name": "B3",
+          "dtype": "float32",
+          "nodata": -9999.0,
+          "valid_pixels": 2880883,
+          "total_pixels": 23007921,
+          "tags": {},
+          "min": 0.01590000092983246,
+          "max": 0.5080000162124634,
+          "mean": 0.1114900882631727
+        },
+        {
+          "band": 3,
+          "name": "B4",
+          "dtype": "float32",
+          "nodata": -9999.0,
+          "valid_pixels": 2880883,
+          "total_pixels": 23007921,
+          "tags": {},
+          "min": 0.009349999949336052,
+          "max": 0.5171999931335449,
+          "mean": 0.1414892344885036
+        },
+        {
+          "band": 4,
+          "name": "B8",
+          "dtype": "float32",
+          "nodata": -9999.0,
+          "valid_pixels": 2880883,
+          "total_pixels": 23007921,
+          "tags": {},
+          "min": 0.007400000002235174,
+          "max": 0.6109499931335449,
+          "mean": 0.27897832855216065
+        },
+        {
+          "band": 5,
+          "name": "B11",
+          "dtype": "float32",
+          "nodata": -9999.0,
+          "valid_pixels": 2880883,
+          "total_pixels": 23007921,
+          "tags": {},
+          "min": 0.010700000450015068,
+          "max": 0.6734499931335449,
+          "mean": 0.3121519898038279
+        },
+        {
+          "band": 6,
+          "name": "B12",
+          "dtype": "float32",
+          "nodata": -9999.0,
+          "valid_pixels": 2880883,
+          "total_pixels": 23007921,
+          "tags": {},
+          "min": 0.007000000216066837,
+          "max": 0.725849986076355,
+          "mean": 0.22833621094427153
+        },
+        {
+          "band": 7,
+          "name": "NDVI",
+          "dtype": "float32",
+          "nodata": -9999.0,
+          "valid_pixels": 2880883,
+          "total_pixels": 23007921,
+          "tags": {},
+          "min": -0.4606451690196991,
+          "max": 0.9064162373542786,
+          "mean": 0.3331143052745413
+        },
+        {
+          "band": 8,
+          "name": "NDBI",
+          "dtype": "float32",
+          "nodata": -9999.0,
+          "valid_pixels": 2880883,
+          "total_pixels": 23007921,
+          "tags": {},
+          "min": -0.6984967589378357,
+          "max": 0.6668429374694824,
+          "mean": 0.04253282268293872
+        },
+        {
+          "band": 9,
+          "name": "NDWI",
+          "dtype": "float32",
+          "nodata": -9999.0,
+          "valid_pixels": 2880883,
+          "total_pixels": 23007921,
+          "tags": {},
+          "min": -0.7932289242744446,
+          "max": 0.580381453037262,
+          "mean": -0.41738770819208326
+        }
+      ]
+    }
+  ],
+  "csvs": [
+    {
+      "rel_path": "data/raw/evaluation/District_Classwise_LST.csv",
+      "size_bytes": 193,
+      "sha256": "94c154e9a223e37ee17e55f2656044efb27feceb7dc21945b1e83a85e52ef3ab",
+      "rows": 4,
+      "columns": [
+        "Land Cover",
+        "Cells",
+        "Mean LST (\u00b0C)",
+        "Median LST (\u00b0C)"
+      ],
+      "head": [
+        {
+          "Land Cover": "Water",
+          "Cells": 141528,
+          "Mean LST (\u00b0C)": 33.624554,
+          "Median LST (\u00b0C)": 32.880676
+        },
+        {
+          "Land Cover": "Vegetation",
+          "Cells": 2095569,
+          "Mean LST (\u00b0C)": 39.936024,
+          "Median LST (\u00b0C)": 39.86198
+        },
+        {
+          "Land Cover": "Built-up",
+          "Cells": 589362,
+          "Mean LST (\u00b0C)": 43.46207,
+          "Median LST (\u00b0C)": 43.432102
+        },
+        {
+          "Land Cover": "Bare Soil",
+          "Cells": 4069480,
+          "Mean LST (\u00b0C)": 45.415375,
+          "Median LST (\u00b0C)": 45.513676
+        }
+      ]
+    },
+    {
+      "rel_path": "data/raw/evaluation/model_comparison_v2.csv",
+      "size_bytes": 99,
+      "sha256": "939f3f2997372546fdbd1c380e2e3cbc499ab66d3495dd41a60c0b46f85e9c10",
+      "rows": 2,
+      "columns": [
+        "Model",
+        "Overall accuracy (%)",
+        "Kappa",
+        "Macro F1"
+      ],
+      "head": [
+        {
+          "Model": "XGBoost",
+          "Overall accuracy (%)": 98.8,
+          "Kappa": 0.984,
+          "Macro F1": 0.988
+        },
+        {
+          "Model": "Random Forest",
+          "Overall accuracy (%)": 98.85,
+          "Kappa": 0.984,
+          "Macro F1": 0.989
+        }
+      ]
+    },
+    {
+      "rel_path": "data/raw/evaluation/Mysuru_V3_Classwise_LST.csv",
+      "size_bytes": 601,
+      "sha256": "d997217c71f95e065ba581513203be915dd33e11628eed8d22c4d9e5521f4d56",
+      "rows": 8,
+      "columns": [
+        "Cells",
+        "Class",
+        "Pixels (30 m)",
+        "Area (km\u00b2)",
+        "Mean LST (\u00b0C)",
+        "SD (\u00b0C)",
+        "Median (\u00b0C)",
+        "P5\u2013P95 (\u00b0C)"
+      ],
+      "head": [
+        {
+          "Cells": "All cells",
+          "Class": "Water",
+          "Pixels (30 m)": 141528,
+          "Area (km\u00b2)": 127.4,
+          "Mean LST (\u00b0C)": 33.62,
+          "SD (\u00b0C)": 3.31,
+          "Median (\u00b0C)": 32.88,
+          "P5\u2013P95 (\u00b0C)": "29.9\u201339.7"
+        },
+        {
+          "Cells": "All cells",
+          "Class": "Vegetation",
+          "Pixels (30 m)": 2095569,
+          "Area (km\u00b2)": 1886.0,
+          "Mean LST (\u00b0C)": 39.94,
+          "SD (\u00b0C)": 3.04,
+          "Median (\u00b0C)": 39.86,
+          "P5\u2013P95 (\u00b0C)": "35.2\u201345.0"
+        },
+        {
+          "Cells": "All cells",
+          "Class": "Built-up",
+          "Pixels (30 m)": 589362,
+          "Area (km\u00b2)": 530.4,
+          "Mean LST (\u00b0C)": 43.46,
+          "SD (\u00b0C)": 2.91,
+          "Median (\u00b0C)": 43.43,
+          "P5\u2013P95 (\u00b0C)": "38.7\u201348.3"
+        },
+        {
+          "Cells": "All cells",
+          "Class": "Bare Soil",
+          "Pixels (30 m)": 4069480,
+          "Area (km\u00b2)": 3662.5,
+          "Mean LST (\u00b0C)": 45.42,
+          "SD (\u00b0C)": 2.83,
+          "Median (\u00b0C)": 45.51,
+          "P5\u2013P95 (\u00b0C)": "40.6\u201349.9"
+        },
+        {
+          "Cells": "Uniform cells",
+          "Class": "Water",
+          "Pixels (30 m)": 116791,
+          "Area (km\u00b2)": 105.1,
+          "Mean LST (\u00b0C)": 32.83,
+          "SD (\u00b0C)": 2.85,
+          "Median (\u00b0C)": 31.93,
+          "P5\u2013P95 (\u00b0C)": "29.8\u201338.4"
+        }
+      ]
+    },
+    {
+      "rel_path": "data/raw/evaluation/Mysuru_V3_Rural_Distance_Analysis.csv",
+      "size_bytes": 290,
+      "sha256": "e5319bf797746fcb889f4958bf4672e6a6b5e39ca0a29f8d79727ccf3b392b07",
+      "rows": 4,
+      "columns": [
+        "Distance",
+        "Land cover",
+        "Pixels",
+        "Area (km2)",
+        "Mean LST (\u00b0C)",
+        "Median LST (\u00b0C)",
+        "Mean elevation (m)"
+      ],
+      "head": [
+        {
+          "Distance": "2\u20135 km",
+          "Land cover": "Vegetation",
+          "Pixels": 20404,
+          "Area (km2)": 18.36,
+          "Mean LST (\u00b0C)": 41.86,
+          "Median LST (\u00b0C)": 41.93,
+          "Mean elevation (m)": 737.55
+        },
+        {
+          "Distance": "2\u20135 km",
+          "Land cover": "Bare Soil",
+          "Pixels": 74885,
+          "Area (km2)": 67.4,
+          "Mean LST (\u00b0C)": 46.53,
+          "Median LST (\u00b0C)": 46.7,
+          "Mean elevation (m)": 743.11
+        },
+        {
+          "Distance": "5\u201310 km",
+          "Land cover": "Vegetation",
+          "Pixels": 23465,
+          "Area (km2)": 21.12,
+          "Mean LST (\u00b0C)": 42.31,
+          "Median LST (\u00b0C)": 42.3,
+          "Mean elevation (m)": 749.46
+        },
+        {
+          "Distance": "5\u201310 km",
+          "Land cover": "Bare Soil",
+          "Pixels": 120550,
+          "Area (km2)": 108.5,
+          "Mean LST (\u00b0C)": 46.03,
+          "Median LST (\u00b0C)": 46.0,
+          "Mean elevation (m)": 751.14
+        }
+      ]
+    },
+    {
+      "rel_path": "data/raw/evaluation/Mysuru_V3_SUHI.csv",
+      "size_bytes": 234,
+      "sha256": "847c715b72142ff9eb6ceb2e0c636423ff4494ad3c078a99623356f762e9945a",
+      "rows": 2,
+      "columns": [
+        "Cells",
+        "Urban mean LST (\u00b0C)",
+        "Rural mean LST (\u00b0C)",
+        "SUHI (\u00b0C)",
+        "Urban cells",
+        "Rural cells",
+        "Urban area (km2)",
+        "Rural area (km2)"
+      ],
+      "head": [
+        {
+          "Cells": "All cells",
+          "Urban mean LST (\u00b0C)": 42.2,
+          "Rural mean LST (\u00b0C)": 45.47,
+          "SUHI (\u00b0C)": -3.26,
+          "Urban cells": 128162,
+          "Rural cells": 239304,
+          "Urban area (km2)": 115.35,
+          "Rural area (km2)": 215.37
+        },
+        {
+          "Cells": "High-purity cells",
+          "Urban mean LST (\u00b0C)": 42.15,
+          "Rural mean LST (\u00b0C)": 45.83,
+          "SUHI (\u00b0C)": -3.68,
+          "Urban cells": 87142,
+          "Rural cells": 181811,
+          "Urban area (km2)": 78.43,
+          "Rural area (km2)": 163.63
+        }
+      ]
+    },
+    {
+      "rel_path": "data/raw/evaluation/Mysuru_XGBoost_Classwise_LST_Results.csv",
+      "size_bytes": 259,
+      "sha256": "a1160400b67e8c42aafb57dc03e70d95387715b033daff8410b89eaa04348ba5",
+      "rows": 4,
+      "columns": [
+        "Land-cover class",
+        "Valid pixels",
+        "Mean LST (\u00b0C)",
+        "Minimum LST (\u00b0C)",
+        "Maximum LST (\u00b0C)",
+        "Area (km\u00b2)"
+      ],
+      "head": [
+        {
+          "Land-cover class": "Water",
+          "Valid pixels": 144472,
+          "Mean LST (\u00b0C)": 33.81,
+          "Minimum LST (\u00b0C)": 26.25,
+          "Maximum LST (\u00b0C)": 52.03,
+          "Area (km\u00b2)": 130.02
+        },
+        {
+          "Land-cover class": "Vegetation",
+          "Valid pixels": 1026034,
+          "Mean LST (\u00b0C)": 39.22,
+          "Minimum LST (\u00b0C)": 29.9,
+          "Maximum LST (\u00b0C)": 53.69,
+          "Area (km\u00b2)": 923.43
+        },
+        {
+          "Land-cover class": "Built-up",
+          "Valid pixels": 876573,
+          "Mean LST (\u00b0C)": 43.84,
+          "Minimum LST (\u00b0C)": 26.06,
+          "Maximum LST (\u00b0C)": 55.88,
+          "Area (km\u00b2)": 788.92
+        },
+        {
+          "Land-cover class": "Bare Soil",
+          "Valid pixels": 4848860,
+          "Mean LST (\u00b0C)": 44.41,
+          "Minimum LST (\u00b0C)": 26.82,
+          "Maximum LST (\u00b0C)": 56.12,
+          "Area (km\u00b2)": 4363.97
+        }
+      ]
+    },
+    {
+      "rel_path": "data/raw/evaluation/SUHI_Results_Table.csv",
+      "size_bytes": 273,
+      "sha256": "c3c32387677782c8c856204b7a22de09442ef70ce6a6ba77ad54045349065f3d",
+      "rows": 2,
+      "columns": [
+        "Analysis",
+        "Urban Mean LST (\u00b0C)",
+        "Rural Mean LST (\u00b0C)",
+        "SUHI (\u00b0C)",
+        "Urban Cells",
+        "Rural Cells",
+        "Urban Area (km\u00b2)",
+        "Rural Area (km\u00b2)"
+      ],
+      "head": [
+        {
+          "Analysis": "All valid cells",
+          "Urban Mean LST (\u00b0C)": 42.14894,
+          "Rural Mean LST (\u00b0C)": 45.43928,
+          "SUHI (\u00b0C)": -3.2903404,
+          "Urban Cells": 87142,
+          "Rural Cells": 242669,
+          "Urban Area (km\u00b2)": 78.4278,
+          "Rural Area (km\u00b2)": 218.4021
+        },
+        {
+          "Analysis": "High-purity cells",
+          "Urban Mean LST (\u00b0C)": 42.14894,
+          "Rural Mean LST (\u00b0C)": 45.79844,
+          "SUHI (\u00b0C)": -3.649498,
+          "Urban Cells": 87142,
+          "Rural Cells": 184231,
+          "Urban Area (km\u00b2)": 78.4278,
+          "Rural Area (km\u00b2)": 165.8079
+        }
+      ]
+    },
+    {
+      "rel_path": "data/raw/evaluation/Urban_Rural_Composition.csv",
+      "size_bytes": 267,
+      "sha256": "fe51849e4dd673e94f1bdd23d3d153f8cbe6c9d3ff4ad0703abfa8de18d04704",
+      "rows": 5,
+      "columns": [
+        "Zone",
+        "Land Cover",
+        "Cells",
+        "Area (km\u00b2)",
+        "Mean LST (\u00b0C)"
+      ],
+      "head": [
+        {
+          "Zone": "Urban",
+          "Land Cover": "Vegetation",
+          "Cells": 8019,
+          "Area (km\u00b2)": 7.217099999999999,
+          "Mean LST (\u00b0C)": 38.91723
+        },
+        {
+          "Zone": "Urban",
+          "Land Cover": "Built-up",
+          "Cells": 72744,
+          "Area (km\u00b2)": 65.4696,
+          "Mean LST (\u00b0C)": 42.288605
+        },
+        {
+          "Zone": "Urban",
+          "Land Cover": "Bare Soil",
+          "Cells": 6379,
+          "Area (km\u00b2)": 5.741099999999999,
+          "Mean LST (\u00b0C)": 44.618797
+        },
+        {
+          "Zone": "Rural",
+          "Land Cover": "Vegetation",
+          "Cells": 45209,
+          "Area (km\u00b2)": 40.6881,
+          "Mean LST (\u00b0C)": 42.06527
+        },
+        {
+          "Zone": "Rural",
+          "Land Cover": "Bare Soil",
+          "Cells": 197460,
+          "Area (km\u00b2)": 177.714,
+          "Mean LST (\u00b0C)": 46.211773
+        }
+      ]
+    },
+    {
+      "rel_path": "data/raw/evaluation/validation_points_v3 (1).csv",
+      "size_bytes": 9370,
+      "sha256": "884a89f99a99c54ae61c83da08336d921c3eaee5917299ec909d8e90910af0d2",
+      "rows": 200,
+      "columns": [
+        "point_id",
+        "longitude",
+        "latitude",
+        "mapped_class",
+        "true_class"
+      ],
+      "head": [
+        {
+          "point_id": 59,
+          "longitude": 76.33026499,
+          "latitude": 11.75102081,
+          "mapped_class": "Vegetation",
+          "true_class": "Vegetation"
+        },
+        {
+          "point_id": 41,
+          "longitude": 76.47691444,
+          "latitude": 12.09565333,
+          "mapped_class": "Water",
+          "true_class": "Water"
+        },
+        {
+          "point_id": 35,
+          "longitude": 76.21583751,
+          "latitude": 11.9159077,
+          "mapped_class": "Water",
+          "true_class": "Water"
+        },
+        {
+          "point_id": 103,
+          "longitude": 76.64375489,
+          "latitude": 12.27750202,
+          "mapped_class": "Built-up",
+          "true_class": "Built-up"
+        },
+        {
+          "point_id": 185,
+          "longitude": 76.33016444,
+          "latitude": 11.95770388,
+          "mapped_class": "Bare Soil",
+          "true_class": "Bare Soil"
+        }
+      ]
+    },
+    {
+      "rel_path": "data/raw/evaluation/validation_points_v3.csv",
+      "size_bytes": 10057,
+      "sha256": "e927dae1fc2ac12bfa6c6f405380bf0e431b0ceb9be7e8a107ca666eb1d87ef6",
+      "rows": 200,
+      "columns": [
+        "point_id",
+        "longitude",
+        "latitude",
+        "mapped_class",
+        "true_class"
+      ],
+      "head": [
+        {
+          "point_id": 59,
+          "longitude": 76.33026498611503,
+          "latitude": 11.751020811096632,
+          "mapped_class": "Vegetation",
+          "true_class": NaN
+        },
+        {
+          "point_id": 41,
+          "longitude": 76.47691444099655,
+          "latitude": 12.095653327354746,
+          "mapped_class": "Water",
+          "true_class": NaN
+        },
+        {
+          "point_id": 35,
+          "longitude": 76.21583750633613,
+          "latitude": 11.915907701494381,
+          "mapped_class": "Water",
+          "true_class": NaN
+        },
+        {
+          "point_id": 103,
+          "longitude": 76.64375488955223,
+          "latitude": 12.277502020355765,
+          "mapped_class": "Built-up",
+          "true_class": NaN
+        },
+        {
+          "point_id": 185,
+          "longitude": 76.33016443575121,
+          "latitude": 11.95770388355086,
+          "mapped_class": "Bare Soil",
+          "true_class": NaN
+        }
+      ]
+    },
+    {
+      "rel_path": "data/raw/training/reference_points_v1.csv",
+      "size_bytes": 2082,
+      "sha256": "0b176cd3ad57ab636f88b63490af18f83eadfcedf6510d7f9854cc087669be19",
+      "rows": 11,
+      "columns": [
+        "system:index",
+        "B11",
+        "B12",
+        "B2",
+        "B3",
+        "B4",
+        "B8",
+        "LST_Celsius",
+        "class",
+        "class_id",
+        "name",
+        ".geo"
+      ],
+      "head": [
+        {
+          "system:index": "0_0",
+          "B11": 0.1964,
+          "B12": 0.1292,
+          "B2": 0.0534,
+          "B3": 0.07,
+          "B4": 0.0723,
+          "B8": 0.2269,
+          "LST_Celsius": 38.2942,
+          "class": "Water",
+          "class_id": 0,
+          "name": "Kukkarahalli Lake",
+          ".geo": "{\"geodesic\":false,\"type\":\"Point\",\"coordinates\":[76.61501987857949,12.314959314230315]}"
+        },
+        {
+          "system:index": "1_0",
+          "B11": 0.4205,
+          "B12": 0.2965,
+          "B2": 0.0848,
+          "B3": 0.1139,
+          "B4": 0.1755,
+          "B8": 0.2805,
+          "LST_Celsius": 41.84098,
+          "class": "Water",
+          "class_id": 0,
+          "name": "Karanji Lake",
+          ".geo": "{\"geodesic\":false,\"type\":\"Point\",\"coordinates\":[76.67403919274614,12.286123393610078]}"
+        },
+        {
+          "system:index": "2_0",
+          "B11": 0.2956,
+          "B12": 0.2489,
+          "B2": 0.1005,
+          "B3": 0.128,
+          "B4": 0.1662,
+          "B8": 0.2506,
+          "LST_Celsius": 44.51356,
+          "class": "Water",
+          "class_id": 0,
+          "name": "Lingambudhi Lake",
+          ".geo": "{\"geodesic\":false,\"type\":\"Point\",\"coordinates\":[76.60801301936336,12.265102815961681]}"
+        },
+        {
+          "system:index": "3_0",
+          "B11": 0.2673,
+          "B12": 0.1871,
+          "B2": 0.0747,
+          "B3": 0.1047,
+          "B4": 0.129,
+          "B8": 0.2779,
+          "LST_Celsius": 39.593796,
+          "class": "Dense vegetation",
+          "class_id": 1,
+          "name": "Kukkarahalli Park",
+          ".geo": "{\"geodesic\":false,\"type\":\"Point\",\"coordinates\":[76.60989948146,12.314959314230315]}"
+        },
+        {
+          "system:index": "4_0",
+          "B11": 0.36299998,
+          "B12": 0.3087,
+          "B2": 0.15195,
+          "B3": 0.1724,
+          "B4": 0.2013,
+          "B8": 0.29385,
+          "LST_Celsius": 37.820885,
+          "class": "Dense vegetation",
+          "class_id": 1,
+          "name": "Chamundi Hills",
+          ".geo": "{\"geodesic\":false,\"type\":\"Point\",\"coordinates\":[76.66999677396761,12.269953718495927]}"
+        }
+      ]
+    },
+    {
+      "rel_path": "data/raw/training/training_samples_v2.csv",
+      "size_bytes": 935530,
+      "sha256": "dcf6d8b8bdba40dc65d34a2d219a12c5fd93c36af7fc86d0951185119c859912",
+      "rows": 7383,
+      "columns": [
+        "poly_id",
+        "random",
+        "class",
+        "class_name",
+        "LST_Celsius",
+        "B2",
+        "B3",
+        "B4",
+        "B8",
+        "B11",
+        "B12",
+        "NDVI",
+        "NDBI",
+        "NDWI"
+      ],
+      "head": [
+        {
+          "poly_id": 0.0,
+          "random": 0.43178715279972113,
+          "class": 0,
+          "class_name": "water",
+          "LST_Celsius": 29.715588,
+          "B2": 0.061449997,
+          "B3": 0.07245,
+          "B4": 0.056199998,
+          "B8": 0.047650002,
+          "B11": 0.0431,
+          "B12": 0.0404,
+          "NDVI": -0.08233024,
+          "NDBI": -0.05013777,
+          "NDWI": 0.20649455
+        },
+        {
+          "poly_id": 0.0,
+          "random": 0.43178715279972113,
+          "class": 0,
+          "class_name": "water",
+          "LST_Celsius": 29.73268,
+          "B2": 0.0648,
+          "B3": 0.072500005,
+          "B4": 0.0576,
+          "B8": 0.047750004,
+          "B11": 0.0431,
+          "B12": 0.0404,
+          "NDVI": -0.09349782,
+          "NDBI": -0.051183313,
+          "NDWI": 0.2058212
+        },
+        {
+          "poly_id": 0.0,
+          "random": 0.43178715279972113,
+          "class": 0,
+          "class_name": "water",
+          "LST_Celsius": 29.73268,
+          "B2": 0.0638,
+          "B3": 0.071,
+          "B4": 0.0563,
+          "B8": 0.0462,
+          "B11": 0.0404,
+          "B12": 0.0378,
+          "NDVI": -0.09853658,
+          "NDBI": -0.06697461,
+          "NDWI": 0.21160412
+        },
+        {
+          "poly_id": 0.0,
+          "random": 0.43178715279972113,
+          "class": 0,
+          "class_name": "water",
+          "LST_Celsius": 29.73268,
+          "B2": 0.0618,
+          "B3": 0.06995,
+          "B4": 0.0548,
+          "B8": 0.0451,
+          "B11": 0.0404,
+          "B12": 0.0378,
+          "NDVI": -0.0970971,
+          "NDBI": -0.05497078,
+          "NDWI": 0.21599305
+        },
+        {
+          "poly_id": 0.0,
+          "random": 0.43178715279972113,
+          "class": 0,
+          "class_name": "water",
+          "LST_Celsius": 29.715588,
+          "B2": 0.0622,
+          "B3": 0.070199996,
+          "B4": 0.056599997,
+          "B8": 0.0484,
+          "B11": 0.0431,
+          "B12": 0.0404,
+          "NDVI": -0.07809521,
+          "NDBI": -0.0579235,
+          "NDWI": 0.18381111
+        }
+      ]
+    },
+    {
+      "rel_path": "data/raw/training/training_samples_v2__20261112_1az5cA.csv",
+      "size_bytes": 1046940,
+      "sha256": "298462caab3c974aaf0a2b1e76e8ce067471a0179401b16d2efb98c216196b81",
+      "rows": 7612,
+      "columns": [
+        "poly_id",
+        "random",
+        "class",
+        "class_name",
+        "LST_Celsius",
+        "B2",
+        "B3",
+        "B4",
+        "B8",
+        "B11",
+        "B12",
+        "NDVI",
+        "NDBI",
+        "NDWI"
+      ],
+      "head": [
+        {
+          "poly_id": "water_1_1_1_0",
+          "random": 0.3706480503071644,
+          "class": 0,
+          "class_name": "water",
+          "LST_Celsius": 29.715588,
+          "B2": 0.0622,
+          "B3": 0.070199996,
+          "B4": 0.056599997,
+          "B8": 0.0484,
+          "B11": 0.0431,
+          "B12": 0.0404,
+          "NDVI": -0.07809521,
+          "NDBI": -0.0579235,
+          "NDWI": 0.18381111
+        },
+        {
+          "poly_id": "water_1_1_1_0",
+          "random": 0.3706480503071644,
+          "class": 0,
+          "class_name": "water",
+          "LST_Celsius": 29.739515,
+          "B2": 0.0617,
+          "B3": 0.07125,
+          "B4": 0.057900004,
+          "B8": 0.0485,
+          "B11": 0.0431,
+          "B12": 0.0404,
+          "NDVI": -0.088345885,
+          "NDBI": -0.058951985,
+          "NDWI": 0.1899791
+        },
+        {
+          "poly_id": "water_1_1_1_0",
+          "random": 0.3706480503071644,
+          "class": 0,
+          "class_name": "water",
+          "LST_Celsius": 29.739515,
+          "B2": 0.06115,
+          "B3": 0.07015,
+          "B4": 0.055,
+          "B8": 0.04625,
+          "B11": 0.0404,
+          "B12": 0.0378,
+          "NDVI": -0.08641975,
+          "NDBI": -0.06751301,
+          "NDWI": 0.20532647
+        },
+        {
+          "poly_id": "water_1_1_1_0",
+          "random": 0.3706480503071644,
+          "class": 0,
+          "class_name": "water",
+          "LST_Celsius": 29.739515,
+          "B2": 0.0616,
+          "B3": 0.0672,
+          "B4": 0.0539,
+          "B8": 0.045199998,
+          "B11": 0.0404,
+          "B12": 0.0378,
+          "NDVI": -0.08779013,
+          "NDBI": -0.05607476,
+          "NDWI": 0.19572954
+        },
+        {
+          "poly_id": "water_1_1_1_0",
+          "random": 0.3706480503071644,
+          "class": 0,
+          "class_name": "water",
+          "LST_Celsius": 29.715588,
+          "B2": 0.061100002,
+          "B3": 0.0714,
+          "B4": 0.0573,
+          "B8": 0.049,
+          "B11": 0.0426,
+          "B12": 0.0397,
+          "NDVI": -0.07808093,
+          "NDBI": -0.069869004,
+          "NDWI": 0.18604654
+        }
+      ]
+    },
+    {
+      "rel_path": "data/raw/training/training_samples_v2__20261120_1O-uU4.csv",
+      "size_bytes": 935530,
+      "sha256": "4ac4fa505b8d29592c6e09503fe31315bfa80801065e2ad7d7a10e33db86bcac",
+      "rows": 7383,
+      "columns": [
+        "poly_id",
+        "random",
+        "class",
+        "class_name",
+        "LST_Celsius",
+        "B2",
+        "B3",
+        "B4",
+        "B8",
+        "B11",
+        "B12",
+        "NDVI",
+        "NDBI",
+        "NDWI"
+      ],
+      "head": [
+        {
+          "poly_id": 0.0,
+          "random": 0.43178715279972113,
+          "class": 0,
+          "class_name": "water",
+          "LST_Celsius": 29.715588,
+          "B2": 0.061449997,
+          "B3": 0.07245,
+          "B4": 0.056199998,
+          "B8": 0.047650002,
+          "B11": 0.0431,
+          "B12": 0.0404,
+          "NDVI": -0.08233024,
+          "NDBI": -0.05013777,
+          "NDWI": 0.20649455
+        },
+        {
+          "poly_id": 0.0,
+          "random": 0.43178715279972113,
+          "class": 0,
+          "class_name": "water",
+          "LST_Celsius": 29.73268,
+          "B2": 0.0648,
+          "B3": 0.072500005,
+          "B4": 0.0576,
+          "B8": 0.047750004,
+          "B11": 0.0431,
+          "B12": 0.0404,
+          "NDVI": -0.09349782,
+          "NDBI": -0.051183313,
+          "NDWI": 0.2058212
+        },
+        {
+          "poly_id": 0.0,
+          "random": 0.43178715279972113,
+          "class": 0,
+          "class_name": "water",
+          "LST_Celsius": 29.73268,
+          "B2": 0.0638,
+          "B3": 0.071,
+          "B4": 0.0563,
+          "B8": 0.0462,
+          "B11": 0.0404,
+          "B12": 0.0378,
+          "NDVI": -0.09853658,
+          "NDBI": -0.06697461,
+          "NDWI": 0.21160412
+        },
+        {
+          "poly_id": 0.0,
+          "random": 0.43178715279972113,
+          "class": 0,
+          "class_name": "water",
+          "LST_Celsius": 29.73268,
+          "B2": 0.0618,
+          "B3": 0.06995,
+          "B4": 0.0548,
+          "B8": 0.0451,
+          "B11": 0.0404,
+          "B12": 0.0378,
+          "NDVI": -0.0970971,
+          "NDBI": -0.05497078,
+          "NDWI": 0.21599305
+        },
+        {
+          "poly_id": 0.0,
+          "random": 0.43178715279972113,
+          "class": 0,
+          "class_name": "water",
+          "LST_Celsius": 29.715588,
+          "B2": 0.0622,
+          "B3": 0.070199996,
+          "B4": 0.056599997,
+          "B8": 0.0484,
+          "B11": 0.0431,
+          "B12": 0.0404,
+          "NDVI": -0.07809521,
+          "NDBI": -0.0579235,
+          "NDWI": 0.18381111
+        }
+      ]
+    },
+    {
+      "rel_path": "data/raw/training/training_samples_v2__20261121_1K5w-F.csv",
+      "size_bytes": 935530,
+      "sha256": "2e90b20f5c1394483ceea0c2e21a70d102de9b5f62a831223fea94e51a5c82b3",
+      "rows": 7383,
+      "columns": [
+        "poly_id",
+        "random",
+        "class",
+        "class_name",
+        "LST_Celsius",
+        "B2",
+        "B3",
+        "B4",
+        "B8",
+        "B11",
+        "B12",
+        "NDVI",
+        "NDBI",
+        "NDWI"
+      ],
+      "head": [
+        {
+          "poly_id": 0.0,
+          "random": 0.43178715279972113,
+          "class": 0,
+          "class_name": "water",
+          "LST_Celsius": 29.715588,
+          "B2": 0.061449997,
+          "B3": 0.07245,
+          "B4": 0.056199998,
+          "B8": 0.047650002,
+          "B11": 0.0431,
+          "B12": 0.0404,
+          "NDVI": -0.08233024,
+          "NDBI": -0.05013777,
+          "NDWI": 0.20649455
+        },
+        {
+          "poly_id": 0.0,
+          "random": 0.43178715279972113,
+          "class": 0,
+          "class_name": "water",
+          "LST_Celsius": 29.73268,
+          "B2": 0.0648,
+          "B3": 0.072500005,
+          "B4": 0.0576,
+          "B8": 0.047750004,
+          "B11": 0.0431,
+          "B12": 0.0404,
+          "NDVI": -0.09349782,
+          "NDBI": -0.051183313,
+          "NDWI": 0.2058212
+        },
+        {
+          "poly_id": 0.0,
+          "random": 0.43178715279972113,
+          "class": 0,
+          "class_name": "water",
+          "LST_Celsius": 29.73268,
+          "B2": 0.0638,
+          "B3": 0.071,
+          "B4": 0.0563,
+          "B8": 0.0462,
+          "B11": 0.0404,
+          "B12": 0.0378,
+          "NDVI": -0.09853658,
+          "NDBI": -0.06697461,
+          "NDWI": 0.21160412
+        },
+        {
+          "poly_id": 0.0,
+          "random": 0.43178715279972113,
+          "class": 0,
+          "class_name": "water",
+          "LST_Celsius": 29.73268,
+          "B2": 0.0618,
+          "B3": 0.06995,
+          "B4": 0.0548,
+          "B8": 0.0451,
+          "B11": 0.0404,
+          "B12": 0.0378,
+          "NDVI": -0.0970971,
+          "NDBI": -0.05497078,
+          "NDWI": 0.21599305
+        },
+        {
+          "poly_id": 0.0,
+          "random": 0.43178715279972113,
+          "class": 0,
+          "class_name": "water",
+          "LST_Celsius": 29.715588,
+          "B2": 0.0622,
+          "B3": 0.070199996,
+          "B4": 0.056599997,
+          "B8": 0.0484,
+          "B11": 0.0431,
+          "B12": 0.0404,
+          "NDVI": -0.07809521,
+          "NDBI": -0.0579235,
+          "NDWI": 0.18381111
+        }
+      ]
+    },
+    {
+      "rel_path": "data/raw/training/training_samples_v3.csv",
+      "size_bytes": 1067898,
+      "sha256": "16b1124481c1a8c29997e9dde6320708522c6671b1ddb17280f5a9078695260a",
+      "rows": 8427,
+      "columns": [
+        "poly_id",
+        "random",
+        "class",
+        "class_name",
+        "LST_Celsius",
+        "B2",
+        "B3",
+        "B4",
+        "B8",
+        "B11",
+        "B12",
+        "NDVI",
+        "NDBI",
+        "NDWI"
+      ],
+      "head": [
+        {
+          "poly_id": 0.0,
+          "random": 0.5269393132166764,
+          "class": 0,
+          "class_name": "water",
+          "LST_Celsius": 29.715588,
+          "B2": 0.061449997,
+          "B3": 0.07245,
+          "B4": 0.056199998,
+          "B8": 0.047650002,
+          "B11": 0.0431,
+          "B12": 0.0404,
+          "NDVI": -0.08233024,
+          "NDBI": -0.05013777,
+          "NDWI": 0.20649455
+        },
+        {
+          "poly_id": 0.0,
+          "random": 0.5269393132166764,
+          "class": 0,
+          "class_name": "water",
+          "LST_Celsius": 29.73268,
+          "B2": 0.0648,
+          "B3": 0.072500005,
+          "B4": 0.0576,
+          "B8": 0.047750004,
+          "B11": 0.0431,
+          "B12": 0.0404,
+          "NDVI": -0.09349782,
+          "NDBI": -0.051183313,
+          "NDWI": 0.2058212
+        },
+        {
+          "poly_id": 0.0,
+          "random": 0.5269393132166764,
+          "class": 0,
+          "class_name": "water",
+          "LST_Celsius": 29.73268,
+          "B2": 0.0638,
+          "B3": 0.071,
+          "B4": 0.0563,
+          "B8": 0.0462,
+          "B11": 0.0404,
+          "B12": 0.0378,
+          "NDVI": -0.09853658,
+          "NDBI": -0.06697461,
+          "NDWI": 0.21160412
+        },
+        {
+          "poly_id": 0.0,
+          "random": 0.5269393132166764,
+          "class": 0,
+          "class_name": "water",
+          "LST_Celsius": 29.73268,
+          "B2": 0.0618,
+          "B3": 0.06995,
+          "B4": 0.0548,
+          "B8": 0.0451,
+          "B11": 0.0404,
+          "B12": 0.0378,
+          "NDVI": -0.0970971,
+          "NDBI": -0.05497078,
+          "NDWI": 0.21599305
+        },
+        {
+          "poly_id": 0.0,
+          "random": 0.5269393132166764,
+          "class": 0,
+          "class_name": "water",
+          "LST_Celsius": 29.715588,
+          "B2": 0.0622,
+          "B3": 0.070199996,
+          "B4": 0.056599997,
+          "B8": 0.0484,
+          "B11": 0.0431,
+          "B12": 0.0404,
+          "NDVI": -0.07809521,
+          "NDBI": -0.0579235,
+          "NDWI": 0.18381111
+        }
+      ]
+    },
+    {
+      "rel_path": "data/raw/training/training_samples_v3__20261126_11zFrq.csv",
+      "size_bytes": 1068589,
+      "sha256": "6539e70020b02622fbd0125fcf324b601ca5fbd1430d51a1a67a3146a8eb7ba7",
+      "rows": 8427,
+      "columns": [
+        "poly_id",
+        "random",
+        "class",
+        "class_name",
+        "LST_Celsius",
+        "B2",
+        "B3",
+        "B4",
+        "B8",
+        "B11",
+        "B12",
+        "NDVI",
+        "NDBI",
+        "NDWI"
+      ],
+      "head": [
+        {
+          "poly_id": 0.0,
+          "random": 0.11811598585753658,
+          "class": 0,
+          "class_name": "water",
+          "LST_Celsius": 29.715588,
+          "B2": 0.061449997,
+          "B3": 0.07245,
+          "B4": 0.056199998,
+          "B8": 0.047650002,
+          "B11": 0.0431,
+          "B12": 0.0404,
+          "NDVI": -0.08233024,
+          "NDBI": -0.05013777,
+          "NDWI": 0.20649455
+        },
+        {
+          "poly_id": 0.0,
+          "random": 0.11811598585753658,
+          "class": 0,
+          "class_name": "water",
+          "LST_Celsius": 29.73268,
+          "B2": 0.0648,
+          "B3": 0.072500005,
+          "B4": 0.0576,
+          "B8": 0.047750004,
+          "B11": 0.0431,
+          "B12": 0.0404,
+          "NDVI": -0.09349782,
+          "NDBI": -0.051183313,
+          "NDWI": 0.2058212
+        },
+        {
+          "poly_id": 0.0,
+          "random": 0.11811598585753658,
+          "class": 0,
+          "class_name": "water",
+          "LST_Celsius": 29.73268,
+          "B2": 0.0638,
+          "B3": 0.071,
+          "B4": 0.0563,
+          "B8": 0.0462,
+          "B11": 0.0404,
+          "B12": 0.0378,
+          "NDVI": -0.09853658,
+          "NDBI": -0.06697461,
+          "NDWI": 0.21160412
+        },
+        {
+          "poly_id": 0.0,
+          "random": 0.11811598585753658,
+          "class": 0,
+          "class_name": "water",
+          "LST_Celsius": 29.73268,
+          "B2": 0.0618,
+          "B3": 0.06995,
+          "B4": 0.0548,
+          "B8": 0.0451,
+          "B11": 0.0404,
+          "B12": 0.0378,
+          "NDVI": -0.0970971,
+          "NDBI": -0.05497078,
+          "NDWI": 0.21599305
+        },
+        {
+          "poly_id": 0.0,
+          "random": 0.11811598585753658,
+          "class": 0,
+          "class_name": "water",
+          "LST_Celsius": 29.715588,
+          "B2": 0.0622,
+          "B3": 0.070199996,
+          "B4": 0.056599997,
+          "B8": 0.0484,
+          "B11": 0.0431,
+          "B12": 0.0404,
+          "NDVI": -0.07809521,
+          "NDBI": -0.0579235,
+          "NDWI": 0.18381111
+        }
+      ]
+    }
+  ],
+  "pkls": [
+    {
+      "rel_path": "data/raw/model/03_models/mysuru_feature_columns.pkl",
+      "size_bytes": 69,
+      "sha256": "db3a00368c48c5d107da5389a6d3844389467c4b1979d2d171d8b863f4c88910"
+    },
+    {
+      "rel_path": "data/raw/model/03_models/mysuru_feature_columns_v2.pkl",
+      "size_bytes": 69,
+      "sha256": "db3a00368c48c5d107da5389a6d3844389467c4b1979d2d171d8b863f4c88910"
+    },
+    {
+      "rel_path": "data/raw/model/03_models/mysuru_xgboost_landcover.pkl",
+      "size_bytes": 795172,
+      "sha256": "8f00551701815b056f37c70cf45ed0ec816b2cfa34c437a0161a254f1bd0ccc5"
+    },
+    {
+      "rel_path": "data/raw/model/03_models/mysuru_xgboost_landcover_v2.pkl",
+      "size_bytes": 749437,
+      "sha256": "609bc656d029265027aeec55bc41eae8e767c9dcb687e8039e12ed0cf549ae2c"
+    },
+    {
+      "rel_path": "data/raw/model/mysuru_feature_columns_v3.pkl",
+      "size_bytes": 69,
+      "sha256": "db3a00368c48c5d107da5389a6d3844389467c4b1979d2d171d8b863f4c88910"
+    },
+    {
+      "rel_path": "data/raw/model/mysuru_xgboost_landcover_v3.pkl",
+      "size_bytes": 960974,
+      "sha256": "f7fca663b34763a23b5f1e038855a864321c316f525b4de483c38370f51ef064"
+    }
+  ],
+  "images": [
+    {
+      "rel_path": "data/raw/images/07_report_figures/Figure_5_1_LandCover.png",
+      "size_bytes": 3324128,
+      "sha256": "40de3acbff2c8d97697a4aad6ae53dc53b56e3c3ee6f8255e690a769cbede9da"
+    },
+    {
+      "rel_path": "data/raw/images/07_report_figures/Figure_5_2_LST.png",
+      "size_bytes": 2592611,
+      "sha256": "ee6ac0851b56120997259f70dc53adff90bc779b68b73369f6c38aa3c9f2fe16"
+    },
+    {
+      "rel_path": "data/raw/images/07_report_figures/Figure_5_3_Model_Evaluation.png",
+      "size_bytes": 86049,
+      "sha256": "ba67b6b7c5b586763c234f5cdeeceb8313b0cf410413279b5c2244c3adade0ac"
+    },
+    {
+      "rel_path": "data/raw/images/07_report_figures/Figure_5_4_Classwise_LST.png",
+      "size_bytes": 98266,
+      "sha256": "d4fa76786ce5d033cfd51a2bb001a537c0f0c24ae5283f88cfb42d8b607df12b"
+    },
+    {
+      "rel_path": "data/raw/images/07_report_figures/Figure_5_5_Urban_Rural_Masks.png",
+      "size_bytes": 3129131,
+      "sha256": "01034a1d3a984eb29877748cc207ab271f013346ece056514c2b4a0111dd5621"
+    },
+    {
+      "rel_path": "data/raw/images/07_report_figures/Figure_5_6_SUHI_Results.png",
+      "size_bytes": 93390,
+      "sha256": "9f491fea43e46726ca71b7b4f60894645e9cb2728b23d170e5e2268dc99b3790"
+    },
+    {
+      "rel_path": "data/raw/images/07_report_figures/Figure_5_7_Uniform_LST.png",
+      "size_bytes": 126606,
+      "sha256": "ab2623375f1c99683e25f7c8c90e5685440446721f1ebf58d38e2b2cfe8f68bb"
+    },
+    {
+      "rel_path": "data/raw/images/Fig_LST.png",
+      "size_bytes": 3814820,
+      "sha256": "d9a76bd508b8e5b7be63181d06d7276c168cc23cd678e4085f4fe850495b83be"
+    },
+    {
+      "rel_path": "data/raw/images/Fig_LST_Boxplot.png",
+      "size_bytes": 201291,
+      "sha256": "66c0f1c6ca40231bc04c0540cc21a9c5da40f369149459842239ea0ddef574ee"
+    },
+    {
+      "rel_path": "data/raw/images/Fig_LST_Boxplot_Uniform.png",
+      "size_bytes": 111052,
+      "sha256": "f57402ad4b6e15286dee45dc53d868a82b9bca8c0f9a8148ba7eae5300e5c327"
+    },
+    {
+      "rel_path": "data/raw/images/Mysuru_V3_LandCover_Map.png",
+      "size_bytes": 1196650,
+      "sha256": "4ea65069607e03ce677cce0bb51aaae56eef3a5e9398ad45d84baf740872a47b"
+    },
+    {
+      "rel_path": "data/raw/images/Mysuru_V3_LandCover_Map_Final.png",
+      "size_bytes": 214057,
+      "sha256": "18ca3eeff5aba6c0f100350d31d6f93ba9f76f0ce0903b831661e8d1c7b74aa6"
+    },
+    {
+      "rel_path": "data/raw/images/Mysuru_V3_Rural_Landcover_Check.png",
+      "size_bytes": 917053,
+      "sha256": "1c57bc425dd1f3d1f072ddff693a1ec162abf3b46f1816113b6165da0988f1e3"
+    },
+    {
+      "rel_path": "data/raw/images/Mysuru_V3_SUHI_zones.png",
+      "size_bytes": 9799484,
+      "sha256": "9924c1fae4e8c5c825ccfba29d7a1f48c94db304a75c39c4854fd28d19789a84"
+    }
+  ]
+}

@@ -1,0 +1,5 @@
+Class_ID,Class_Name,Pixels_10m,Area_10m_km2,Share_10m_pct,Pixels_30m,Area_30m_km2,Share_30m_pct,Source
+0,Water,1252980,125.3,1.99,141786,127.61,2.02,Computed from mysuru_landcover_v3_10m_cog.tif & mysuru_landcover_v3_30m_cog.tif
+1,Vegetation,18837281,1883.73,29.9,2116763,1905.09,30.2,Computed from mysuru_landcover_v3_10m_cog.tif & mysuru_landcover_v3_30m_cog.tif
+2,Built-up,6219135,621.91,9.87,594801,535.32,8.49,Computed from mysuru_landcover_v3_10m_cog.tif & mysuru_landcover_v3_30m_cog.tif
+3,Bare Soil,36688288,3668.83,58.24,4154759,3739.28,59.29,Computed from mysuru_landcover_v3_10m_cog.tif & mysuru_landcover_v3_30m_cog.tif

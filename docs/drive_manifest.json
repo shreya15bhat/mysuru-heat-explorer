@@ -1,0 +1,530 @@
+[
+  {
+    "id": "1QVuxss3NitlBbJNX9jV47Uix0EXY1RxI",
+    "mimeType": "application/vnd.google-apps.folder",
+    "modifiedTime": "2026-11-05T18:57:41.712Z",
+    "name": "03_models",
+    "folder": "UHI_Mini_Proj"
+  },
+  {
+    "id": "1XYQOESAAXeUk-TCmjWQ7q5hEAa9GPjix",
+    "mimeType": "application/vnd.google-apps.folder",
+    "modifiedTime": "2026-12-04T14:52:57.578Z",
+    "name": "07_report_figures",
+    "folder": "UHI_Mini_Proj"
+  },
+  {
+    "id": "1S5f5Ahn1Wckon9lby7j5ICqWKZnDUTuW",
+    "mimeType": "image/tiff",
+    "modifiedTime": "2026-09-29T10:55:57.886Z",
+    "name": "Bengaluru_District_UHI_2024.tif",
+    "size": "574364377",
+    "folder": "UHI_Mini_Proj"
+  },
+  {
+    "id": "1WZT8ff-fEKsXlN9VvyOACtp72-FBiBac",
+    "mimeType": "text/csv",
+    "modifiedTime": "2026-12-03T12:36:06.460Z",
+    "name": "District_Classwise_LST.csv",
+    "size": "193",
+    "folder": "UHI_Mini_Proj"
+  },
+  {
+    "id": "1j7DTzFQtXkUb1EgRV1USexyxlIpMA2cs",
+    "mimeType": "image/png",
+    "modifiedTime": "2026-12-03T12:52:38.614Z",
+    "name": "Fig_LST.png",
+    "size": "3814820",
+    "folder": "UHI_Mini_Proj"
+  },
+  {
+    "id": "1krUG7RVgZcEv8-aRL1sb76bM51z6Psla",
+    "mimeType": "image/png",
+    "modifiedTime": "2026-12-03T14:07:47.812Z",
+    "name": "Fig_LST_Boxplot.png",
+    "size": "201291",
+    "folder": "UHI_Mini_Proj"
+  },
+  {
+    "id": "1IauJ--NGQWjOthDIF8jC5v2oQNj6yzRP",
+    "mimeType": "image/png",
+    "modifiedTime": "2026-12-03T12:55:20.075Z",
+    "name": "Fig_LST_Boxplot_Uniform.png",
+    "size": "111052",
+    "folder": "UHI_Mini_Proj"
+  },
+  {
+    "id": "1DmQN-xhepBnTcQrVx9NT0wQnlVezOo1n",
+    "mimeType": "text/csv",
+    "modifiedTime": "2026-11-20T10:39:38.225Z",
+    "name": "model_comparison_v2.csv",
+    "size": "99",
+    "folder": "UHI_Mini_Proj"
+  },
+  {
+    "id": "19aPH6Z4sPagCsrTfh1GuxOz3Ij7z8orG",
+    "mimeType": "image/tiff",
+    "modifiedTime": "2026-10-13T10:06:15.924Z",
+    "name": "Mysuru_District_UHI_2024-0000000000-0000000000.tif",
+    "size": "1622657069",
+    "folder": "UHI_Mini_Proj"
+  },
+  {
+    "id": "10n_cSWmRfYScQ9_Evp9p60GXwf0GsT9K",
+    "mimeType": "image/tiff",
+    "modifiedTime": "2026-10-13T10:06:19.628Z",
+    "name": "Mysuru_District_UHI_2024-0000000000-0000012544.tif",
+    "size": "8852892",
+    "folder": "UHI_Mini_Proj"
+  },
+  {
+    "id": "1jaVtUxc1H86qurEBQSy8WldX31NnNRQ8",
+    "mimeType": "image/tiff",
+    "modifiedTime": "2026-10-29T06:26:27.729Z",
+    "name": "Mysuru_District_UHI_2024_v1-0000000000-0000000000.tif",
+    "size": "2307967156",
+    "folder": "UHI_Mini_Proj"
+  },
+  {
+    "id": "1JMLiINoXxhfk_ApQjCRYjgftgcNQzSER",
+    "mimeType": "image/tiff",
+    "modifiedTime": "2026-10-29T06:26:28.717Z",
+    "name": "Mysuru_District_UHI_2024_v1-0000000000-0000012544.tif",
+    "size": "12512024",
+    "folder": "UHI_Mini_Proj"
+  },
+  {
+    "id": "1KH5pIMOe2SMxH78K27GZNanp9MANQVrY",
+    "mimeType": "image/tiff",
+    "modifiedTime": "2026-12-03T10:26:45.883Z",
+    "name": "Mysuru_Elevation_SRTM_30m.tif",
+    "size": "5164213",
+    "folder": "UHI_Mini_Proj"
+  },
+  {
+    "id": "1o67e00CgUHhA58oWYQJgP_5KcfZl7dFT",
+    "mimeType": "application/octet-stream",
+    "modifiedTime": "2026-11-27T14:24:42.041Z",
+    "name": "mysuru_feature_columns_v3.pkl",
+    "size": "69",
+    "folder": "UHI_Mini_Proj"
+  },
+  {
+    "id": "1uwKD9Tt01wuL7vkKETfkV051tvubvVI2",
+    "mimeType": "image/tiff",
+    "modifiedTime": "2026-11-21T17:43:49.967Z",
+    "name": "mysuru_lst_2024.tif",
+    "size": "24364306",
+    "folder": "UHI_Mini_Proj"
+  },
+  {
+    "id": "1YuXNWoiWEDs72t_xOJ3tbVFAoBCP2ONK",
+    "mimeType": "text/csv",
+    "modifiedTime": "2026-12-03T06:45:04.542Z",
+    "name": "Mysuru_V3_Classwise_LST.csv",
+    "size": "601",
+    "folder": "UHI_Mini_Proj"
+  },
+  {
+    "id": "1NUknC8fIRhdGrY2tmnh3h56p_4t6Qo48",
+    "mimeType": "image/tiff",
+    "modifiedTime": "2026-12-03T06:45:04.554Z",
+    "name": "Mysuru_V3_LandCover_30m.tif",
+    "size": "897978",
+    "folder": "UHI_Mini_Proj"
+  },
+  {
+    "id": "14hzZ9LZClkvinPBK6nfWAsDKZ65nIC8L",
+    "mimeType": "image/png",
+    "modifiedTime": "2026-11-28T11:48:39.843Z",
+    "name": "Mysuru_V3_LandCover_Map.png",
+    "size": "1196650",
+    "folder": "UHI_Mini_Proj"
+  },
+  {
+    "id": "1k0J9JTUDCv-NfOdKWsinGf4Y-AcIS52b",
+    "mimeType": "image/png",
+    "modifiedTime": "2026-11-28T11:50:19.479Z",
+    "name": "Mysuru_V3_LandCover_Map_Final.png",
+    "size": "214057",
+    "folder": "UHI_Mini_Proj"
+  },
+  {
+    "id": "1RcegZKUjFrF1zM3_74DHpvBmeaJB9C7J",
+    "mimeType": "image/tiff",
+    "modifiedTime": "2026-11-28T11:16:31.569Z",
+    "name": "Mysuru_V3_LandCover_Prediction.tif",
+    "size": "6316643",
+    "folder": "UHI_Mini_Proj"
+  },
+  {
+    "id": "11OmNF8G2f6IuIteZ01fOM_L0inw004h8",
+    "mimeType": "image/tiff",
+    "modifiedTime": "2026-11-28T11:12:00.067Z",
+    "name": "Mysuru_V3_Predictors_Combined.tif",
+    "size": "2334594842",
+    "folder": "UHI_Mini_Proj"
+  },
+  {
+    "id": "19t1lYd7vfzbZK6woMPJA_FkjLlUdOtes",
+    "mimeType": "image/tiff",
+    "modifiedTime": "2026-12-03T06:45:04.777Z",
+    "name": "Mysuru_V3_Purity_30m.tif",
+    "size": "3094273",
+    "folder": "UHI_Mini_Proj"
+  },
+  {
+    "id": "1cofi-JL6JxEmL-73-tIIxPJuvjqFKpcK",
+    "mimeType": "text/csv",
+    "modifiedTime": "2026-12-03T11:46:41.548Z",
+    "name": "Mysuru_V3_Rural_Distance_Analysis.csv",
+    "size": "290",
+    "folder": "UHI_Mini_Proj"
+  },
+  {
+    "id": "1-XSy8TDgTSRrirPQ2dLb-vyg8lpujbqi",
+    "mimeType": "image/png",
+    "modifiedTime": "2026-12-03T11:50:53.901Z",
+    "name": "Mysuru_V3_Rural_Landcover_Check.png",
+    "size": "917053",
+    "folder": "UHI_Mini_Proj"
+  },
+  {
+    "id": "1dAo33OQZNreOjDXPI8gTKQI_IxKHPzYn",
+    "mimeType": "text/csv",
+    "modifiedTime": "2026-12-03T10:44:48.661Z",
+    "name": "Mysuru_V3_SUHI.csv",
+    "size": "234",
+    "folder": "UHI_Mini_Proj"
+  },
+  {
+    "id": "1YZvmKMYLgNbzujAU95kvNc-qIBD-aKiQ",
+    "mimeType": "image/png",
+    "modifiedTime": "2026-12-03T14:03:01.320Z",
+    "name": "Mysuru_V3_SUHI_zones.png",
+    "size": "9799484",
+    "folder": "UHI_Mini_Proj"
+  },
+  {
+    "id": "16ZHbkolngeNFKcNQBZUJetLt62dOy0FG",
+    "mimeType": "image/tiff",
+    "modifiedTime": "2026-11-27T15:36:21.332Z",
+    "name": "Mysuru_V3_XGBoost_Predictors-0000000000-0000000000.tif",
+    "size": "2224488168",
+    "folder": "UHI_Mini_Proj"
+  },
+  {
+    "id": "1cjKV1dZQ3fl7lreHtmghwLieiwa1N8YH",
+    "mimeType": "image/tiff",
+    "modifiedTime": "2026-11-27T15:36:47.599Z",
+    "name": "Mysuru_V3_XGBoost_Predictors-0000000000-0000011008.tif",
+    "size": "110117094",
+    "folder": "UHI_Mini_Proj"
+  },
+  {
+    "id": "1iwId5TWEKQTFozVpwLvUS48VxsCWyL0j",
+    "mimeType": "image/tiff",
+    "modifiedTime": "2026-11-20T19:20:10.629Z",
+    "name": "mysuru_xgb_predictors_2024-0000000000-0000000000.tif",
+    "size": "2224488168",
+    "folder": "UHI_Mini_Proj"
+  },
+  {
+    "id": "1P-LXAT5in-oRdtlUAJBEAZ_sGSo5jUJ0",
+    "mimeType": "image/tiff",
+    "modifiedTime": "2026-11-20T19:20:11.568Z",
+    "name": "mysuru_xgb_predictors_2024-0000000000-0000011008.tif",
+    "size": "110117094",
+    "folder": "UHI_Mini_Proj"
+  },
+  {
+    "id": "1rPjbxR4RTHCg4KyoYy_LmKEtLdJwUQuH",
+    "mimeType": "text/csv",
+    "modifiedTime": "2026-11-22T18:37:23.049Z",
+    "name": "Mysuru_XGBoost_Classwise_LST_Results.csv",
+    "size": "259",
+    "folder": "UHI_Mini_Proj"
+  },
+  {
+    "id": "1rVREIRAi4smzGeMKiDeCydVDsmhh6vbh",
+    "mimeType": "image/tiff",
+    "modifiedTime": "2026-11-22T17:56:47.894Z",
+    "name": "Mysuru_XGBoost_Final_Predictors-0000000000-0000000000.tif",
+    "size": "2224514596",
+    "folder": "UHI_Mini_Proj"
+  },
+  {
+    "id": "1IxOBHb5qcfSk2vR25uuofRwlYvrs9C14",
+    "mimeType": "image/tiff",
+    "modifiedTime": "2026-11-22T17:56:48.884Z",
+    "name": "Mysuru_XGBoost_Final_Predictors-0000000000-0000011008.tif",
+    "size": "110121613",
+    "folder": "UHI_Mini_Proj"
+  },
+  {
+    "id": "1pvYv9_cWUtzadyB3HubFPfEIEg9lVH_w",
+    "mimeType": "application/octet-stream",
+    "modifiedTime": "2026-11-27T14:24:42.004Z",
+    "name": "mysuru_xgboost_landcover_v3.pkl",
+    "size": "960974",
+    "folder": "UHI_Mini_Proj"
+  },
+  {
+    "id": "17CLEVLwNP4HsPzWj2JXEYHo3sH8EnR-7",
+    "mimeType": "text/csv",
+    "modifiedTime": "2026-10-13T09:57:55.112Z",
+    "name": "reference_points_v1.csv",
+    "size": "2082",
+    "folder": "UHI_Mini_Proj"
+  },
+  {
+    "id": "10sWzhXvi_OhzkP85JiI7uk2phRUl-tCT",
+    "mimeType": "text/csv",
+    "modifiedTime": "2026-12-03T12:39:16.985Z",
+    "name": "SUHI_Results_Table.csv",
+    "size": "273",
+    "folder": "UHI_Mini_Proj"
+  },
+  {
+    "id": "1LwJG4F9WoeeWyDnYWz1lZFvQAafVLvHS",
+    "mimeType": "text/csv",
+    "modifiedTime": "2026-11-22T17:35:23.089Z",
+    "name": "training_samples_v2.csv",
+    "size": "935530",
+    "folder": "UHI_Mini_Proj"
+  },
+  {
+    "id": "1K5w-Fy8JTehtG76WveI4pym2U1Zp0uyI",
+    "mimeType": "text/csv",
+    "modifiedTime": "2026-11-21T17:30:48.220Z",
+    "name": "training_samples_v2.csv",
+    "size": "935530",
+    "folder": "UHI_Mini_Proj",
+    "duplicate_suffix": "20261121"
+  },
+  {
+    "id": "1O-uU4H2orN3qrpUso_t9RiOp2Y7l4GRv",
+    "mimeType": "text/csv",
+    "modifiedTime": "2026-11-20T10:20:02.969Z",
+    "name": "training_samples_v2.csv",
+    "size": "935530",
+    "folder": "UHI_Mini_Proj",
+    "duplicate_suffix": "20261120"
+  },
+  {
+    "id": "1az5cArO82OtF_kV0sspKz6c3s5J2k16y",
+    "mimeType": "text/csv",
+    "modifiedTime": "2026-11-12T07:23:58.074Z",
+    "name": "training_samples_v2.csv",
+    "size": "1046940",
+    "folder": "UHI_Mini_Proj",
+    "duplicate_suffix": "20261112"
+  },
+  {
+    "id": "1NS84DEeN1MHakBVa8wDPpc7yc5PDCON-",
+    "mimeType": "text/csv",
+    "modifiedTime": "2026-11-27T14:08:56.079Z",
+    "name": "training_samples_v3.csv",
+    "size": "1067898",
+    "folder": "UHI_Mini_Proj"
+  },
+  {
+    "id": "11zFrqj55zO5A1d9ERnei2SuwQzRq8SjV",
+    "mimeType": "text/csv",
+    "modifiedTime": "2026-11-26T07:40:38.805Z",
+    "name": "training_samples_v3.csv",
+    "size": "1068589",
+    "folder": "UHI_Mini_Proj",
+    "duplicate_suffix": "20261126"
+  },
+  {
+    "id": "1wsseYKPFXKcniKi6lLsN67lmxF4JoJ7H",
+    "mimeType": "text/csv",
+    "modifiedTime": "2026-12-03T12:36:06.437Z",
+    "name": "Urban_Rural_Composition.csv",
+    "size": "267",
+    "folder": "UHI_Mini_Proj"
+  },
+  {
+    "id": "1-EEucJswPl1t9PvOMgW4E6datrDLZt3S",
+    "mimeType": "text/csv",
+    "modifiedTime": "2026-12-02T19:23:16.477Z",
+    "name": "validation_points_v3 (1).csv",
+    "size": "9370",
+    "folder": "UHI_Mini_Proj"
+  },
+  {
+    "id": "11u-2g8G9bIcy33Go3JrqZYhKr9iMrbgC",
+    "mimeType": "text/csv",
+    "modifiedTime": "2026-11-30T16:10:30.620Z",
+    "name": "validation_points_v3.csv",
+    "size": "10057",
+    "folder": "UHI_Mini_Proj"
+  },
+  {
+    "id": "1XYc0I80aLTBn9ZDp-_TSg077oV4jJhJc",
+    "mimeType": "application/vnd.google-apps.folder",
+    "modifiedTime": "2026-11-21T16:58:18.591Z",
+    "name": "landcover_outputs",
+    "folder": "03_models"
+  },
+  {
+    "id": "1PyrhGCdUOnfKhUSD-OgrDttnBGmdx-O_",
+    "mimeType": "application/vnd.google-apps.folder",
+    "modifiedTime": "2026-11-22T18:05:36.997Z",
+    "name": "landcover_outputs_v2",
+    "folder": "03_models"
+  },
+  {
+    "id": "1HYbIf4cRj7xxC8DOuT3yWx4N7_WaH8y1",
+    "mimeType": "application/octet-stream",
+    "modifiedTime": "2026-11-05T18:57:41.748Z",
+    "name": "mysuru_feature_columns.pkl",
+    "size": "69",
+    "folder": "03_models"
+  },
+  {
+    "id": "1REeOtf_m6v-VQ0ExzZJAnOpySOpHxPFQ",
+    "mimeType": "application/octet-stream",
+    "modifiedTime": "2026-11-20T10:39:56.195Z",
+    "name": "mysuru_feature_columns_v2.pkl",
+    "size": "69",
+    "folder": "03_models"
+  },
+  {
+    "id": "1STzpeIZEvaPUWWF-YNHayBkSp5LFI1Vl",
+    "mimeType": "application/octet-stream",
+    "modifiedTime": "2026-11-05T18:57:41.718Z",
+    "name": "mysuru_xgboost_landcover.pkl",
+    "size": "795172",
+    "folder": "03_models"
+  },
+  {
+    "id": "1IEiJloa3uOVHTywnqaR-7LHT-qyMEIRE",
+    "mimeType": "application/octet-stream",
+    "modifiedTime": "2026-11-20T10:39:56.166Z",
+    "name": "mysuru_xgboost_landcover_v2.pkl",
+    "size": "749437",
+    "folder": "03_models"
+  },
+  {
+    "id": "13uwJervn-IuzYM3bOW61zeSlfQ76cDXy",
+    "mimeType": "image/png",
+    "modifiedTime": "2026-12-04T14:53:44.894Z",
+    "name": "Figure_5_1_LandCover.png",
+    "size": "3324128",
+    "folder": "07_report_figures"
+  },
+  {
+    "id": "17V4fuh0htw44K41HMGeyKo3w4XErBhAW",
+    "mimeType": "image/png",
+    "modifiedTime": "2026-12-04T14:54:36.911Z",
+    "name": "Figure_5_2_LST.png",
+    "size": "2592611",
+    "folder": "07_report_figures"
+  },
+  {
+    "id": "1l3kjg24CltuI6aC69bhXu0BJ8A4vcjIf",
+    "mimeType": "image/png",
+    "modifiedTime": "2026-12-04T14:55:27.674Z",
+    "name": "Figure_5_3_Model_Evaluation.png",
+    "size": "86049",
+    "folder": "07_report_figures"
+  },
+  {
+    "id": "1o29Rgn0TQcHtTTD5Al2QShDSLN8YqJ3z",
+    "mimeType": "image/png",
+    "modifiedTime": "2026-12-04T14:56:25.998Z",
+    "name": "Figure_5_4_Classwise_LST.png",
+    "size": "98266",
+    "folder": "07_report_figures"
+  },
+  {
+    "id": "1zhTfPG3ImZpougtmp6FqH7WkfdXQ_UFf",
+    "mimeType": "image/png",
+    "modifiedTime": "2026-12-04T15:41:53.277Z",
+    "name": "Figure_5_5_Urban_Rural_Masks.png",
+    "size": "3129131",
+    "folder": "07_report_figures"
+  },
+  {
+    "id": "19oSCFNhT7fLixhNIUGD5j35cY2z5mNJu",
+    "mimeType": "image/png",
+    "modifiedTime": "2026-12-04T16:07:05.342Z",
+    "name": "Figure_5_6_SUHI_Results.png",
+    "size": "93390",
+    "folder": "07_report_figures"
+  },
+  {
+    "id": "1poUkWOuALbXgtRb4OIKf46O4rJEPeAzn",
+    "mimeType": "image/png",
+    "modifiedTime": "2026-12-04T16:07:20.501Z",
+    "name": "Figure_5_7_Uniform_LST.png",
+    "size": "126606",
+    "folder": "07_report_figures"
+  },
+  {
+    "id": "17k3svhrPypV-2LPqxE2Amj5HOoLjvT3F",
+    "mimeType": "image/tiff",
+    "modifiedTime": "2026-11-21T17:10:11.028Z",
+    "name": "Mysuru_Final_XGBoost_LandCover.tif",
+    "size": "6118633",
+    "folder": "landcover_outputs"
+  },
+  {
+    "id": "1XQh8VJq8iDJwTxfNbDuVGFB11ulRjrTt",
+    "mimeType": "image/tiff",
+    "modifiedTime": "2026-11-21T18:05:19.491Z",
+    "name": "Mysuru_LandCover_Aligned_30m.tif",
+    "size": "853857",
+    "folder": "landcover_outputs"
+  },
+  {
+    "id": "1-0D7y3oaBGoqmwiuQi_c7ETcgRJ3rT6S",
+    "mimeType": "image/tiff",
+    "modifiedTime": "2026-11-21T17:08:29.776Z",
+    "name": "mysuru_xgb_landcover_2024-0000000000-0000000000.tif",
+    "size": "5597561",
+    "folder": "landcover_outputs"
+  },
+  {
+    "id": "1p4NJvylf-nQmjHT3w_T78-md6MmF1FFL",
+    "mimeType": "image/tiff",
+    "modifiedTime": "2026-11-21T17:08:23.813Z",
+    "name": "mysuru_xgb_landcover_2024-0000000000-0000011008.tif",
+    "size": "521704",
+    "folder": "landcover_outputs"
+  },
+  {
+    "id": "1pEhMkWjM_Vvg8D9toDhm01RcJWg-HYqg",
+    "mimeType": "image/tiff",
+    "modifiedTime": "2026-11-22T18:19:57.801Z",
+    "name": "Mysuru_Final_XGBoost_LandCover_V2.tif",
+    "size": "6118751",
+    "folder": "landcover_outputs_v2"
+  },
+  {
+    "id": "1R22mgz8lCO86y3yKOGacKwUYh4QRLg7o",
+    "mimeType": "image/tiff",
+    "modifiedTime": "2026-11-22T18:34:52.204Z",
+    "name": "Mysuru_LandCover_Aligned_30m_V2.tif",
+    "size": "853857",
+    "folder": "landcover_outputs_v2"
+  },
+  {
+    "id": "1XSdfrC-Evkd4i8moejZQi3nx9U_qMvLs",
+    "mimeType": "image/tiff",
+    "modifiedTime": "2026-11-22T18:15:53.315Z",
+    "name": "Mysuru_XGBoost_V2_LandCover-0000000000-0000000000.tif",
+    "size": "5597561",
+    "folder": "landcover_outputs_v2"
+  },
+  {
+    "id": "1dLHWwUa1RbBDB1IvsiJeW0DfmSLnfJnC",
+    "mimeType": "image/tiff",
+    "modifiedTime": "2026-11-22T18:15:47.301Z",
+    "name": "Mysuru_XGBoost_V2_LandCover-0000000000-0000011008.tif",
+    "size": "521704",
+    "folder": "landcover_outputs_v2"
+  }
+]

@@ -1,0 +1,1915 @@
+{
+  "project": {
+    "title": "Mysuru Heat Explorer",
+    "full_title": "Thermal-Optical Remote Sensing for Urban Heat Island (UHI) Identification using XGBoost",
+    "subtitle": "Urban Heat Island Analysis using Remote Sensing",
+    "study_area": "Mysuru, Karnataka, India",
+    "date_window": "2024-03-01 to 2024-06-01 (March\u2013May 2024)",
+    "team": [
+      "Shreya Bhat",
+      "Sneha G A",
+      "Yukta Gowda"
+    ],
+    "guide": "Janardhana Bhat K (Assistant Professor, Dept. of CSE)",
+    "limitations": [
+      "LST represents daytime Land Surface Temperature, not ambient air temperature.",
+      "Landsat 8/9 TIRS thermal band ST_B10 has ~100 m native spatial resolution (delivered at 30 m via USGS resampling).",
+      "Sentinel-2 optical bands and spectral indices are at 10 m resolution; Landsat LST is at 30 m.",
+      "Google Earth Engine live queries are unavailable (authentication not provided); all maps and pixel queries use exported V3 COGs.",
+      "Urban & Rural zones overlay is an approximate reconstruction (display only); all reported SUHI figures come directly from Mysuru_V3_SUHI.csv."
+    ],
+    "pixel_sampling_convention": "Point-in-pixel containment (rasterio.sample at exact query coordinate transformed from EPSG:4326 to native EPSG:32643 without interpolation)."
+  },
+  "study_area_stats": {
+    "derived_footprint_area_km2": 6307.3,
+    "valid_lst_area_km2": 6206.35,
+    "bounds_wgs84": [
+      75.90669,
+      11.73029,
+      77.12587,
+      12.64979
+    ],
+    "center_wgs84": [
+      76.6394,
+      12.2958
+    ]
+  },
+  "landcover_v3_10m": {
+    "status": "computed",
+    "source_file": "data/processed/cogs/mysuru_landcover_v3_10m_cog.tif",
+    "valid_pixels": 62997684,
+    "total_area_km2": 6299.77,
+    "classes": [
+      {
+        "class_id": 0,
+        "name": "Water",
+        "color": "#2563EB",
+        "pixels": 1252980,
+        "area_km2": 125.3,
+        "percent": 1.99
+      },
+      {
+        "class_id": 1,
+        "name": "Vegetation",
+        "color": "#16A34A",
+        "pixels": 18837281,
+        "area_km2": 1883.73,
+        "percent": 29.9
+      },
+      {
+        "class_id": 2,
+        "name": "Built-up",
+        "color": "#DC2626",
+        "pixels": 6219135,
+        "area_km2": 621.91,
+        "percent": 9.87
+      },
+      {
+        "class_id": 3,
+        "name": "Bare Soil",
+        "color": "#EAB308",
+        "pixels": 36688288,
+        "area_km2": 3668.83,
+        "percent": 58.24
+      }
+    ]
+  },
+  "landcover_v3_30m": {
+    "status": "computed",
+    "source_file": "data/processed/cogs/mysuru_landcover_v3_30m_cog.tif",
+    "valid_pixels": 7008109,
+    "total_area_km2": 6307.3,
+    "classes": [
+      {
+        "class_id": 0,
+        "name": "Water",
+        "color": "#2563EB",
+        "pixels": 141786,
+        "area_km2": 127.61,
+        "percent": 2.02
+      },
+      {
+        "class_id": 1,
+        "name": "Vegetation",
+        "color": "#16A34A",
+        "pixels": 2116763,
+        "area_km2": 1905.09,
+        "percent": 30.2
+      },
+      {
+        "class_id": 2,
+        "name": "Built-up",
+        "color": "#DC2626",
+        "pixels": 594801,
+        "area_km2": 535.32,
+        "percent": 8.49
+      },
+      {
+        "class_id": 3,
+        "name": "Bare Soil",
+        "color": "#EAB308",
+        "pixels": 4154759,
+        "area_km2": 3739.28,
+        "percent": 59.29
+      }
+    ]
+  },
+  "lst_summary": {
+    "status": "computed from mysuru_lst_2024_30m_cog.tif",
+    "valid_pixels": 6895939,
+    "valid_area_km2": 6206.35,
+    "min_c": 26.06,
+    "max_c": 56.12,
+    "max_label": "single-pixel maximum (30 m)",
+    "p99_c": 51.15,
+    "p95_c": 49.28,
+    "p90_c": 48.21,
+    "mean_c": 43.34,
+    "median_c": 43.79,
+    "sd_c": 4.06,
+    "hotspots_precomputed": {
+      "gte_40C": {
+        "pixels": 5480929,
+        "area_km2": 4932.8360999999995,
+        "pct_of_valid_lst": 79.48053194786091
+      },
+      "gte_41C": {
+        "pixels": 5058213,
+        "area_km2": 4552.3917,
+        "pct_of_valid_lst": 73.35060533453095
+      },
+      "gte_42C": {
+        "pixels": 4554058,
+        "area_km2": 4098.6521999999995,
+        "pct_of_valid_lst": 66.03970829788372
+      },
+      "gte_43C": {
+        "pixels": 3969707,
+        "area_km2": 3572.7363,
+        "pct_of_valid_lst": 57.565865939359384
+      },
+      "gte_44C": {
+        "pixels": 3306747,
+        "area_km2": 2976.0723,
+        "pct_of_valid_lst": 47.95209180359629
+      },
+      "gte_45C": {
+        "pixels": 2604812,
+        "area_km2": 2344.3307999999997,
+        "pct_of_valid_lst": 37.77312995373074
+      },
+      "gte_46C": {
+        "pixels": 1906200,
+        "area_km2": 1715.58,
+        "pct_of_valid_lst": 27.64235588510861
+      },
+      "gte_48C": {
+        "pixels": 777317,
+        "area_km2": 699.5853,
+        "pct_of_valid_lst": 11.272097969544104
+      }
+    },
+    "histogram": [
+      {
+        "bin_start": 26.0,
+        "bin_end": 27.0,
+        "label": "26\u201327 \u00b0C",
+        "pixels": 9,
+        "area_km2": 0.0081,
+        "percent": 0.0
+      },
+      {
+        "bin_start": 27.0,
+        "bin_end": 28.0,
+        "label": "27\u201328 \u00b0C",
+        "pixels": 15,
+        "area_km2": 0.0135,
+        "percent": 0.0
+      },
+      {
+        "bin_start": 28.0,
+        "bin_end": 29.0,
+        "label": "28\u201329 \u00b0C",
+        "pixels": 13,
+        "area_km2": 0.0117,
+        "percent": 0.0
+      },
+      {
+        "bin_start": 29.0,
+        "bin_end": 30.0,
+        "label": "29\u201330 \u00b0C",
+        "pixels": 10964,
+        "area_km2": 9.8676,
+        "percent": 0.159
+      },
+      {
+        "bin_start": 30.0,
+        "bin_end": 31.0,
+        "label": "30\u201331 \u00b0C",
+        "pixels": 33003,
+        "area_km2": 29.7027,
+        "percent": 0.479
+      },
+      {
+        "bin_start": 31.0,
+        "bin_end": 32.0,
+        "label": "31\u201332 \u00b0C",
+        "pixels": 20617,
+        "area_km2": 18.5553,
+        "percent": 0.299
+      },
+      {
+        "bin_start": 32.0,
+        "bin_end": 33.0,
+        "label": "32\u201333 \u00b0C",
+        "pixels": 23709,
+        "area_km2": 21.3381,
+        "percent": 0.344
+      },
+      {
+        "bin_start": 33.0,
+        "bin_end": 34.0,
+        "label": "33\u201334 \u00b0C",
+        "pixels": 36916,
+        "area_km2": 33.2244,
+        "percent": 0.535
+      },
+      {
+        "bin_start": 34.0,
+        "bin_end": 35.0,
+        "label": "34\u201335 \u00b0C",
+        "pixels": 65289,
+        "area_km2": 58.7601,
+        "percent": 0.947
+      },
+      {
+        "bin_start": 35.0,
+        "bin_end": 36.0,
+        "label": "35\u201336 \u00b0C",
+        "pixels": 124215,
+        "area_km2": 111.7935,
+        "percent": 1.801
+      },
+      {
+        "bin_start": 36.0,
+        "bin_end": 37.0,
+        "label": "36\u201337 \u00b0C",
+        "pixels": 190592,
+        "area_km2": 171.5328,
+        "percent": 2.764
+      },
+      {
+        "bin_start": 37.0,
+        "bin_end": 38.0,
+        "label": "37\u201338 \u00b0C",
+        "pixels": 260032,
+        "area_km2": 234.0288,
+        "percent": 3.771
+      },
+      {
+        "bin_start": 38.0,
+        "bin_end": 39.0,
+        "label": "38\u201339 \u00b0C",
+        "pixels": 303437,
+        "area_km2": 273.0933,
+        "percent": 4.4
+      },
+      {
+        "bin_start": 39.0,
+        "bin_end": 40.0,
+        "label": "39\u201340 \u00b0C",
+        "pixels": 346199,
+        "area_km2": 311.5791,
+        "percent": 5.02
+      },
+      {
+        "bin_start": 40.0,
+        "bin_end": 41.0,
+        "label": "40\u201341 \u00b0C",
+        "pixels": 422716,
+        "area_km2": 380.4444,
+        "percent": 6.13
+      },
+      {
+        "bin_start": 41.0,
+        "bin_end": 42.0,
+        "label": "41\u201342 \u00b0C",
+        "pixels": 504155,
+        "area_km2": 453.7395,
+        "percent": 7.311
+      },
+      {
+        "bin_start": 42.0,
+        "bin_end": 43.0,
+        "label": "42\u201343 \u00b0C",
+        "pixels": 584351,
+        "area_km2": 525.9159,
+        "percent": 8.474
+      },
+      {
+        "bin_start": 43.0,
+        "bin_end": 44.0,
+        "label": "43\u201344 \u00b0C",
+        "pixels": 662960,
+        "area_km2": 596.664,
+        "percent": 9.614
+      },
+      {
+        "bin_start": 44.0,
+        "bin_end": 45.0,
+        "label": "44\u201345 \u00b0C",
+        "pixels": 701935,
+        "area_km2": 631.7415,
+        "percent": 10.179
+      },
+      {
+        "bin_start": 45.0,
+        "bin_end": 46.0,
+        "label": "45\u201346 \u00b0C",
+        "pixels": 698612,
+        "area_km2": 628.7508,
+        "percent": 10.131
+      },
+      {
+        "bin_start": 46.0,
+        "bin_end": 47.0,
+        "label": "46\u201347 \u00b0C",
+        "pixels": 623329,
+        "area_km2": 560.9961,
+        "percent": 9.039
+      },
+      {
+        "bin_start": 47.0,
+        "bin_end": 48.0,
+        "label": "47\u201348 \u00b0C",
+        "pixels": 505554,
+        "area_km2": 454.9986,
+        "percent": 7.331
+      },
+      {
+        "bin_start": 48.0,
+        "bin_end": 49.0,
+        "label": "48\u201349 \u00b0C",
+        "pixels": 358390,
+        "area_km2": 322.551,
+        "percent": 5.197
+      },
+      {
+        "bin_start": 49.0,
+        "bin_end": 50.0,
+        "label": "49\u201350 \u00b0C",
+        "pixels": 221112,
+        "area_km2": 199.0008,
+        "percent": 3.206
+      },
+      {
+        "bin_start": 50.0,
+        "bin_end": 51.0,
+        "label": "50\u201351 \u00b0C",
+        "pixels": 117382,
+        "area_km2": 105.6438,
+        "percent": 1.702
+      },
+      {
+        "bin_start": 51.0,
+        "bin_end": 52.0,
+        "label": "51\u201352 \u00b0C",
+        "pixels": 55054,
+        "area_km2": 49.5486,
+        "percent": 0.798
+      },
+      {
+        "bin_start": 52.0,
+        "bin_end": 53.0,
+        "label": "52\u201353 \u00b0C",
+        "pixels": 20303,
+        "area_km2": 18.2727,
+        "percent": 0.294
+      },
+      {
+        "bin_start": 53.0,
+        "bin_end": 54.0,
+        "label": "53\u201354 \u00b0C",
+        "pixels": 4616,
+        "area_km2": 4.1544,
+        "percent": 0.067
+      },
+      {
+        "bin_start": 54.0,
+        "bin_end": 55.0,
+        "label": "54\u201355 \u00b0C",
+        "pixels": 448,
+        "area_km2": 0.4032,
+        "percent": 0.006
+      },
+      {
+        "bin_start": 55.0,
+        "bin_end": 56.0,
+        "label": "55\u201356 \u00b0C",
+        "pixels": 11,
+        "area_km2": 0.0099,
+        "percent": 0.0
+      },
+      {
+        "bin_start": 56.0,
+        "bin_end": 57.0,
+        "label": "56\u201357 \u00b0C",
+        "pixels": 1,
+        "area_km2": 0.0009,
+        "percent": 0.0
+      }
+    ],
+    "class_boxplots_all_cells": [
+      {
+        "class_id": 0,
+        "class_name": "Water",
+        "color": "#2563EB",
+        "pixels": 141528,
+        "area_km2": 127.38,
+        "min": 26.25,
+        "p5": 29.88,
+        "q25": 30.6,
+        "median": 32.88,
+        "mean": 33.62,
+        "sd": 3.31,
+        "q75": 36.02,
+        "p95": 39.73,
+        "max": 49.78
+      },
+      {
+        "class_id": 1,
+        "class_name": "Vegetation",
+        "color": "#16A34A",
+        "pixels": 2095569,
+        "area_km2": 1886.01,
+        "min": 29.9,
+        "p5": 35.16,
+        "q25": 37.71,
+        "median": 39.86,
+        "mean": 39.94,
+        "sd": 3.04,
+        "q75": 42.09,
+        "p95": 45.0,
+        "max": 54.89
+      },
+      {
+        "class_id": 2,
+        "class_name": "Built-up",
+        "color": "#DC2626",
+        "pixels": 589362,
+        "area_km2": 530.43,
+        "min": 26.06,
+        "p5": 38.75,
+        "q25": 41.57,
+        "median": 43.43,
+        "mean": 43.46,
+        "sd": 2.91,
+        "q75": 45.32,
+        "p95": 48.32,
+        "max": 54.7
+      },
+      {
+        "class_id": 3,
+        "class_name": "Bare Soil",
+        "color": "#EAB308",
+        "pixels": 4069480,
+        "area_km2": 3662.53,
+        "min": 26.4,
+        "p5": 40.59,
+        "q25": 43.59,
+        "median": 45.51,
+        "mean": 45.42,
+        "sd": 2.83,
+        "q75": 47.36,
+        "p95": 49.9,
+        "max": 56.12
+      }
+    ]
+  },
+  "classwise_lst_csv": [
+    {
+      "Cells": "All cells",
+      "Class": "Water",
+      "Pixels (30 m)": 141528,
+      "Area (km\u00b2)": 127.4,
+      "Mean LST (\u00b0C)": 33.62,
+      "SD (\u00b0C)": 3.31,
+      "Median (\u00b0C)": 32.88,
+      "P5\u2013P95 (\u00b0C)": "29.9\u201339.7"
+    },
+    {
+      "Cells": "All cells",
+      "Class": "Vegetation",
+      "Pixels (30 m)": 2095569,
+      "Area (km\u00b2)": 1886.0,
+      "Mean LST (\u00b0C)": 39.94,
+      "SD (\u00b0C)": 3.04,
+      "Median (\u00b0C)": 39.86,
+      "P5\u2013P95 (\u00b0C)": "35.2\u201345.0"
+    },
+    {
+      "Cells": "All cells",
+      "Class": "Built-up",
+      "Pixels (30 m)": 589362,
+      "Area (km\u00b2)": 530.4,
+      "Mean LST (\u00b0C)": 43.46,
+      "SD (\u00b0C)": 2.91,
+      "Median (\u00b0C)": 43.43,
+      "P5\u2013P95 (\u00b0C)": "38.7\u201348.3"
+    },
+    {
+      "Cells": "All cells",
+      "Class": "Bare Soil",
+      "Pixels (30 m)": 4069480,
+      "Area (km\u00b2)": 3662.5,
+      "Mean LST (\u00b0C)": 45.42,
+      "SD (\u00b0C)": 2.83,
+      "Median (\u00b0C)": 45.51,
+      "P5\u2013P95 (\u00b0C)": "40.6\u201349.9"
+    },
+    {
+      "Cells": "Uniform cells",
+      "Class": "Water",
+      "Pixels (30 m)": 116791,
+      "Area (km\u00b2)": 105.1,
+      "Mean LST (\u00b0C)": 32.83,
+      "SD (\u00b0C)": 2.85,
+      "Median (\u00b0C)": 31.93,
+      "P5\u2013P95 (\u00b0C)": "29.8\u201338.4"
+    },
+    {
+      "Cells": "Uniform cells",
+      "Class": "Vegetation",
+      "Pixels (30 m)": 1495836,
+      "Area (km\u00b2)": 1346.3,
+      "Mean LST (\u00b0C)": 39.22,
+      "SD (\u00b0C)": 2.86,
+      "Median (\u00b0C)": 39.04,
+      "P5\u2013P95 (\u00b0C)": "34.8\u201344.1"
+    },
+    {
+      "Cells": "Uniform cells",
+      "Class": "Built-up",
+      "Pixels (30 m)": 256532,
+      "Area (km\u00b2)": 230.9,
+      "Mean LST (\u00b0C)": 43.51,
+      "SD (\u00b0C)": 2.8,
+      "Median (\u00b0C)": 43.37,
+      "P5\u2013P95 (\u00b0C)": "39.3\u201348.4"
+    },
+    {
+      "Cells": "Uniform cells",
+      "Class": "Bare Soil",
+      "Pixels (30 m)": 3162837,
+      "Area (km\u00b2)": 2846.6,
+      "Mean LST (\u00b0C)": 45.89,
+      "SD (\u00b0C)": 2.66,
+      "Median (\u00b0C)": 45.97,
+      "P5\u2013P95 (\u00b0C)": "41.3\u201350.1"
+    }
+  ],
+  "uniform_cells_summary": {
+    "csv_share_pct": 73.0,
+    "csv_exact_pct": 72.97,
+    "csv_uniform_pixels": 5031996,
+    "recomputed_both_conditions_pct": 72.97,
+    "recomputed_both_conditions_pixels": 5031984,
+    "rule": "purity >= 0.88 AND sub-pixel valid share >= 0.99"
+  },
+  "suhi_final": {
+    "source_file": "Mysuru_V3_SUHI.csv",
+    "rows": [
+      {
+        "Cells": "All cells",
+        "Urban mean LST (\u00b0C)": 42.2,
+        "Rural mean LST (\u00b0C)": 45.47,
+        "SUHI (\u00b0C)": -3.26,
+        "Urban cells": 128162,
+        "Rural cells": 239304,
+        "Urban area (km2)": 115.35,
+        "Rural area (km2)": 215.37
+      },
+      {
+        "Cells": "High-purity cells",
+        "Urban mean LST (\u00b0C)": 42.15,
+        "Rural mean LST (\u00b0C)": 45.83,
+        "SUHI (\u00b0C)": -3.68,
+        "Urban cells": 87142,
+        "Rural cells": 181811,
+        "Urban area (km2)": 78.43,
+        "Rural area (km2)": 163.63
+      }
+    ],
+    "rural_distance_analysis": [
+      {
+        "Distance": "2\u20135 km",
+        "Land cover": "Vegetation",
+        "Pixels": 20404,
+        "Area (km2)": 18.36,
+        "Mean LST (\u00b0C)": 41.86,
+        "Median LST (\u00b0C)": 41.93,
+        "Mean elevation (m)": 737.55
+      },
+      {
+        "Distance": "2\u20135 km",
+        "Land cover": "Bare Soil",
+        "Pixels": 74885,
+        "Area (km2)": 67.4,
+        "Mean LST (\u00b0C)": 46.53,
+        "Median LST (\u00b0C)": 46.7,
+        "Mean elevation (m)": 743.11
+      },
+      {
+        "Distance": "5\u201310 km",
+        "Land cover": "Vegetation",
+        "Pixels": 23465,
+        "Area (km2)": 21.12,
+        "Mean LST (\u00b0C)": 42.31,
+        "Median LST (\u00b0C)": 42.3,
+        "Mean elevation (m)": 749.46
+      },
+      {
+        "Distance": "5\u201310 km",
+        "Land cover": "Bare Soil",
+        "Pixels": 120550,
+        "Area (km2)": 108.5,
+        "Mean LST (\u00b0C)": 46.03,
+        "Median LST (\u00b0C)": 46.0,
+        "Mean elevation (m)": 751.14
+      }
+    ],
+    "zone_layer_label": "approximate reconstruction (display only)",
+    "negative_suhi_explanation": "In the selected analysis zones, the urban mean surface temperature is lower than the rural mean. This does not mean the whole city is cooler than all surrounding rural land. Supporting data from Mysuru_V3_Rural_Distance_Analysis.csv shows the 2\u201310 km rural reference ring during March\u2013May 2024 (pre-monsoon dry season) is overwhelmingly dominated by Bare Soil (195,435 of 239,304 pixels = 81.67%, mean LST 46.03\u201346.53 \u00b0C), whereas the urban core includes shaded urban tree canopy, parks, lakes, and building shadows."
+  },
+  "model": {
+    "status": "reproduced from model + training_samples_v3.csv",
+    "algorithm": "XGBClassifier",
+    "feature_columns": [
+      "B2",
+      "B3",
+      "B4",
+      "B8",
+      "B11",
+      "B12",
+      "NDVI",
+      "NDBI",
+      "NDWI"
+    ],
+    "lst_is_predictor": false,
+    "hyperparameters": {
+      "n_estimators": 200,
+      "max_depth": 6,
+      "learning_rate": 0.1,
+      "subsample": 0.8,
+      "colsample_bytree": 0.8,
+      "objective": "multi:softmax",
+      "num_class": 4,
+      "eval_metric": "mlogloss",
+      "random_state": 42
+    },
+    "feature_importances": [
+      {
+        "feature": "NDBI",
+        "importance": 21.45,
+        "gain": 21.16
+      },
+      {
+        "feature": "NDVI",
+        "importance": 19.43,
+        "gain": 19.17
+      },
+      {
+        "feature": "B11",
+        "importance": 18.86,
+        "gain": 18.6
+      },
+      {
+        "feature": "B2",
+        "importance": 13.59,
+        "gain": 13.41
+      },
+      {
+        "feature": "NDWI",
+        "importance": 12.73,
+        "gain": 12.56
+      },
+      {
+        "feature": "B8",
+        "importance": 5.76,
+        "gain": 5.69
+      },
+      {
+        "feature": "B3",
+        "importance": 4.72,
+        "gain": 4.65
+      },
+      {
+        "feature": "B4",
+        "importance": 2.11,
+        "gain": 2.08
+      },
+      {
+        "feature": "B12",
+        "importance": 1.35,
+        "gain": 1.33
+      }
+    ],
+    "training_dataset": {
+      "source_file": "training_samples_v3.csv",
+      "total_samples": 8427,
+      "total_polygons": 689,
+      "train_samples": 6000,
+      "test_samples": 2427,
+      "split_rule": "random < 0.7 (train) / random >= 0.7 (test)",
+      "class_distribution": [
+        {
+          "class_id": 0,
+          "name": "Water",
+          "samples": 1843,
+          "polygons": 149
+        },
+        {
+          "class_id": 1,
+          "name": "Vegetation",
+          "samples": 2472,
+          "polygons": 200
+        },
+        {
+          "class_id": 2,
+          "name": "Built-up",
+          "samples": 1729,
+          "polygons": 150
+        },
+        {
+          "class_id": 3,
+          "name": "Bare Soil",
+          "samples": 2383,
+          "polygons": 190
+        }
+      ]
+    },
+    "polygon_test": {
+      "n": 2427,
+      "accuracy": 0.9765142150803461,
+      "macro_f1": 0.9721435019412606,
+      "kappa": 0.9681161765132941,
+      "labels": [
+        "0",
+        "1",
+        "2",
+        "3"
+      ],
+      "confusion_matrix": [
+        [
+          606,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          831,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          451,
+          16
+        ],
+        [
+          4,
+          8,
+          29,
+          482
+        ]
+      ],
+      "classification_report": {
+        "0": {
+          "precision": 0.9934426229508196,
+          "recall": 1.0,
+          "f1-score": 0.9967105263157895,
+          "support": 606.0
+        },
+        "1": {
+          "precision": 0.9904648390941597,
+          "recall": 1.0,
+          "f1-score": 0.9952095808383233,
+          "support": 831.0
+        },
+        "2": {
+          "precision": 0.9395833333333333,
+          "recall": 0.9657387580299786,
+          "f1-score": 0.9524815205913411,
+          "support": 467.0
+        },
+        "3": {
+          "precision": 0.9678714859437751,
+          "recall": 0.9216061185468452,
+          "f1-score": 0.9441723800195886,
+          "support": 523.0
+        },
+        "accuracy": 0.9765142150803461,
+        "macro avg": {
+          "precision": 0.972840570330522,
+          "recall": 0.9718362191442058,
+          "f1-score": 0.9721435019412606,
+          "support": 2427.0
+        },
+        "weighted avg": {
+          "precision": 0.9765491201527419,
+          "recall": 0.9765142150803461,
+          "f1-score": 0.9763645510879343,
+          "support": 2427.0
+        }
+      }
+    },
+    "independent_validation": {
+      "source_file": "validation_points_v3 (1).csv",
+      "total_rows": 200,
+      "excluded_lowercase_rows": 17,
+      "excluded_note": "17 of 200 rows contain lowercase/mixed-case true_class labels ('water' x 16, 'bare Soil' x 1) and were excluded in the 183-point report metric. Case-normalizing all 200 rows gives 73.50% accuracy (Kappa 0.647).",
+      "headline_183": {
+        "n": 183,
+        "accuracy": 0.7158469945355191,
+        "macro_f1": 0.7191880379846798,
+        "kappa": 0.6170469636605094,
+        "labels": [
+          "Water",
+          "Vegetation",
+          "Built-up",
+          "Bare Soil"
+        ],
+        "confusion_matrix": [
+          [
+            30,
+            0,
+            0,
+            0
+          ],
+          [
+            2,
+            41,
+            10,
+            5
+          ],
+          [
+            0,
+            0,
+            16,
+            1
+          ],
+          [
+            1,
+            9,
+            24,
+            44
+          ]
+        ],
+        "classification_report": {
+          "Water": {
+            "precision": 0.9090909090909091,
+            "recall": 1.0,
+            "f1-score": 0.9523809523809523,
+            "support": 30.0
+          },
+          "Vegetation": {
+            "precision": 0.82,
+            "recall": 0.7068965517241379,
+            "f1-score": 0.7592592592592593,
+            "support": 58.0
+          },
+          "Built-up": {
+            "precision": 0.32,
+            "recall": 0.9411764705882353,
+            "f1-score": 0.47761194029850745,
+            "support": 17.0
+          },
+          "Bare Soil": {
+            "precision": 0.88,
+            "recall": 0.5641025641025641,
+            "f1-score": 0.6875,
+            "support": 78.0
+          },
+          "accuracy": 0.7158469945355191,
+          "macro avg": {
+            "precision": 0.7322727272727272,
+            "recall": 0.8030438966037343,
+            "f1-score": 0.7191880379846798,
+            "support": 183.0
+          },
+          "weighted avg": {
+            "precision": 0.8137307501241927,
+            "recall": 0.7158469945355191,
+            "f1-score": 0.7341686808390177,
+            "support": 183.0
+          }
+        }
+      },
+      "case_normalized_200": {
+        "n": 200,
+        "accuracy": 0.735,
+        "macro_f1": 0.7193437688816897,
+        "kappa": 0.6466666666666667,
+        "labels": [
+          "Water",
+          "Vegetation",
+          "Built-up",
+          "Bare Soil"
+        ],
+        "confusion_matrix": [
+          [
+            46,
+            0,
+            0,
+            0
+          ],
+          [
+            2,
+            41,
+            10,
+            5
+          ],
+          [
+            0,
+            0,
+            16,
+            1
+          ],
+          [
+            2,
+            9,
+            24,
+            44
+          ]
+        ],
+        "classification_report": {
+          "Water": {
+            "precision": 0.92,
+            "recall": 1.0,
+            "f1-score": 0.9583333333333334,
+            "support": 46.0
+          },
+          "Vegetation": {
+            "precision": 0.82,
+            "recall": 0.7068965517241379,
+            "f1-score": 0.7592592592592593,
+            "support": 58.0
+          },
+          "Built-up": {
+            "precision": 0.32,
+            "recall": 0.9411764705882353,
+            "f1-score": 0.47761194029850745,
+            "support": 17.0
+          },
+          "Bare Soil": {
+            "precision": 0.88,
+            "recall": 0.5569620253164557,
+            "f1-score": 0.6821705426356589,
+            "support": 79.0
+          },
+          "accuracy": 0.735,
+          "macro avg": {
+            "precision": 0.735,
+            "recall": 0.8012587619072072,
+            "f1-score": 0.7193437688816897,
+            "support": 200.0
+          },
+          "weighted avg": {
+            "precision": 0.8241999999999998,
+            "recall": 0.735,
+            "f1-score": 0.7506562311183103,
+            "support": 200.0
+          }
+        }
+      },
+      "difference_explanation": "Polygon-based test samples (97.65%) are drawn from homogeneous interior training polygons, whereas independent validation points (71.58%, n=183) are stratified across the full 6,307 km\u00b2 district and encounter mixed 10 m boundary pixels, fallow agricultural fields, and built-up vs bare-soil spectral overlap (24 true Bare Soil points classified as Built-up; Water has only 30 exact-case validation points)."
+    }
+  },
+  "reference_landmarks": [
+    {
+      "name": "Kukkarahalli Lake",
+      "class": "Water",
+      "lon": 76.61501987857949,
+      "lat": 12.314959314230315,
+      "lst_csv": 38.29
+    },
+    {
+      "name": "Karanji Lake",
+      "class": "Water",
+      "lon": 76.67403919274614,
+      "lat": 12.286123393610078,
+      "lst_csv": 41.84
+    },
+    {
+      "name": "Lingambudhi Lake",
+      "class": "Water",
+      "lon": 76.60801301936336,
+      "lat": 12.265102815961681,
+      "lst_csv": 44.51
+    },
+    {
+      "name": "Kukkarahalli Park",
+      "class": "Dense vegetation",
+      "lon": 76.60989948146,
+      "lat": 12.314959314230315,
+      "lst_csv": 39.59
+    },
+    {
+      "name": "Chamundi Hills",
+      "class": "Dense vegetation",
+      "lon": 76.66999677396761,
+      "lat": 12.269953718495927,
+      "lst_csv": 37.82
+    },
+    {
+      "name": "Candidate wooded area",
+      "class": "Dense vegetation",
+      "lon": 76.57001428284511,
+      "lat": 12.320079711349797,
+      "lst_csv": 47.39
+    },
+    {
+      "name": "Palace urban area",
+      "class": "Built-up",
+      "lon": 76.6549050771944,
+      "lat": 12.304988014576589,
+      "lst_csv": 43.36
+    },
+    {
+      "name": "Vijayanagar",
+      "class": "Built-up",
+      "lon": 76.61987078111373,
+      "lat": 12.349993610310976,
+      "lst_csv": 41.17
+    },
+    {
+      "name": "Central urban area",
+      "class": "Built-up",
+      "lon": 76.6549050771944,
+      "lat": 12.314959314230315,
+      "lst_csv": 43.1
+    },
+    {
+      "name": "Metagalli candidate",
+      "class": "Industrial",
+      "lon": 76.65005417466016,
+      "lat": 12.359964909964702,
+      "lst_csv": 43.21
+    },
+    {
+      "name": "Western outskirts candidate",
+      "class": "Bare soil",
+      "lon": 76.56004298319138,
+      "lat": 12.279925018149655,
+      "lst_csv": 41.54
+    }
+  ],
+  "spectral_indices": {
+    "ndvi": {
+      "index": "NDVI",
+      "formula": "(B8 - B4) / (B8 + B4)",
+      "source_file": "data/processed/cogs/mysuru_ndvi_10m_cog.tif",
+      "crs": "EPSG:32643",
+      "resolution_m": 10.0,
+      "status": "computed",
+      "method": "Exact full-raster numpy statistics over finite pixels in native EPSG:32643 10 m COG (step 0.05 histogram)",
+      "valid_pixels": 62997684,
+      "valid_area_km2": 6299.77,
+      "min": -1.0,
+      "max": 0.9151,
+      "mean": 0.3249,
+      "median": 0.2955,
+      "std": 0.1603,
+      "p05": 0.1417,
+      "p95": 0.6408,
+      "histogram": [
+        {
+          "bin_start": -1.0,
+          "bin_end": -0.95,
+          "label": "-1.00 to -0.95",
+          "pixels": 693,
+          "percent": 0.001
+        },
+        {
+          "bin_start": -0.95,
+          "bin_end": -0.9,
+          "label": "-0.95 to -0.90",
+          "pixels": 178,
+          "percent": 0.0
+        },
+        {
+          "bin_start": -0.9,
+          "bin_end": -0.85,
+          "label": "-0.90 to -0.85",
+          "pixels": 159,
+          "percent": 0.0
+        },
+        {
+          "bin_start": -0.85,
+          "bin_end": -0.8,
+          "label": "-0.85 to -0.80",
+          "pixels": 227,
+          "percent": 0.0
+        },
+        {
+          "bin_start": -0.8,
+          "bin_end": -0.75,
+          "label": "-0.80 to -0.75",
+          "pixels": 203,
+          "percent": 0.0
+        },
+        {
+          "bin_start": -0.75,
+          "bin_end": -0.7,
+          "label": "-0.75 to -0.70",
+          "pixels": 189,
+          "percent": 0.0
+        },
+        {
+          "bin_start": -0.7,
+          "bin_end": -0.65,
+          "label": "-0.70 to -0.65",
+          "pixels": 183,
+          "percent": 0.0
+        },
+        {
+          "bin_start": -0.65,
+          "bin_end": -0.6,
+          "label": "-0.65 to -0.60",
+          "pixels": 165,
+          "percent": 0.0
+        },
+        {
+          "bin_start": -0.6,
+          "bin_end": -0.55,
+          "label": "-0.60 to -0.55",
+          "pixels": 183,
+          "percent": 0.0
+        },
+        {
+          "bin_start": -0.55,
+          "bin_end": -0.5,
+          "label": "-0.55 to -0.50",
+          "pixels": 420,
+          "percent": 0.001
+        },
+        {
+          "bin_start": -0.5,
+          "bin_end": -0.45,
+          "label": "-0.50 to -0.45",
+          "pixels": 758,
+          "percent": 0.001
+        },
+        {
+          "bin_start": -0.45,
+          "bin_end": -0.4,
+          "label": "-0.45 to -0.40",
+          "pixels": 1158,
+          "percent": 0.002
+        },
+        {
+          "bin_start": -0.4,
+          "bin_end": -0.35,
+          "label": "-0.40 to -0.35",
+          "pixels": 2954,
+          "percent": 0.005
+        },
+        {
+          "bin_start": -0.35,
+          "bin_end": -0.3,
+          "label": "-0.35 to -0.30",
+          "pixels": 4913,
+          "percent": 0.008
+        },
+        {
+          "bin_start": -0.3,
+          "bin_end": -0.25,
+          "label": "-0.30 to -0.25",
+          "pixels": 11631,
+          "percent": 0.018
+        },
+        {
+          "bin_start": -0.25,
+          "bin_end": -0.2,
+          "label": "-0.25 to -0.20",
+          "pixels": 33679,
+          "percent": 0.053
+        },
+        {
+          "bin_start": -0.2,
+          "bin_end": -0.15,
+          "label": "-0.20 to -0.15",
+          "pixels": 89691,
+          "percent": 0.142
+        },
+        {
+          "bin_start": -0.15,
+          "bin_end": -0.1,
+          "label": "-0.15 to -0.10",
+          "pixels": 239043,
+          "percent": 0.379
+        },
+        {
+          "bin_start": -0.1,
+          "bin_end": -0.05,
+          "label": "-0.10 to -0.05",
+          "pixels": 326406,
+          "percent": 0.518
+        },
+        {
+          "bin_start": -0.05,
+          "bin_end": 0.0,
+          "label": "-0.05 to 0.00",
+          "pixels": 157093,
+          "percent": 0.249
+        },
+        {
+          "bin_start": 0.0,
+          "bin_end": 0.05,
+          "label": "0.00 to 0.05",
+          "pixels": 117231,
+          "percent": 0.186
+        },
+        {
+          "bin_start": 0.05,
+          "bin_end": 0.1,
+          "label": "0.05 to 0.10",
+          "pixels": 326949,
+          "percent": 0.519
+        },
+        {
+          "bin_start": 0.1,
+          "bin_end": 0.15,
+          "label": "0.10 to 0.15",
+          "pixels": 2828927,
+          "percent": 4.491
+        },
+        {
+          "bin_start": 0.15,
+          "bin_end": 0.2,
+          "label": "0.15 to 0.20",
+          "pixels": 10198718,
+          "percent": 16.189
+        },
+        {
+          "bin_start": 0.2,
+          "bin_end": 0.25,
+          "label": "0.20 to 0.25",
+          "pixels": 10129765,
+          "percent": 16.08
+        },
+        {
+          "bin_start": 0.25,
+          "bin_end": 0.3,
+          "label": "0.25 to 0.30",
+          "pixels": 7726659,
+          "percent": 12.265
+        },
+        {
+          "bin_start": 0.3,
+          "bin_end": 0.35,
+          "label": "0.30 to 0.35",
+          "pixels": 7559141,
+          "percent": 11.999
+        },
+        {
+          "bin_start": 0.35,
+          "bin_end": 0.4,
+          "label": "0.35 to 0.40",
+          "pixels": 5832200,
+          "percent": 9.258
+        },
+        {
+          "bin_start": 0.4,
+          "bin_end": 0.45,
+          "label": "0.40 to 0.45",
+          "pixels": 4377199,
+          "percent": 6.948
+        },
+        {
+          "bin_start": 0.45,
+          "bin_end": 0.5,
+          "label": "0.45 to 0.50",
+          "pixels": 3450143,
+          "percent": 5.477
+        },
+        {
+          "bin_start": 0.5,
+          "bin_end": 0.55,
+          "label": "0.50 to 0.55",
+          "pixels": 2771768,
+          "percent": 4.4
+        },
+        {
+          "bin_start": 0.55,
+          "bin_end": 0.6,
+          "label": "0.55 to 0.60",
+          "pixels": 2197388,
+          "percent": 3.488
+        },
+        {
+          "bin_start": 0.6,
+          "bin_end": 0.65,
+          "label": "0.60 to 0.65",
+          "pixels": 1756014,
+          "percent": 2.787
+        },
+        {
+          "bin_start": 0.65,
+          "bin_end": 0.7,
+          "label": "0.65 to 0.70",
+          "pixels": 1379287,
+          "percent": 2.189
+        },
+        {
+          "bin_start": 0.7,
+          "bin_end": 0.75,
+          "label": "0.70 to 0.75",
+          "pixels": 965736,
+          "percent": 1.533
+        },
+        {
+          "bin_start": 0.75,
+          "bin_end": 0.8,
+          "label": "0.75 to 0.80",
+          "pixels": 422391,
+          "percent": 0.67
+        },
+        {
+          "bin_start": 0.8,
+          "bin_end": 0.85,
+          "label": "0.80 to 0.85",
+          "pixels": 82289,
+          "percent": 0.131
+        },
+        {
+          "bin_start": 0.85,
+          "bin_end": 0.9,
+          "label": "0.85 to 0.90",
+          "pixels": 5923,
+          "percent": 0.009
+        },
+        {
+          "bin_start": 0.9,
+          "bin_end": 0.95,
+          "label": "0.90 to 0.95",
+          "pixels": 30,
+          "percent": 0.0
+        }
+      ]
+    },
+    "ndbi": {
+      "index": "NDBI",
+      "formula": "(B11 - B8) / (B11 + B8)",
+      "source_file": "data/processed/cogs/mysuru_ndbi_10m_cog.tif",
+      "crs": "EPSG:32643",
+      "resolution_m": 10.0,
+      "status": "computed",
+      "method": "Exact full-raster numpy statistics over finite pixels in native EPSG:32643 10 m COG (step 0.05 histogram)",
+      "valid_pixels": 62997684,
+      "valid_area_km2": 6299.77,
+      "min": -0.7563,
+      "max": 1.0,
+      "mean": 0.1224,
+      "median": 0.1589,
+      "std": 0.1346,
+      "p05": -0.1644,
+      "p95": 0.2751,
+      "histogram": [
+        {
+          "bin_start": -0.8,
+          "bin_end": -0.75,
+          "label": "-0.80 to -0.75",
+          "pixels": 13,
+          "percent": 0.0
+        },
+        {
+          "bin_start": -0.75,
+          "bin_end": -0.7,
+          "label": "-0.75 to -0.70",
+          "pixels": 759,
+          "percent": 0.001
+        },
+        {
+          "bin_start": -0.7,
+          "bin_end": -0.65,
+          "label": "-0.70 to -0.65",
+          "pixels": 583,
+          "percent": 0.001
+        },
+        {
+          "bin_start": -0.65,
+          "bin_end": -0.6,
+          "label": "-0.65 to -0.60",
+          "pixels": 613,
+          "percent": 0.001
+        },
+        {
+          "bin_start": -0.6,
+          "bin_end": -0.55,
+          "label": "-0.60 to -0.55",
+          "pixels": 2329,
+          "percent": 0.004
+        },
+        {
+          "bin_start": -0.55,
+          "bin_end": -0.5,
+          "label": "-0.55 to -0.50",
+          "pixels": 6038,
+          "percent": 0.01
+        },
+        {
+          "bin_start": -0.5,
+          "bin_end": -0.45,
+          "label": "-0.50 to -0.45",
+          "pixels": 15777,
+          "percent": 0.025
+        },
+        {
+          "bin_start": -0.45,
+          "bin_end": -0.4,
+          "label": "-0.45 to -0.40",
+          "pixels": 53032,
+          "percent": 0.084
+        },
+        {
+          "bin_start": -0.4,
+          "bin_end": -0.35,
+          "label": "-0.40 to -0.35",
+          "pixels": 182948,
+          "percent": 0.29
+        },
+        {
+          "bin_start": -0.35,
+          "bin_end": -0.3,
+          "label": "-0.35 to -0.30",
+          "pixels": 419983,
+          "percent": 0.667
+        },
+        {
+          "bin_start": -0.3,
+          "bin_end": -0.25,
+          "label": "-0.30 to -0.25",
+          "pixels": 678828,
+          "percent": 1.078
+        },
+        {
+          "bin_start": -0.25,
+          "bin_end": -0.2,
+          "label": "-0.25 to -0.20",
+          "pixels": 938819,
+          "percent": 1.49
+        },
+        {
+          "bin_start": -0.2,
+          "bin_end": -0.15,
+          "label": "-0.20 to -0.15",
+          "pixels": 1242791,
+          "percent": 1.973
+        },
+        {
+          "bin_start": -0.15,
+          "bin_end": -0.1,
+          "label": "-0.15 to -0.10",
+          "pixels": 1639049,
+          "percent": 2.602
+        },
+        {
+          "bin_start": -0.1,
+          "bin_end": -0.05,
+          "label": "-0.10 to -0.05",
+          "pixels": 2186488,
+          "percent": 3.471
+        },
+        {
+          "bin_start": -0.05,
+          "bin_end": 0.0,
+          "label": "-0.05 to 0.00",
+          "pixels": 2914890,
+          "percent": 4.627
+        },
+        {
+          "bin_start": 0.0,
+          "bin_end": 0.05,
+          "label": "0.00 to 0.05",
+          "pixels": 3985274,
+          "percent": 6.326
+        },
+        {
+          "bin_start": 0.05,
+          "bin_end": 0.1,
+          "label": "0.05 to 0.10",
+          "pixels": 5953129,
+          "percent": 9.45
+        },
+        {
+          "bin_start": 0.1,
+          "bin_end": 0.15,
+          "label": "0.10 to 0.15",
+          "pixels": 9193324,
+          "percent": 14.593
+        },
+        {
+          "bin_start": 0.15,
+          "bin_end": 0.2,
+          "label": "0.15 to 0.20",
+          "pixels": 13403544,
+          "percent": 21.276
+        },
+        {
+          "bin_start": 0.2,
+          "bin_end": 0.25,
+          "label": "0.20 to 0.25",
+          "pixels": 13058259,
+          "percent": 20.728
+        },
+        {
+          "bin_start": 0.25,
+          "bin_end": 0.3,
+          "label": "0.25 to 0.30",
+          "pixels": 5907006,
+          "percent": 9.377
+        },
+        {
+          "bin_start": 0.3,
+          "bin_end": 0.35,
+          "label": "0.30 to 0.35",
+          "pixels": 1035297,
+          "percent": 1.643
+        },
+        {
+          "bin_start": 0.35,
+          "bin_end": 0.4,
+          "label": "0.35 to 0.40",
+          "pixels": 150413,
+          "percent": 0.239
+        },
+        {
+          "bin_start": 0.4,
+          "bin_end": 0.45,
+          "label": "0.40 to 0.45",
+          "pixels": 21207,
+          "percent": 0.034
+        },
+        {
+          "bin_start": 0.45,
+          "bin_end": 0.5,
+          "label": "0.45 to 0.50",
+          "pixels": 3645,
+          "percent": 0.006
+        },
+        {
+          "bin_start": 0.5,
+          "bin_end": 0.55,
+          "label": "0.50 to 0.55",
+          "pixels": 1105,
+          "percent": 0.002
+        },
+        {
+          "bin_start": 0.55,
+          "bin_end": 0.6,
+          "label": "0.55 to 0.60",
+          "pixels": 508,
+          "percent": 0.001
+        },
+        {
+          "bin_start": 0.6,
+          "bin_end": 0.65,
+          "label": "0.60 to 0.65",
+          "pixels": 313,
+          "percent": 0.0
+        },
+        {
+          "bin_start": 0.65,
+          "bin_end": 0.7,
+          "label": "0.65 to 0.70",
+          "pixels": 238,
+          "percent": 0.0
+        },
+        {
+          "bin_start": 0.7,
+          "bin_end": 0.75,
+          "label": "0.70 to 0.75",
+          "pixels": 220,
+          "percent": 0.0
+        },
+        {
+          "bin_start": 0.75,
+          "bin_end": 0.8,
+          "label": "0.75 to 0.80",
+          "pixels": 200,
+          "percent": 0.0
+        },
+        {
+          "bin_start": 0.8,
+          "bin_end": 0.85,
+          "label": "0.80 to 0.85",
+          "pixels": 135,
+          "percent": 0.0
+        },
+        {
+          "bin_start": 0.85,
+          "bin_end": 0.9,
+          "label": "0.85 to 0.90",
+          "pixels": 152,
+          "percent": 0.0
+        },
+        {
+          "bin_start": 0.9,
+          "bin_end": 0.95,
+          "label": "0.90 to 0.95",
+          "pixels": 134,
+          "percent": 0.0
+        },
+        {
+          "bin_start": 0.95,
+          "bin_end": 1.0,
+          "label": "0.95 to 1.00",
+          "pixels": 641,
+          "percent": 0.001
+        }
+      ]
+    },
+    "ndwi": {
+      "index": "NDWI",
+      "formula": "(B3 - B8) / (B3 + B8)",
+      "source_file": "data/processed/cogs/mysuru_ndwi_10m_cog.tif",
+      "crs": "EPSG:32643",
+      "resolution_m": 10.0,
+      "status": "computed",
+      "method": "Exact full-raster numpy statistics over finite pixels in native EPSG:32643 10 m COG (step 0.05 histogram)",
+      "valid_pixels": 62997684,
+      "valid_area_km2": 6299.77,
+      "min": -0.8306,
+      "max": 1.0,
+      "mean": -0.4271,
+      "median": -0.4255,
+      "std": 0.1205,
+      "p05": -0.6075,
+      "p95": -0.2874,
+      "histogram": [
+        {
+          "bin_start": -0.85,
+          "bin_end": -0.8,
+          "label": "-0.85 to -0.80",
+          "pixels": 160,
+          "percent": 0.0
+        },
+        {
+          "bin_start": -0.8,
+          "bin_end": -0.75,
+          "label": "-0.80 to -0.75",
+          "pixels": 15091,
+          "percent": 0.024
+        },
+        {
+          "bin_start": -0.75,
+          "bin_end": -0.7,
+          "label": "-0.75 to -0.70",
+          "pixels": 215220,
+          "percent": 0.342
+        },
+        {
+          "bin_start": -0.7,
+          "bin_end": -0.65,
+          "label": "-0.70 to -0.65",
+          "pixels": 1046677,
+          "percent": 1.661
+        },
+        {
+          "bin_start": -0.65,
+          "bin_end": -0.6,
+          "label": "-0.65 to -0.60",
+          "pixels": 2310519,
+          "percent": 3.668
+        },
+        {
+          "bin_start": -0.6,
+          "bin_end": -0.55,
+          "label": "-0.60 to -0.55",
+          "pixels": 3912531,
+          "percent": 6.211
+        },
+        {
+          "bin_start": -0.55,
+          "bin_end": -0.5,
+          "label": "-0.55 to -0.50",
+          "pixels": 6294173,
+          "percent": 9.991
+        },
+        {
+          "bin_start": -0.5,
+          "bin_end": -0.45,
+          "label": "-0.50 to -0.45",
+          "pixels": 10266151,
+          "percent": 16.296
+        },
+        {
+          "bin_start": -0.45,
+          "bin_end": -0.4,
+          "label": "-0.45 to -0.40",
+          "pixels": 15979208,
+          "percent": 25.365
+        },
+        {
+          "bin_start": -0.4,
+          "bin_end": -0.35,
+          "label": "-0.40 to -0.35",
+          "pixels": 12935278,
+          "percent": 20.533
+        },
+        {
+          "bin_start": -0.35,
+          "bin_end": -0.3,
+          "label": "-0.35 to -0.30",
+          "pixels": 6120908,
+          "percent": 9.716
+        },
+        {
+          "bin_start": -0.3,
+          "bin_end": -0.25,
+          "label": "-0.30 to -0.25",
+          "pixels": 1883208,
+          "percent": 2.989
+        },
+        {
+          "bin_start": -0.25,
+          "bin_end": -0.2,
+          "label": "-0.25 to -0.20",
+          "pixels": 532124,
+          "percent": 0.845
+        },
+        {
+          "bin_start": -0.2,
+          "bin_end": -0.15,
+          "label": "-0.20 to -0.15",
+          "pixels": 280947,
+          "percent": 0.446
+        },
+        {
+          "bin_start": -0.15,
+          "bin_end": -0.1,
+          "label": "-0.15 to -0.10",
+          "pixels": 128858,
+          "percent": 0.205
+        },
+        {
+          "bin_start": -0.1,
+          "bin_end": -0.05,
+          "label": "-0.10 to -0.05",
+          "pixels": 60774,
+          "percent": 0.096
+        },
+        {
+          "bin_start": -0.05,
+          "bin_end": 0.0,
+          "label": "-0.05 to 0.00",
+          "pixels": 48362,
+          "percent": 0.077
+        },
+        {
+          "bin_start": 0.0,
+          "bin_end": 0.05,
+          "label": "0.00 to 0.05",
+          "pixels": 58810,
+          "percent": 0.093
+        },
+        {
+          "bin_start": 0.05,
+          "bin_end": 0.1,
+          "label": "0.05 to 0.10",
+          "pixels": 113336,
+          "percent": 0.18
+        },
+        {
+          "bin_start": 0.1,
+          "bin_end": 0.15,
+          "label": "0.10 to 0.15",
+          "pixels": 188979,
+          "percent": 0.3
+        },
+        {
+          "bin_start": 0.15,
+          "bin_end": 0.2,
+          "label": "0.15 to 0.20",
+          "pixels": 216351,
+          "percent": 0.343
+        },
+        {
+          "bin_start": 0.2,
+          "bin_end": 0.25,
+          "label": "0.20 to 0.25",
+          "pixels": 180748,
+          "percent": 0.287
+        },
+        {
+          "bin_start": 0.25,
+          "bin_end": 0.3,
+          "label": "0.25 to 0.30",
+          "pixels": 111001,
+          "percent": 0.176
+        },
+        {
+          "bin_start": 0.3,
+          "bin_end": 0.35,
+          "label": "0.30 to 0.35",
+          "pixels": 55027,
+          "percent": 0.087
+        },
+        {
+          "bin_start": 0.35,
+          "bin_end": 0.4,
+          "label": "0.35 to 0.40",
+          "pixels": 21246,
+          "percent": 0.034
+        },
+        {
+          "bin_start": 0.4,
+          "bin_end": 0.45,
+          "label": "0.40 to 0.45",
+          "pixels": 7534,
+          "percent": 0.012
+        },
+        {
+          "bin_start": 0.45,
+          "bin_end": 0.5,
+          "label": "0.45 to 0.50",
+          "pixels": 4842,
+          "percent": 0.008
+        },
+        {
+          "bin_start": 0.5,
+          "bin_end": 0.55,
+          "label": "0.50 to 0.55",
+          "pixels": 3911,
+          "percent": 0.006
+        },
+        {
+          "bin_start": 0.55,
+          "bin_end": 0.6,
+          "label": "0.55 to 0.60",
+          "pixels": 1797,
+          "percent": 0.003
+        },
+        {
+          "bin_start": 0.6,
+          "bin_end": 0.65,
+          "label": "0.60 to 0.65",
+          "pixels": 1054,
+          "percent": 0.002
+        },
+        {
+          "bin_start": 0.65,
+          "bin_end": 0.7,
+          "label": "0.65 to 0.70",
+          "pixels": 529,
+          "percent": 0.001
+        },
+        {
+          "bin_start": 0.7,
+          "bin_end": 0.75,
+          "label": "0.70 to 0.75",
+          "pixels": 239,
+          "percent": 0.0
+        },
+        {
+          "bin_start": 0.75,
+          "bin_end": 0.8,
+          "label": "0.75 to 0.80",
+          "pixels": 227,
+          "percent": 0.0
+        },
+        {
+          "bin_start": 0.8,
+          "bin_end": 0.85,
+          "label": "0.80 to 0.85",
+          "pixels": 267,
+          "percent": 0.0
+        },
+        {
+          "bin_start": 0.85,
+          "bin_end": 0.9,
+          "label": "0.85 to 0.90",
+          "pixels": 342,
+          "percent": 0.001
+        },
+        {
+          "bin_start": 0.9,
+          "bin_end": 0.95,
+          "label": "0.90 to 0.95",
+          "pixels": 376,
+          "percent": 0.001
+        },
+        {
+          "bin_start": 0.95,
+          "bin_end": 1.0,
+          "label": "0.95 to 1.00",
+          "pixels": 879,
+          "percent": 0.001
+        }
+      ]
+    }
+  }
+}

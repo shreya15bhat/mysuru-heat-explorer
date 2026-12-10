@@ -1,0 +1,258 @@
+[
+  {
+    "name": "Mysuru",
+    "type": "city",
+    "lat": 12.304146,
+    "lon": 76.652952,
+    "admin_hint": "Mysuru taluk, Mysuru District",
+    "source": "OpenStreetMap Nominatim"
+  },
+  {
+    "name": "Mysore Palace",
+    "type": "landmark",
+    "lat": 12.30522,
+    "lon": 76.655385,
+    "admin_hint": "Mysuru City",
+    "source": "OpenStreetMap Nominatim"
+  },
+  {
+    "name": "Chamundi Hill",
+    "type": "landmark",
+    "lat": 12.272402,
+    "lon": 76.670394,
+    "admin_hint": "Mysuru taluk, Mysuru District",
+    "source": "OpenStreetMap Nominatim"
+  },
+  {
+    "name": "Bannur",
+    "type": "town",
+    "lat": 12.330731,
+    "lon": 76.861373,
+    "admin_hint": "Tirumakudalu Narasipura taluk, Mysuru District",
+    "source": "OpenStreetMap Nominatim"
+  },
+  {
+    "name": "Nanjanagudu",
+    "type": "town",
+    "lat": 12.118685,
+    "lon": 76.68175,
+    "admin_hint": "Nanjanagudu taluk, Mysuru District",
+    "source": "OpenStreetMap Nominatim"
+  },
+  {
+    "name": "Hunsur",
+    "type": "town",
+    "lat": 12.303509,
+    "lon": 76.29281,
+    "admin_hint": "Hunasuru taluk, Mysuru District",
+    "source": "OpenStreetMap Nominatim"
+  },
+  {
+    "name": "Tirumakudalu Narasipura",
+    "type": "town",
+    "lat": 12.213463,
+    "lon": 76.902776,
+    "admin_hint": "Tirumakudalu Narasipura taluk, Mysuru District",
+    "source": "OpenStreetMap Nominatim"
+  },
+  {
+    "name": "Krishnarajanagara",
+    "type": "town",
+    "lat": 12.438561,
+    "lon": 76.38367,
+    "admin_hint": "Krishnarajanagara taluk, Mysuru District",
+    "source": "OpenStreetMap Nominatim"
+  },
+  {
+    "name": "Periyapatna",
+    "type": "town",
+    "lat": 12.337249,
+    "lon": 76.098801,
+    "admin_hint": "Piriyapattana taluk, Mysuru District",
+    "source": "OpenStreetMap Nominatim"
+  },
+  {
+    "name": "Heggadadevanakote",
+    "type": "town",
+    "lat": 12.087726,
+    "lon": 76.331058,
+    "admin_hint": "Heggadadevanakote taluk, Mysuru District",
+    "source": "OpenStreetMap Nominatim"
+  },
+  {
+    "name": "Saragur",
+    "type": "town",
+    "lat": 12.000321,
+    "lon": 76.396815,
+    "admin_hint": "Saraguru taluk, Mysuru District",
+    "source": "OpenStreetMap Nominatim"
+  },
+  {
+    "name": "Saligrama",
+    "type": "town",
+    "lat": 12.560157,
+    "lon": 76.262855,
+    "admin_hint": "Saligrama taluku, Mysuru District",
+    "source": "OpenStreetMap Nominatim"
+  },
+  {
+    "name": "Bettadapura",
+    "type": "village",
+    "lat": 12.47055,
+    "lon": 76.101752,
+    "admin_hint": "Piriyapattana taluk, Mysuru District",
+    "source": "OpenStreetMap Nominatim"
+  },
+  {
+    "name": "Bilikere",
+    "type": "village",
+    "lat": 12.334547,
+    "lon": 76.452747,
+    "admin_hint": "Hunasuru taluk, Mysuru District",
+    "source": "OpenStreetMap Nominatim"
+  },
+  {
+    "name": "Hampapura",
+    "type": "village",
+    "lat": 12.122102,
+    "lon": 76.479409,
+    "admin_hint": "Heggadadevanakote taluk, Mysuru District",
+    "source": "OpenStreetMap Nominatim"
+  },
+  {
+    "name": "Chunchanakatte",
+    "type": "village",
+    "lat": 12.503849,
+    "lon": 76.293375,
+    "admin_hint": "Krishnarajanagara taluk, Mysuru District",
+    "source": "OpenStreetMap Nominatim"
+  },
+  {
+    "name": "Talakadu",
+    "type": "village",
+    "lat": 12.191994,
+    "lon": 77.029398,
+    "admin_hint": "Tirumakudalu Narasipura taluk, Mysuru District",
+    "source": "OpenStreetMap Nominatim"
+  },
+  {
+    "name": "Suttur",
+    "type": "village",
+    "lat": 12.169374,
+    "lon": 76.795535,
+    "admin_hint": "Nanjanagudu taluk, Mysuru District",
+    "source": "OpenStreetMap Nominatim"
+  },
+  {
+    "name": "Varuna",
+    "type": "village",
+    "lat": 12.267192,
+    "lon": 76.743871,
+    "admin_hint": "Mysuru taluk, Mysuru District",
+    "source": "OpenStreetMap Nominatim"
+  },
+  {
+    "name": "Hebbal",
+    "type": "suburb",
+    "lat": 12.357989,
+    "lon": 76.610508,
+    "admin_hint": "Mysuru City",
+    "source": "OpenStreetMap Nominatim"
+  },
+  {
+    "name": "Vijayanagar",
+    "type": "suburb",
+    "lat": 12.333285,
+    "lon": 76.61256,
+    "admin_hint": "Mysuru City",
+    "source": "OpenStreetMap Nominatim"
+  },
+  {
+    "name": "Gokulam",
+    "type": "suburb",
+    "lat": 12.326099,
+    "lon": 76.628297,
+    "admin_hint": "Mysuru City",
+    "source": "OpenStreetMap Nominatim"
+  },
+  {
+    "name": "Kuvempunagar",
+    "type": "suburb",
+    "lat": 12.29339,
+    "lon": 76.630859,
+    "admin_hint": "Mysuru City",
+    "source": "OpenStreetMap Nominatim"
+  },
+  {
+    "name": "Saraswathipuram",
+    "type": "suburb",
+    "lat": 12.298477,
+    "lon": 76.628405,
+    "admin_hint": "Mysuru City",
+    "source": "OpenStreetMap Nominatim"
+  },
+  {
+    "name": "Nazarbad",
+    "type": "suburb",
+    "lat": 12.309333,
+    "lon": 76.665753,
+    "admin_hint": "Mysuru City",
+    "source": "OpenStreetMap Nominatim"
+  },
+  {
+    "name": "Siddhartha Layout",
+    "type": "suburb",
+    "lat": 12.309034,
+    "lon": 76.684414,
+    "admin_hint": "Mysuru City",
+    "source": "OpenStreetMap Nominatim"
+  },
+  {
+    "name": "Hootagalli",
+    "type": "town",
+    "lat": 12.335646,
+    "lon": 76.5945,
+    "admin_hint": "Mysuru taluk, Mysuru District",
+    "source": "OpenStreetMap Nominatim"
+  },
+  {
+    "name": "Kadakola",
+    "type": "village",
+    "lat": 12.192722,
+    "lon": 76.664523,
+    "admin_hint": "Mysuru taluk, Mysuru District",
+    "source": "OpenStreetMap Nominatim"
+  },
+  {
+    "name": "Kabini Reservoir",
+    "type": "landmark",
+    "lat": 11.943906,
+    "lon": 76.288897,
+    "admin_hint": "Heggadadevanakote taluk, Mysuru District",
+    "source": "OpenStreetMap Nominatim"
+  },
+  {
+    "name": "Kukkarahalli Lake",
+    "type": "landmark (Water)",
+    "lat": 12.314959,
+    "lon": 76.61502,
+    "admin_hint": "Mysuru Study Area",
+    "source": "Project reference_points_v1.csv"
+  },
+  {
+    "name": "Karanji Lake",
+    "type": "landmark (Water)",
+    "lat": 12.286123,
+    "lon": 76.674039,
+    "admin_hint": "Mysuru Study Area",
+    "source": "Project reference_points_v1.csv"
+  },
+  {
+    "name": "Lingambudhi Lake",
+    "type": "landmark (Water)",
+    "lat": 12.265103,
+    "lon": 76.608013,
+    "admin_hint": "Mysuru Study Area",
+    "source": "Project reference_points_v1.csv"
+  }
+]

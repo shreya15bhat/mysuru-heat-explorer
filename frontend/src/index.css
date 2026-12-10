@@ -1,0 +1,70 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --bg-page: #F5EBDD;
+  --bg-panel: #FFF9F2;
+  --bg-panel-alt: #EADBC8;
+  --border-panel: #C5AD91;
+  --text-primary: #291C17;
+  --text-secondary: #5A4338;
+  --accent: #A95732;
+  --accent-hover: #8C4424;
+  --accent-soft: #E4A46B;
+  --nav-active-text: #FFFFFF;
+}
+
+html.dark {
+  --bg-page: #291C17;
+  --bg-panel: #382820;
+  --bg-panel-alt: #2F201A;
+  --border-panel: rgba(216, 197, 170, 0.24);
+  --text-primary: #F5EBDD;
+  --text-secondary: #D8C5AA;
+  --text-muted: #B8A99A;
+  --accent: #A95732;
+  --accent-hover: #E4A46B;
+  --accent-soft: #E4A46B;
+  --nav-active-text: #F5EBDD;
+}
+
+body {
+  background-color: var(--bg-page);
+  color: var(--text-primary);
+  font-size: 1.0625rem;
+  line-height: 1.6;
+  margin: 0;
+  min-height: 100vh;
+  -webkit-font-smoothing: antialiased;
+}
+
+.panel {
+  background-color: var(--bg-panel);
+  border: 1px solid var(--border-panel);
+  border-radius: 0.75rem;
+  box-shadow: 0 4px 18px rgba(0, 0, 0, 0.16);
+}
+
+.panel-alt {
+  background-color: var(--bg-panel-alt);
+  border: 1px solid var(--border-panel);
+  border-radius: 0.625rem;
+}
+
+.leaflet-container {
+  background: #1b120f;
+  font-family: inherit;
+}
+
+.home-hero-map.leaflet-container {
+  background: transparent !important;
+}
+
+/* Ensure Leaflet popup matches Espresso / Cream theme */
+.leaflet-popup-content-wrapper,
+.leaflet-popup-tip {
+  background: var(--bg-panel) !important;
+  color: var(--text-primary) !important;
+  border: 1px solid var(--border-panel);
+}

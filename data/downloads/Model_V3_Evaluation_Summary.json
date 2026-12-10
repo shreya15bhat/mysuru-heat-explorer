@@ -1,0 +1,346 @@
+{
+  "status": "reproduced from model + training_samples_v3.csv",
+  "algorithm": "XGBClassifier",
+  "feature_columns": [
+    "B2",
+    "B3",
+    "B4",
+    "B8",
+    "B11",
+    "B12",
+    "NDVI",
+    "NDBI",
+    "NDWI"
+  ],
+  "lst_is_predictor": false,
+  "hyperparameters": {
+    "n_estimators": 200,
+    "max_depth": 6,
+    "learning_rate": 0.1,
+    "subsample": 0.8,
+    "colsample_bytree": 0.8,
+    "objective": "multi:softmax",
+    "num_class": 4,
+    "eval_metric": "mlogloss",
+    "random_state": 42
+  },
+  "feature_importances": [
+    {
+      "feature": "NDBI",
+      "importance": 21.45,
+      "gain": 21.16
+    },
+    {
+      "feature": "NDVI",
+      "importance": 19.43,
+      "gain": 19.17
+    },
+    {
+      "feature": "B11",
+      "importance": 18.86,
+      "gain": 18.6
+    },
+    {
+      "feature": "B2",
+      "importance": 13.59,
+      "gain": 13.41
+    },
+    {
+      "feature": "NDWI",
+      "importance": 12.73,
+      "gain": 12.56
+    },
+    {
+      "feature": "B8",
+      "importance": 5.76,
+      "gain": 5.69
+    },
+    {
+      "feature": "B3",
+      "importance": 4.72,
+      "gain": 4.65
+    },
+    {
+      "feature": "B4",
+      "importance": 2.11,
+      "gain": 2.08
+    },
+    {
+      "feature": "B12",
+      "importance": 1.35,
+      "gain": 1.33
+    }
+  ],
+  "training_dataset": {
+    "source_file": "training_samples_v3.csv",
+    "total_samples": 8427,
+    "total_polygons": 689,
+    "train_samples": 6000,
+    "test_samples": 2427,
+    "split_rule": "random < 0.7 (train) / random >= 0.7 (test)",
+    "class_distribution": [
+      {
+        "class_id": 0,
+        "name": "Water",
+        "samples": 1843,
+        "polygons": 149
+      },
+      {
+        "class_id": 1,
+        "name": "Vegetation",
+        "samples": 2472,
+        "polygons": 200
+      },
+      {
+        "class_id": 2,
+        "name": "Built-up",
+        "samples": 1729,
+        "polygons": 150
+      },
+      {
+        "class_id": 3,
+        "name": "Bare Soil",
+        "samples": 2383,
+        "polygons": 190
+      }
+    ]
+  },
+  "polygon_test": {
+    "n": 2427,
+    "accuracy": 0.9765142150803461,
+    "macro_f1": 0.9721435019412606,
+    "kappa": 0.9681161765132941,
+    "labels": [
+      "0",
+      "1",
+      "2",
+      "3"
+    ],
+    "confusion_matrix": [
+      [
+        606,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        831,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        451,
+        16
+      ],
+      [
+        4,
+        8,
+        29,
+        482
+      ]
+    ],
+    "classification_report": {
+      "0": {
+        "precision": 0.9934426229508196,
+        "recall": 1.0,
+        "f1-score": 0.9967105263157895,
+        "support": 606.0
+      },
+      "1": {
+        "precision": 0.9904648390941597,
+        "recall": 1.0,
+        "f1-score": 0.9952095808383233,
+        "support": 831.0
+      },
+      "2": {
+        "precision": 0.9395833333333333,
+        "recall": 0.9657387580299786,
+        "f1-score": 0.9524815205913411,
+        "support": 467.0
+      },
+      "3": {
+        "precision": 0.9678714859437751,
+        "recall": 0.9216061185468452,
+        "f1-score": 0.9441723800195886,
+        "support": 523.0
+      },
+      "accuracy": 0.9765142150803461,
+      "macro avg": {
+        "precision": 0.972840570330522,
+        "recall": 0.9718362191442058,
+        "f1-score": 0.9721435019412606,
+        "support": 2427.0
+      },
+      "weighted avg": {
+        "precision": 0.9765491201527419,
+        "recall": 0.9765142150803461,
+        "f1-score": 0.9763645510879343,
+        "support": 2427.0
+      }
+    }
+  },
+  "independent_validation": {
+    "source_file": "validation_points_v3 (1).csv",
+    "total_rows": 200,
+    "excluded_lowercase_rows": 17,
+    "excluded_note": "17 of 200 rows contain lowercase/mixed-case true_class labels ('water' x 16, 'bare Soil' x 1) and were excluded in the 183-point report metric. Case-normalizing all 200 rows gives 73.50% accuracy (Kappa 0.647).",
+    "headline_183": {
+      "n": 183,
+      "accuracy": 0.7158469945355191,
+      "macro_f1": 0.7191880379846798,
+      "kappa": 0.6170469636605094,
+      "labels": [
+        "Water",
+        "Vegetation",
+        "Built-up",
+        "Bare Soil"
+      ],
+      "confusion_matrix": [
+        [
+          30,
+          0,
+          0,
+          0
+        ],
+        [
+          2,
+          41,
+          10,
+          5
+        ],
+        [
+          0,
+          0,
+          16,
+          1
+        ],
+        [
+          1,
+          9,
+          24,
+          44
+        ]
+      ],
+      "classification_report": {
+        "Water": {
+          "precision": 0.9090909090909091,
+          "recall": 1.0,
+          "f1-score": 0.9523809523809523,
+          "support": 30.0
+        },
+        "Vegetation": {
+          "precision": 0.82,
+          "recall": 0.7068965517241379,
+          "f1-score": 0.7592592592592593,
+          "support": 58.0
+        },
+        "Built-up": {
+          "precision": 0.32,
+          "recall": 0.9411764705882353,
+          "f1-score": 0.47761194029850745,
+          "support": 17.0
+        },
+        "Bare Soil": {
+          "precision": 0.88,
+          "recall": 0.5641025641025641,
+          "f1-score": 0.6875,
+          "support": 78.0
+        },
+        "accuracy": 0.7158469945355191,
+        "macro avg": {
+          "precision": 0.7322727272727272,
+          "recall": 0.8030438966037343,
+          "f1-score": 0.7191880379846798,
+          "support": 183.0
+        },
+        "weighted avg": {
+          "precision": 0.8137307501241927,
+          "recall": 0.7158469945355191,
+          "f1-score": 0.7341686808390177,
+          "support": 183.0
+        }
+      }
+    },
+    "case_normalized_200": {
+      "n": 200,
+      "accuracy": 0.735,
+      "macro_f1": 0.7193437688816897,
+      "kappa": 0.6466666666666667,
+      "labels": [
+        "Water",
+        "Vegetation",
+        "Built-up",
+        "Bare Soil"
+      ],
+      "confusion_matrix": [
+        [
+          46,
+          0,
+          0,
+          0
+        ],
+        [
+          2,
+          41,
+          10,
+          5
+        ],
+        [
+          0,
+          0,
+          16,
+          1
+        ],
+        [
+          2,
+          9,
+          24,
+          44
+        ]
+      ],
+      "classification_report": {
+        "Water": {
+          "precision": 0.92,
+          "recall": 1.0,
+          "f1-score": 0.9583333333333334,
+          "support": 46.0
+        },
+        "Vegetation": {
+          "precision": 0.82,
+          "recall": 0.7068965517241379,
+          "f1-score": 0.7592592592592593,
+          "support": 58.0
+        },
+        "Built-up": {
+          "precision": 0.32,
+          "recall": 0.9411764705882353,
+          "f1-score": 0.47761194029850745,
+          "support": 17.0
+        },
+        "Bare Soil": {
+          "precision": 0.88,
+          "recall": 0.5569620253164557,
+          "f1-score": 0.6821705426356589,
+          "support": 79.0
+        },
+        "accuracy": 0.735,
+        "macro avg": {
+          "precision": 0.735,
+          "recall": 0.8012587619072072,
+          "f1-score": 0.7193437688816897,
+          "support": 200.0
+        },
+        "weighted avg": {
+          "precision": 0.8241999999999998,
+          "recall": 0.735,
+          "f1-score": 0.7506562311183103,
+          "support": 200.0
+        }
+      }
+    },
+    "difference_explanation": "Polygon-based test samples (97.65%) are drawn from homogeneous interior training polygons, whereas independent validation points (71.58%, n=183) are stratified across the full 6,307 km\u00b2 district and encounter mixed 10 m boundary pixels, fallow agricultural fields, and built-up vs bare-soil spectral overlap (24 true Bare Soil points classified as Built-up; Water has only 30 exact-case validation points)."
+  }
+}

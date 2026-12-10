@@ -1,0 +1,48 @@
+{
+  "status": "approximate reconstruction",
+  "rule": {
+    "urban_core": "330 m radius (11 px) circular focal built-up density >= 0.50 on Mysuru_V3_LandCover_30m, largest 8-connected component + hole fill",
+    "rural_ring": "2000-10000 m Euclidean buffer outside urban_core, Vegetation (1) + Bare Soil (3) only, SRTM elevation within +/-50 m of urban mean (755.95 m)",
+    "high_purity_filter": "purity >= 0.88 AND valid_10m_share >= 0.99"
+  },
+  "reconstructed_counts": {
+    "all_valid_lst": {
+      "urban_cells": 128477,
+      "urban_area_km2": 115.6293,
+      "urban_mean_lst": 42.2141227722168,
+      "rural_cells": 243372,
+      "rural_area_km2": 219.0348,
+      "rural_mean_lst": 45.4149284362793,
+      "suhi_c": -3.2008056640625
+    },
+    "high_purity": {
+      "urban_cells": 87731,
+      "urban_area_km2": 78.9579,
+      "urban_mean_lst": 42.14716720581055,
+      "rural_cells": 184827,
+      "rural_area_km2": 166.3443,
+      "rural_mean_lst": 45.77793884277344,
+      "suhi_c": -3.6307716369628906
+    }
+  },
+  "published_Mysuru_V3_SUHI_csv": {
+    "all_cells": {
+      "urban_cells": 128162,
+      "rural_cells": 239304,
+      "urban_mean_lst": 42.2,
+      "rural_mean_lst": 45.47,
+      "suhi_c": -3.26
+    },
+    "high_purity": {
+      "urban_cells": 87142,
+      "rural_cells": 181811,
+      "urban_mean_lst": 42.15,
+      "rural_mean_lst": 45.83,
+      "suhi_c": -3.68
+    }
+  },
+  "cog_path": "data/processed/cogs/mysuru_suhi_zones_approx_30m_cog.tif",
+  "cog_valid": true,
+  "cog_errors": [],
+  "geojson_path": "data/processed/mysuru_suhi_zones_approx.geojson"
+}

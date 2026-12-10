@@ -1,0 +1,92 @@
+import React, { createContext, useContext, useEffect, useState } from "react";
+
+const DataContext = createContext(null);
+
+async function fetchWithRetry(url, attempts = 3, delayMs = 700) {
+  let lastErr = null;
+  for (let i = 0; i < attempts; i++) {
+    try {
+      const resp = await fetch(url);
+      if (resp.ok) return resp;
+      if (resp.status < 500) return resp;
+      lastErr = new Error(`API error (${resp.status})`);
+    } catch (err) {
+      lastErr = err;
+    }
+    if (i < attempts - 1) {
+      await new Promise((res) => setTimeout(res, delayMs));
+    }
+  }
+  throw lastErr || new Error("Request failed");
+}
+
+export function DataProvider({ children }) {
+  const [summary, setSummary] = useState(null);
+  const [dataSources, setDataSources] = useState(null);
+  const [boundary, setBoundary] = useState(null);
+  const [zones, setZones] = useState(null);
+  const [downloads, setDownloads] = useState([]);
+  const [downloadsError, setDownloadsError] = useState(null);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState(null);
+
+  const fetchAll = async () => {
+    setLoading(true);
+    setError(null);
+    setDownloadsError(null);
+    try {
+      const [sumRes, bndRes, znRes, dlRes] = await Promise.all([
+        fetchWithRetry("/api/summary"),
+        fetchWithRetry("/api/boundary"),
+        fetchWithRetry("/api/zones"),
+        fetchWithRetry("/api/downloads/list"),
+      ]);
+      if (!sumRes.ok) throw new Error(`API error (${sumRes.status})`);
+      const sumJson = await sumRes.json();
+      setSummary(sumJson.data);
+      setDataSources(sumJson.data_sources);
+      if (bndRes.ok) setBoundary(await bndRes.json());
+      if (znRes.ok) setZones(await znRes.json());
+      if (dlRes.ok) {
+        const dlJson = await dlRes.json();
+        const verified = (dlJson.items || []).filter(
+          (item) => item && item.filename && item.url && Number(item.size_bytes) > 0
+        );
+        setDownloads(verified);
+      } else {
+        setDownloadsError(`Downloads unavailable (${dlRes.status})`);
+      }
+    } catch (err) {
+      setError(err.message || "Unable to reach data service");
+      setDownloadsError(err.message || "Downloads unavailable");
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  useEffect(() => {
+    fetchAll();
+  }, []);
+
+  return (
+    <DataContext.Provider
+      value={{
+        summary,
+        dataSources,
+        boundary,
+        zones,
+        downloads,
+        downloadsError,
+        loading,
+        error,
+        retry: fetchAll,
+      }}
+    >
+      {children}
+    </DataContext.Provider>
+  );
+}
+
+export function useProjectData() {
+  return useContext(DataContext);
+}

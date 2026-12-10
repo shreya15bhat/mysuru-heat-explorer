@@ -1,0 +1,178 @@
+{
+  "project_metadata": {
+    "version": "V3",
+    "crs_native": "EPSG:32643",
+    "display_tile_crs": "EPSG:3857",
+    "gee_live_access": "inaccessible (authentication not provided)"
+  },
+  "features": {
+    "home_stat_study_area": {
+      "value": "6,307.30 km\u00b2 (Mysuru, Karnataka)",
+      "source_file": "data/processed/mysuru_boundary_derived.geojson",
+      "derived_from": "data/raw/rasters/Mysuru_V3_LandCover_30m.tif",
+      "status": "derived",
+      "method": "Polygonized valid (!= 255) 30 m footprint via rasterio.features.shapes"
+    },
+    "home_stat_landcover_classes": {
+      "value": "4 classes (Water, Vegetation, Built-up, Bare Soil)",
+      "source_file": "data/processed/cogs/mysuru_landcover_v3_10m_cog.tif",
+      "raw_source": "data/raw/rasters/Mysuru_V3_LandCover_Prediction.tif",
+      "status": "original V3 prediction"
+    },
+    "home_stat_max_lst": {
+      "value": "56.12 \u00b0C (single-pixel maximum, 30 m); P99 = 51.15 \u00b0C",
+      "source_file": "data/processed/cogs/mysuru_lst_2024_30m_cog.tif",
+      "raw_source": "data/raw/rasters/mysuru_lst_2024.tif",
+      "band": "LST_Celsius",
+      "status": "computed",
+      "method": "np.max and np.percentile(99) over valid pixels (LST != -9999 and finite) in mysuru_lst_2024_30m_cog.tif"
+    },
+    "home_stat_suhi": {
+      "value": "-3.26 \u00b0C (All cells); -3.68 \u00b0C (High-purity cells)",
+      "source_file": "data/raw/evaluation/Mysuru_V3_SUHI.csv",
+      "status": "reported original output (FINAL)"
+    },
+    "landcover_class_areas_and_percentages": {
+      "source_file_10m": "data/processed/cogs/mysuru_landcover_v3_10m_cog.tif",
+      "source_file_30m": "data/processed/cogs/mysuru_landcover_v3_30m_cog.tif",
+      "status": "computed",
+      "method": "Exact pixel counts per class (0..3) excluding nodata (255); area_km2 = pixels * pixel_area_m2 / 1e6; percent = pixels / valid_pixels * 100"
+    },
+    "map_layer_satellite_optical": {
+      "source_file": "data/processed/cogs/mysuru_s2_optical_10m_cog.tif",
+      "raw_source": "data/raw/rasters/Mysuru_V3_Predictors_Combined.tif",
+      "bands": [
+        "B2",
+        "B3",
+        "B4",
+        "B8",
+        "B11",
+        "B12"
+      ],
+      "date_range": "2024-03-01 to 2024-06-01",
+      "resolution_m": 10,
+      "native_crs": "EPSG:32643",
+      "overview_resampling": "bilinear"
+    },
+    "map_layer_indices": {
+      "source_files": {
+        "NDVI": "data/processed/cogs/mysuru_ndvi_10m_cog.tif",
+        "NDBI": "data/processed/cogs/mysuru_ndbi_10m_cog.tif",
+        "NDWI": "data/processed/cogs/mysuru_ndwi_10m_cog.tif"
+      },
+      "raw_source": "data/raw/rasters/Mysuru_V3_Predictors_Combined.tif",
+      "resolution_m": 10,
+      "native_crs": "EPSG:32643",
+      "overview_resampling": "bilinear"
+    },
+    "map_layer_landcover": {
+      "source_file": "data/processed/cogs/mysuru_landcover_v3_10m_cog.tif",
+      "raw_source": "data/raw/rasters/Mysuru_V3_LandCover_Prediction.tif",
+      "resolution_m": 10,
+      "native_crs": "EPSG:32643",
+      "overview_resampling": "nearest"
+    },
+    "map_layer_lst": {
+      "source_file": "data/processed/cogs/mysuru_lst_2024_30m_cog.tif",
+      "raw_source": "data/raw/rasters/mysuru_lst_2024.tif",
+      "resolution_m": 30,
+      "native_resolution_note": "Landsat 8/9 ST_B10 ~100 m native thermal band resampled to 30 m by USGS",
+      "native_crs": "EPSG:32643",
+      "overview_resampling": "bilinear"
+    },
+    "map_layer_urban_rural_zones": {
+      "source_file": "data/processed/cogs/mysuru_suhi_zones_approx_30m_cog.tif",
+      "vector_file": "data/processed/mysuru_suhi_zones_approx.geojson",
+      "status": "approximate reconstruction (display only)",
+      "method": "330 m circular focal built-up density >= 0.50 (largest 8-connected component + hole fill) + 2-10 km rural Veg/Bare ring within +/-50 m of urban mean SRTM elevation (755.95 m); SUHI numbers are NOT recomputed from this layer"
+    },
+    "pixel_query_tool": {
+      "source_files": [
+        "mysuru_landcover_v3_10m_cog.tif",
+        "mysuru_lst_2024_30m_cog.tif",
+        "mysuru_ndvi_10m_cog.tif",
+        "mysuru_ndbi_10m_cog.tif",
+        "mysuru_ndwi_10m_cog.tif",
+        "mysuru_elevation_srtm_30m_cog.tif"
+      ],
+      "method": "Transform WGS84 (EPSG:4326) click coordinate to EPSG:32643 and sample containing pixel via rasterio.sample (no interpolation)"
+    },
+    "hotspot_analysis": {
+      "source_file": "data/processed/cogs/mysuru_lst_2024_30m_cog.tif",
+      "status": "computed (documented derived raster & report outputs)",
+      "method": "Threshold (>= °C) or percentile mask over valid LST pixels (LST != -9999 and finite); area_km2 = count * 0.0009; derived GeoTIFF & PNG map exports generated on demand via /api/downloads/hotspot-geotiff and /api/export-map/hotspots.png"
+    },
+    "polygon_summary_tool": {
+      "source_files": [
+        "data/processed/cogs/mysuru_lst_2024_30m_cog.tif",
+        "data/processed/cogs/mysuru_landcover_v3_10m_cog.tif"
+      ],
+      "status": "computed",
+      "method": "Reproject GeoJSON polygon to EPSG:32643 (UTM 43N equal-area metric CRS), mask raster pixels inside polygon via rasterio.mask.mask, return geodesic/UTM area, mean LST, and dominant land-cover class"
+    },
+    "classwise_lst_table_and_uniform": {
+      "source_file": "data/raw/evaluation/Mysuru_V3_Classwise_LST.csv",
+      "cross_checked_rasters": [
+        "mysuru_lst_2024_30m_cog.tif",
+        "mysuru_landcover_v3_30m_cog.tif",
+        "mysuru_purity_v3_30m_cog.tif"
+      ],
+      "status": "reported original output (verified)"
+    },
+    "lst_histogram_and_boxplots": {
+      "source_file": "data/processed/cogs/mysuru_lst_2024_30m_cog.tif",
+      "status": "computed",
+      "method": "1 \u00b0C histogram bins and per-class percentiles over valid intersection of mysuru_lst_2024_30m_cog.tif and mysuru_landcover_v3_30m_cog.tif"
+    },
+    "suhi_analysis_metrics": {
+      "source_file": "data/raw/evaluation/Mysuru_V3_SUHI.csv",
+      "supporting_file": "data/raw/evaluation/Mysuru_V3_Rural_Distance_Analysis.csv",
+      "status": "reported original output (FINAL)"
+    },
+    "model_overview_and_polygon_test": {
+      "source_files": [
+        "docs/model_v3_extracted.json",
+        "data/raw/training/training_samples_v3.csv"
+      ],
+      "offline_model_sha256": "f7fca663b34763a23b5f1e038855a864321c316f525b4de483c38370f51ef064",
+      "status": "reproduced from model + training_samples_v3.csv (static JSON only; no .pkl loaded by server)"
+    },
+    "model_independent_validation": {
+      "source_file": "data/raw/evaluation/validation_points_v3 (1).csv",
+      "endpoint": "/api/validation-points",
+      "status": "computed from validation_points_v3 (1).csv",
+      "method": "183 exact-case rows headline (71.58%, Kappa 0.617) plus 17 excluded lowercase-label rows documented (200-row case-normalized = 73.50%, Kappa 0.647), plus exact WGS84 validation point coordinates plotted on spatial validation map"
+    },
+    "spectral_index_layer_statistics": {
+      "source_files": {
+        "NDVI": "data/processed/cogs/mysuru_ndvi_10m_cog.tif",
+        "NDBI": "data/processed/cogs/mysuru_ndbi_10m_cog.tif",
+        "NDWI": "data/processed/cogs/mysuru_ndwi_10m_cog.tif"
+      },
+      "script": "scripts/compute_spectral_stats.py",
+      "status": "computed",
+      "method": "Full-raster finite-pixel min, max, mean, median, std, P05, P95, and 0.05-bin histogram in native EPSG:32643"
+    },
+    "curated_downloads_and_reports": {
+      "endpoints": [
+        "/api/downloads/list",
+        "/api/downloads/file/{filename}",
+        "/api/downloads/hotspot-geotiff",
+        "/api/export-map/{layer}.png",
+        "/api/charts/{chart_id}.png",
+        "/api/reports/project.pdf",
+        "/api/reports/area.pdf"
+      ],
+      "derived_summary_exports": [
+        "data/downloads/Land_Cover_V3_Area_Summary.csv (computed from mysuru_landcover_v3_10m_cog.tif & 30m COG)",
+        "data/downloads/Model_V3_Evaluation_Summary.json (static verified model metrics from site_data.json)",
+        "Mysuru_SUHI_Zones_Approx_DisplayOnly_30m_COG.tif (approximate reconstruction - display only)"
+      ],
+      "excluded_files": [
+        "Internal audit logs (blocked 403)",
+        "Account email metadata",
+        "Raw .pkl model weights (not loaded on server)"
+      ]
+    }
+  }
+}
