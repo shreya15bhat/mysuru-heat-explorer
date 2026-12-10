@@ -24,6 +24,12 @@ from reportlab.lib.pagesizes import A4
 from reportlab.lib.styles import ParagraphStyle, getSampleStyleSheet
 from reportlab.platypus import Image as RLImage, Paragraph, SimpleDocTemplate, Spacer, Table, TableStyle
 
+from backend.cog_store import (
+    GDAL_CLOUD_ENV,
+    REMOTE_DOWNLOAD_SIZES,
+    get_cog_uri,
+)
+
 ROOT = Path(__file__).resolve().parent.parent
 PROC = ROOT / "data" / "processed"
 COGS = PROC / "cogs"
@@ -128,16 +134,22 @@ def _build_catalog_locked() -> list[dict[str, Any]]:
     ]
     catalog = []
     for dl_name, src, desc in items:
-        if not src.exists():
+        if src.exists():
+            dst = DOWNLOADS / dl_name
+            if not dst.exists() or dst.stat().st_size != src.stat().st_size:
+                dst.write_bytes(src.read_bytes())
+            size_b = dst.stat().st_size
+        elif (DOWNLOADS / dl_name).exists():
+            size_b = (DOWNLOADS / dl_name).stat().st_size
+        elif dl_name in REMOTE_DOWNLOAD_SIZES:
+            size_b = REMOTE_DOWNLOAD_SIZES[dl_name]
+        else:
             continue
-        dst = DOWNLOADS / dl_name
-        if not dst.exists() or dst.stat().st_size != src.stat().st_size:
-            dst.write_bytes(src.read_bytes())
         catalog.append(
             {
                 "filename": dl_name,
                 "description": desc,
-                "size_bytes": dst.stat().st_size,
+                "size_bytes": size_b,
                 "url": f"/api/downloads/file/{dl_name}",
             }
         )
@@ -151,13 +163,17 @@ def _build_catalog_locked() -> list[dict[str, Any]]:
             }
         )
     for dl_name, (src, desc) in DIRECT_COG_DOWNLOADS.items():
-        if not src.exists():
+        if src.exists():
+            size_b = src.stat().st_size
+        elif dl_name in REMOTE_DOWNLOAD_SIZES:
+            size_b = REMOTE_DOWNLOAD_SIZES[dl_name]
+        else:
             continue
         catalog.append(
             {
                 "filename": dl_name,
                 "description": desc,
-                "size_bytes": src.stat().st_size,
+                "size_bytes": size_b,
                 "url": f"/api/downloads/file/{dl_name}",
             }
         )
@@ -268,21 +284,27 @@ def render_map_export_png(
     fig.patch.set_facecolor("#FFFFFF")
 
     if layer == "satellite":
-        with rasterio.open(COGS / "mysuru_s2_optical_10m_cog.tif") as src:
-            arr = src.read((3, 2, 1), out_shape=(3, 850, 1106), resampling=rasterio.enums.Resampling.bilinear)
-            b = src.bounds
-        rgb = np.transpose(arr, (1, 2, 0)).astype(np.float32)
-        valid = np.all(np.isfinite(rgb) & (rgb > -9000.0), axis=2) & (np.sum(np.abs(rgb), axis=2) > 0.0)
-        scaled = np.power(np.clip(rgb / 0.30, 0.0, 1.0), 1.0 / 1.15)
-        rgba = np.zeros((scaled.shape[0], scaled.shape[1], 4), dtype=np.float32)
-        rgba[..., :3] = scaled
-        rgba[..., 3] = np.where(valid, 1.0, 0.0)
+        with rasterio.Env(**GDAL_CLOUD_ENV):
+            with rasterio.open(get_cog_uri("satellite")) as src:
+                b = src.bounds
+                if src.dtypes and src.dtypes[0] == "uint8":
+                    arr = src.read((1, 2, 3, 4), out_shape=(4, 850, 1106), resampling=rasterio.enums.Resampling.bilinear)
+                    rgba = np.transpose(arr, (1, 2, 0)).astype(np.float32) / 255.0
+                else:
+                    arr = src.read((3, 2, 1), out_shape=(3, 850, 1106), resampling=rasterio.enums.Resampling.bilinear)
+                    rgb = np.transpose(arr, (1, 2, 0)).astype(np.float32)
+                    valid = np.all(np.isfinite(rgb) & (rgb > -9000.0), axis=2) & (np.sum(np.abs(rgb), axis=2) > 0.0)
+                    scaled = np.power(np.clip(rgb / 0.30, 0.0, 1.0), 1.0 / 1.15)
+                    rgba = np.zeros((scaled.shape[0], scaled.shape[1], 4), dtype=np.float32)
+                    rgba[..., :3] = scaled
+                    rgba[..., 3] = np.where(valid, 1.0, 0.0)
         ax.imshow(rgba, extent=[b.left, b.right, b.bottom, b.top])
         ax.set_title("Mysuru Sentinel-2 True-Colour Composite (B4, B3, B2 · 10 m · EPSG:32643)", fontweight="bold", fontsize=10.5)
     elif layer == "landcover":
-        with rasterio.open(COGS / "mysuru_landcover_v3_30m_cog.tif") as src:
-            arr = src.read(1, out_shape=(1, 850, 1106), resampling=rasterio.enums.Resampling.nearest)
-            b = src.bounds
+        with rasterio.Env(**GDAL_CLOUD_ENV):
+            with rasterio.open(get_cog_uri("landcover_30m")) as src:
+                arr = src.read(1, out_shape=(1, 850, 1106), resampling=rasterio.enums.Resampling.nearest)
+                b = src.bounds
         masked = np.ma.masked_where(arr == 255, arr)
         cmap = ListedColormap(["#2563EB", "#16A34A", "#DC2626", "#EAB308"])
         ax.imshow(masked, cmap=cmap, vmin=0, vmax=3, extent=[b.left, b.right, b.bottom, b.top])
@@ -299,9 +321,10 @@ def render_map_export_png(
             ]
         ax.legend(handles=patches, loc="lower left", frameon=True, fontsize=8)
     elif layer == "lst":
-        with rasterio.open(COGS / "mysuru_lst_2024_30m_cog.tif") as src:
-            arr = src.read(1, out_shape=(1, 850, 1106), resampling=rasterio.enums.Resampling.bilinear)
-            b = src.bounds
+        with rasterio.Env(**GDAL_CLOUD_ENV):
+            with rasterio.open(get_cog_uri("lst")) as src:
+                arr = src.read(1, out_shape=(1, 850, 1106), resampling=rasterio.enums.Resampling.bilinear)
+                b = src.bounds
         masked = np.ma.masked_where((arr == -9999.0) | (~np.isfinite(arr)), arr)
         cmap = LinearSegmentedColormap.from_list("lst", ["#2563EB", "#06B6D4", "#22C55E", "#FACC15", "#F97316", "#DC2626"])
         im = ax.imshow(masked, cmap=cmap, vmin=28, vmax=52, extent=[b.left, b.right, b.bottom, b.top])
@@ -310,24 +333,33 @@ def render_map_export_png(
         ax.set_title("Mysuru Daytime Land Surface Temperature (March–May 2024)", fontweight="bold")
     elif layer in ("ndvi", "ndbi", "ndwi"):
         spec_map = {
-            "ndvi": ("mysuru_ndvi_10m_cog.tif", ["#784421", "#EAB308", "#16A34A"], -0.2, 0.8, "NDVI", "Mysuru NDVI (10 m, Sentinel-2 Mar–May 2024)"),
-            "ndbi": ("mysuru_ndbi_10m_cog.tif", ["#2563EB", "#F5F5F4", "#DC2626"], -0.5, 0.5, "NDBI", "Mysuru NDBI (10 m, Sentinel-2 Mar–May 2024)"),
-            "ndwi": ("mysuru_ndwi_10m_cog.tif", ["#8B5A2B", "#F5F5F4", "#2563EB"], -0.5, 0.5, "NDWI", "Mysuru NDWI (10 m, Sentinel-2 Mar–May 2024)"),
+            "ndvi": (["#784421", "#EAB308", "#16A34A"], -0.2, 0.8, "NDVI", "Mysuru NDVI (10 m, Sentinel-2 Mar–May 2024)"),
+            "ndbi": (["#2563EB", "#F5F5F4", "#DC2626"], -0.5, 0.5, "NDBI", "Mysuru NDBI (10 m, Sentinel-2 Mar–May 2024)"),
+            "ndwi": (["#8B5A2B", "#F5F5F4", "#2563EB"], -0.5, 0.5, "NDWI", "Mysuru NDWI (10 m, Sentinel-2 Mar–May 2024)"),
         }
-        fname, cols_list, vmin, vmax, lbl, title = spec_map[layer]
-        with rasterio.open(COGS / fname) as src:
-            arr = src.read(1, out_shape=(1, 850, 1106), resampling=rasterio.enums.Resampling.bilinear)
-            b = src.bounds
-        masked = np.ma.masked_where(~np.isfinite(arr), arr)
+        cols_list, vmin, vmax, lbl, title = spec_map[layer]
+        with rasterio.Env(**GDAL_CLOUD_ENV):
+            with rasterio.open(get_cog_uri(layer)) as src:
+                raw = src.read(1, out_shape=(1, 850, 1106), resampling=rasterio.enums.Resampling.bilinear).astype(np.float32)
+                b = src.bounds
+                nd = src.nodata
+                sc = float(src.scales[0]) if (src.scales and src.scales[0] is not None) else 1.0
+                off = float(src.offsets[0]) if (src.offsets and src.offsets[0] is not None) else 0.0
+        invalid = ~np.isfinite(raw)
+        if nd is not None:
+            invalid |= (raw == float(nd))
+        arr = raw * sc + off if (sc != 1.0 or off != 0.0) else raw
+        masked = np.ma.masked_where(invalid, arr)
         cmap = LinearSegmentedColormap.from_list(layer, cols_list)
         im = ax.imshow(masked, cmap=cmap, vmin=vmin, vmax=vmax, extent=[b.left, b.right, b.bottom, b.top])
         cbar = fig.colorbar(im, ax=ax, shrink=0.75)
         cbar.set_label(lbl)
         ax.set_title(title, fontweight="bold")
     elif layer == "hotspots":
-        with rasterio.open(COGS / "mysuru_lst_2024_30m_cog.tif") as src:
-            arr = src.read(1, out_shape=(1, 850, 1106), resampling=rasterio.enums.Resampling.nearest)
-            b = src.bounds
+        with rasterio.Env(**GDAL_CLOUD_ENV):
+            with rasterio.open(get_cog_uri("lst")) as src:
+                arr = src.read(1, out_shape=(1, 850, 1106), resampling=rasterio.enums.Resampling.nearest)
+                b = src.bounds
         valid = (arr != -9999.0) & np.isfinite(arr)
         cls_arr = np.full(arr.shape, 255, dtype=np.uint8)
         cls_arr[valid & (arr < threshold)] = 0
@@ -342,9 +374,10 @@ def render_map_export_png(
         ]
         ax.legend(handles=patches, loc="lower left", frameon=True, fontsize=8)
     else:
-        with rasterio.open(COGS / "mysuru_suhi_zones_approx_30m_cog.tif") as src:
-            arr = src.read(1, out_shape=(1, 850, 1106), resampling=rasterio.enums.Resampling.nearest)
-            b = src.bounds
+        with rasterio.Env(**GDAL_CLOUD_ENV):
+            with rasterio.open(get_cog_uri("zones")) as src:
+                arr = src.read(1, out_shape=(1, 850, 1106), resampling=rasterio.enums.Resampling.nearest)
+                b = src.bounds
         masked = np.ma.masked_where(arr == 0, arr)
         cmap = ListedColormap(["#DC2626", "#38BDF8"])
         ax.imshow(masked, cmap=cmap, vmin=1, vmax=2, extent=[b.left, b.right, b.bottom, b.top])
@@ -502,9 +535,10 @@ def build_hotspot_geotiff(threshold: float = 43.0) -> bytes:
     """Generate a documented derived binary GeoTIFF (EPSG:32643, 30 m) from mysuru_lst_2024_30m_cog.tif."""
     from rasterio.io import MemoryFile
 
-    with rasterio.open(COGS / "mysuru_lst_2024_30m_cog.tif") as src:
-        lst = src.read(1)
-        profile = src.profile.copy()
+    with rasterio.Env(**GDAL_CLOUD_ENV):
+        with rasterio.open(get_cog_uri("lst")) as src:
+            lst = src.read(1)
+            profile = src.profile.copy()
 
     valid = (lst != -9999.0) & np.isfinite(lst)
     out = np.full(lst.shape, 255, dtype=np.uint8)

@@ -1,0 +1,14 @@
+services:
+  - type: web
+    name: mysuru-heat-explorer-api
+    runtime: docker
+    plan: free
+    region: singapore
+    healthCheckPath: /api/health
+    envVars:
+      - key: COG_CACHE_DIR
+        value: /tmp/mysuru_cogs
+      - key: RASTER_RELEASE_BASE
+        value: https://github.com/shreya15bhat/mysuru-heat-explorer/releases/download/v1.0-rasters
+      - key: GDAL_CACHEMAX
+        value: "64"

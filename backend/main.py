@@ -9,7 +9,7 @@ from typing import Any
 
 from fastapi import FastAPI, HTTPException, Query, Response
 from fastapi.middleware.cors import CORSMiddleware
-from fastapi.responses import FileResponse, JSONResponse
+from fastapi.responses import FileResponse, JSONResponse, RedirectResponse
 from pydantic import BaseModel
 
 from backend.analysis import (
@@ -22,6 +22,7 @@ from backend.analysis import (
     reverse_geocode_location_details,
     warm_geocoder,
 )
+from backend.cog_store import LAYER_SPEC, cog_availability, get_remote_download_url, warm_core_cogs
 from backend.reports import (
     DIRECT_COG_DOWNLOADS,
     DOWNLOADS,
@@ -32,7 +33,7 @@ from backend.reports import (
     render_chart_png,
     render_map_export_png,
 )
-from backend.tiles import LAYER_FILES, render_tile_png
+from backend.tiles import render_tile_png
 
 ROOT = Path(__file__).resolve().parent.parent
 PROC = ROOT / "data" / "processed"
@@ -64,12 +65,12 @@ async def _startup() -> None:
     prepare_downloads_catalog()
     landmarks = _load_site_data().get("reference_landmarks", [])
     asyncio.create_task(warm_geocoder(landmarks))
+    asyncio.create_task(asyncio.to_thread(warm_core_cogs))
 
 
 @app.get("/api/health")
 def health() -> dict[str, Any]:
-    cogs_ok = {k: p.exists() for k, p in LAYER_FILES.items()}
-    return {"status": "ok", "cogs": cogs_ok, "pkl_loaded_on_server": False}
+    return {"status": "ok", "cogs": cog_availability(), "pkl_loaded_on_server": False}
 
 
 @app.get("/api/summary")
@@ -138,7 +139,7 @@ def get_tile(
     y: int,
     threshold: float | None = Query(default=None),
 ) -> Response:
-    if layer not in LAYER_FILES:
+    if layer not in LAYER_SPEC:
         raise HTTPException(404, f"Unknown layer '{layer}'")
     try:
         png = render_tile_png(layer, z, x, y, threshold=threshold)
@@ -215,19 +216,25 @@ def list_downloads() -> dict[str, Any]:
 
 
 @app.get("/api/downloads/file/{filename}")
-def download_file(filename: str) -> FileResponse:
+def download_file(filename: str) -> Response:
     # Block path traversal and disallowed files
     if "/" in filename or "\\" in filename or filename == "INVENTORY.md":
         raise HTTPException(403, "Forbidden file")
     if filename in DIRECT_COG_DOWNLOADS:
         cog_path = DIRECT_COG_DOWNLOADS[filename][0]
-        if not cog_path.exists():
-            raise HTTPException(404, "File not found")
-        return FileResponse(cog_path, filename=filename)
-    path = (DOWNLOADS / filename).resolve()
-    if path.parent != DOWNLOADS.resolve() or not path.exists():
+        if cog_path.exists():
+            return FileResponse(cog_path, filename=filename)
+        remote_url = get_remote_download_url(filename)
+        if remote_url:
+            return RedirectResponse(url=remote_url, status_code=302)
         raise HTTPException(404, "File not found")
-    return FileResponse(path, filename=filename)
+    path = (DOWNLOADS / filename).resolve()
+    if path.parent == DOWNLOADS.resolve() and path.exists():
+        return FileResponse(path, filename=filename)
+    remote_url = get_remote_download_url(filename)
+    if remote_url:
+        return RedirectResponse(url=remote_url, status_code=302)
+    raise HTTPException(404, "File not found")
 
 
 @app.get("/api/charts/{chart_id}.png")

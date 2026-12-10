@@ -9,29 +9,14 @@ from __future__ import annotations
 
 import io
 from functools import lru_cache
-from pathlib import Path
 
 import numpy as np
+import rasterio
 from PIL import Image
 from rio_tiler.errors import TileOutsideBounds
 from rio_tiler.io import Reader
 
-ROOT = Path(__file__).resolve().parent.parent
-COGS_DIR = ROOT / "data" / "processed" / "cogs"
-
-LAYER_FILES = {
-    "satellite": COGS_DIR / "mysuru_s2_optical_10m_cog.tif",
-    "landcover": COGS_DIR / "mysuru_landcover_v3_10m_cog.tif",
-    "landcover_30m": COGS_DIR / "mysuru_landcover_v3_30m_cog.tif",
-    "lst": COGS_DIR / "mysuru_lst_2024_30m_cog.tif",
-    "hotspots": COGS_DIR / "mysuru_lst_2024_30m_cog.tif",
-    "zones": COGS_DIR / "mysuru_suhi_zones_approx_30m_cog.tif",
-    "ndvi": COGS_DIR / "mysuru_ndvi_10m_cog.tif",
-    "ndbi": COGS_DIR / "mysuru_ndbi_10m_cog.tif",
-    "ndwi": COGS_DIR / "mysuru_ndwi_10m_cog.tif",
-    "elevation": COGS_DIR / "mysuru_elevation_srtm_30m_cog.tif",
-    "purity": COGS_DIR / "mysuru_purity_v3_30m_cog.tif",
-}
+from backend.cog_store import GDAL_CLOUD_ENV, get_cog_uri
 
 
 @lru_cache(maxsize=1)
@@ -105,20 +90,33 @@ def render_tile_png(
     y: int,
     threshold: float | None = None,
 ) -> bytes:
-    path = LAYER_FILES.get(layer)
-    if path is None or not path.exists():
-        raise FileNotFoundError(f"Layer '{layer}' master COG not found")
+    uri = get_cog_uri(layer, prefer_web=True)
 
     is_cat = layer in ("landcover", "landcover_30m", "zones")
     resamp = "nearest" if is_cat else "bilinear"
 
+    is_uint8_sat = False
+    scale_f = 1.0
+    offset_f = 0.0
+    src_nodata = None
+
     try:
-        with Reader(str(path)) as src:
-            if layer == "satellite":
-                # B4 (band 3), B3 (band 2), B2 (band 1)
-                img = src.tile(x, y, z, indexes=(3, 2, 1), resampling_method=resamp)
-            else:
-                img = src.tile(x, y, z, indexes=(1,), resampling_method=resamp)
+        with rasterio.Env(**GDAL_CLOUD_ENV):
+            with Reader(uri) as src:
+                ds_dtype = str(src.dataset.dtypes[0]) if src.dataset.dtypes else ""
+                src_nodata = src.dataset.nodata
+                if src.dataset.scales and src.dataset.scales[0] is not None:
+                    scale_f = float(src.dataset.scales[0])
+                if src.dataset.offsets and src.dataset.offsets[0] is not None:
+                    offset_f = float(src.dataset.offsets[0])
+                if layer == "satellite":
+                    if ds_dtype == "uint8":
+                        is_uint8_sat = True
+                        img = src.tile(x, y, z, indexes=(1, 2, 3), resampling_method=resamp)
+                    else:
+                        img = src.tile(x, y, z, indexes=(3, 2, 1), resampling_method=resamp)
+                else:
+                    img = src.tile(x, y, z, indexes=(1,), resampling_method=resamp)
     except TileOutsideBounds:
         return _transparent_tile_png()
 
@@ -130,13 +128,19 @@ def render_tile_png(
     rgba = np.zeros((h, w, 4), dtype=np.uint8)
 
     if layer == "satellite":
-        # Sentinel-2 reflectance [0, 0.30] with gentle gamma 1.15
-        rgb = np.transpose(data, (1, 2, 0)).astype(np.float32)
-        valid_sat = valid & np.all(np.isfinite(rgb) & (rgb > -9000.0), axis=2) & (np.sum(np.abs(rgb), axis=2) > 0.0)
-        scaled = np.clip(rgb / 0.30, 0.0, 1.0)
-        scaled = np.power(scaled, 1.0 / 1.15)
-        rgba[..., :3] = (scaled * 255.0).astype(np.uint8)
-        rgba[..., 3] = np.where(valid_sat, 255, 0).astype(np.uint8)
+        if is_uint8_sat:
+            rgb = np.transpose(data, (1, 2, 0)).astype(np.uint8)
+            valid_sat = valid & (np.sum(rgb, axis=2) > 0)
+            rgba[..., :3] = rgb
+            rgba[..., 3] = np.where(valid_sat, 255, 0).astype(np.uint8)
+        else:
+            # Sentinel-2 reflectance [0, 0.30] with gentle gamma 1.15
+            rgb = np.transpose(data, (1, 2, 0)).astype(np.float32)
+            valid_sat = valid & np.all(np.isfinite(rgb) & (rgb > -9000.0), axis=2) & (np.sum(np.abs(rgb), axis=2) > 0.0)
+            scaled = np.clip(rgb / 0.30, 0.0, 1.0)
+            scaled = np.power(scaled, 1.0 / 1.15)
+            rgba[..., :3] = (scaled * 255.0).astype(np.uint8)
+            rgba[..., 3] = np.where(valid_sat, 255, 0).astype(np.uint8)
     elif layer in ("landcover", "landcover_30m"):
         arr = data[0]
         valid_lc = valid & (arr != 255)
@@ -173,8 +177,11 @@ def render_tile_png(
         rgba[hot, 2] = 35
         rgba[hot, 3] = 215
     elif layer in ("ndvi", "ndbi", "ndwi", "elevation", "purity"):
-        arr = data[0].astype(np.float32)
-        valid_f = valid & np.isfinite(arr)
+        raw = data[0].astype(np.float32)
+        valid_f = valid & np.isfinite(raw)
+        if src_nodata is not None:
+            valid_f &= (raw != float(src_nodata))
+        arr = raw * scale_f + offset_f if (scale_f != 1.0 or offset_f != 0.0) else raw
         if layer == "ndvi":
             norm = (arr - (-0.2)) / (0.8 - (-0.2))
             stops = NDVI_STOPS

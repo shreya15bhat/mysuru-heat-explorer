@@ -23,8 +23,9 @@ from rasterio.mask import mask as rio_mask
 from shapely.geometry import Point, shape
 from shapely.ops import transform as shp_transform
 
+from backend.cog_store import GDAL_CLOUD_ENV, get_cog_uri
+
 ROOT = Path(__file__).resolve().parent.parent
-COGS_DIR = ROOT / "data" / "processed" / "cogs"
 
 CLASS_NAMES = {0: "Water", 1: "Vegetation", 2: "Built-up", 3: "Bare Soil"}
 ZONE_NAMES = {
@@ -35,31 +36,36 @@ ZONE_NAMES = {
 _TO_UTM43N = Transformer.from_crs("EPSG:4326", "EPSG:32643", always_xy=True)
 
 
-def _sample_single(path: Path, x: float, y: float, band: int = 1) -> float | None:
-    with rasterio.open(path) as src:
-        if not (src.bounds.left <= x <= src.bounds.right and src.bounds.bottom <= y <= src.bounds.top):
-            return None
-        val = list(src.sample([(x, y)], indexes=band))[0][0]
-        nd = src.nodata
-        if nd is not None and val == nd:
-            return None
-        if isinstance(val, (float, np.floating)) and not math.isfinite(float(val)):
-            return None
-        return float(val)
+def _sample_single(uri: str, x: float, y: float, band: int = 1) -> float | None:
+    with rasterio.Env(**GDAL_CLOUD_ENV):
+        with rasterio.open(uri) as src:
+            if not (src.bounds.left <= x <= src.bounds.right and src.bounds.bottom <= y <= src.bounds.top):
+                return None
+            val = list(src.sample([(x, y)], indexes=band))[0][0]
+            nd = src.nodata
+            if nd is not None and float(val) == float(nd):
+                return None
+            if isinstance(val, (float, np.floating)) and not math.isfinite(float(val)):
+                return None
+            fval = float(val)
+            if src.scales and src.scales[0] is not None and float(src.scales[0]) != 1.0:
+                offset = float(src.offsets[0]) if (src.offsets and src.offsets[0] is not None) else 0.0
+                fval = fval * float(src.scales[0]) + offset
+            return fval
 
 
 def query_pixel(lat: float, lon: float) -> dict[str, Any]:
     """Point-in-pixel containment query across native EPSG:32643 COGs."""
     x, y = _TO_UTM43N.transform(lon, lat)
 
-    lc10_val = _sample_single(COGS_DIR / "mysuru_landcover_v3_10m_cog.tif", x, y)
-    lc30_val = _sample_single(COGS_DIR / "mysuru_landcover_v3_30m_cog.tif", x, y)
-    lst_val = _sample_single(COGS_DIR / "mysuru_lst_2024_30m_cog.tif", x, y)
-    ndvi_val = _sample_single(COGS_DIR / "mysuru_ndvi_10m_cog.tif", x, y)
-    ndbi_val = _sample_single(COGS_DIR / "mysuru_ndbi_10m_cog.tif", x, y)
-    ndwi_val = _sample_single(COGS_DIR / "mysuru_ndwi_10m_cog.tif", x, y)
-    elev_val = _sample_single(COGS_DIR / "mysuru_elevation_srtm_30m_cog.tif", x, y)
-    zone_val = _sample_single(COGS_DIR / "mysuru_suhi_zones_approx_30m_cog.tif", x, y)
+    lc10_val = _sample_single(get_cog_uri("landcover"), x, y)
+    lc30_val = _sample_single(get_cog_uri("landcover_30m"), x, y)
+    lst_val = _sample_single(get_cog_uri("lst"), x, y)
+    ndvi_val = _sample_single(get_cog_uri("ndvi"), x, y)
+    ndbi_val = _sample_single(get_cog_uri("ndbi"), x, y)
+    ndwi_val = _sample_single(get_cog_uri("ndwi"), x, y)
+    elev_val = _sample_single(get_cog_uri("elevation"), x, y)
+    zone_val = _sample_single(get_cog_uri("zones"), x, y)
 
     # Note: SRTM raw raster has nodata=None and 0 outside Mysuru mask when lc30 is nodata
     if lc30_val is None and lc10_val is None:
@@ -92,8 +98,9 @@ def query_pixel(lat: float, lon: float) -> dict[str, Any]:
 
 def compute_hotspots(mode: str = "threshold", value: float = 43.0) -> dict[str, Any]:
     """Compute hotspot area and % from mysuru_lst_2024_30m_cog.tif."""
-    with rasterio.open(COGS_DIR / "mysuru_lst_2024_30m_cog.tif") as src:
-        lst = src.read(1)
+    with rasterio.Env(**GDAL_CLOUD_ENV):
+        with rasterio.open(get_cog_uri("lst")) as src:
+            lst = src.read(1)
     valid = lst[(lst != -9999.0) & np.isfinite(lst)]
     total_valid = int(valid.size)
 
@@ -136,27 +143,29 @@ def compute_polygon_stats(geojson_geom: dict[str, Any]) -> dict[str, Any]:
 
     # Mask 30 m LST
     lst_vals = np.array([], dtype=np.float32)
-    with rasterio.open(COGS_DIR / "mysuru_lst_2024_30m_cog.tif") as s_lst:
-        try:
-            out_lst, _ = rio_mask(s_lst, [geom_utm], crop=True, filled=True, nodata=-9999.0)
-            arr = out_lst[0]
-            lst_vals = arr[(arr != -9999.0) & np.isfinite(arr)]
-        except ValueError:
-            lst_vals = np.array([], dtype=np.float32)
+    with rasterio.Env(**GDAL_CLOUD_ENV):
+        with rasterio.open(get_cog_uri("lst")) as s_lst:
+            try:
+                out_lst, _ = rio_mask(s_lst, [geom_utm], crop=True, filled=True, nodata=-9999.0)
+                arr = out_lst[0]
+                lst_vals = arr[(arr != -9999.0) & np.isfinite(arr)]
+            except ValueError:
+                lst_vals = np.array([], dtype=np.float32)
 
     # Mask 10 m Land Cover
     lc_counts = {name: 0 for name in CLASS_NAMES.values()}
     total_lc_valid = 0
-    with rasterio.open(COGS_DIR / "mysuru_landcover_v3_10m_cog.tif") as s_lc:
-        try:
-            out_lc, _ = rio_mask(s_lc, [geom_utm], crop=True, filled=True, nodata=255)
-            lc_arr = out_lc[0]
-            valid_lc = lc_arr[lc_arr != 255]
-            total_lc_valid = int(valid_lc.size)
-            for cid, cname in CLASS_NAMES.items():
-                lc_counts[cname] = int(np.sum(valid_lc == cid))
-        except ValueError:
-            pass
+    with rasterio.Env(**GDAL_CLOUD_ENV):
+        with rasterio.open(get_cog_uri("landcover")) as s_lc:
+            try:
+                out_lc, _ = rio_mask(s_lc, [geom_utm], crop=True, filled=True, nodata=255)
+                lc_arr = out_lc[0]
+                valid_lc = lc_arr[lc_arr != 255]
+                total_lc_valid = int(valid_lc.size)
+                for cid, cname in CLASS_NAMES.items():
+                    lc_counts[cname] = int(np.sum(valid_lc == cid))
+            except ValueError:
+                pass
 
     dominant = max(lc_counts.items(), key=lambda kv: kv[1])[0] if total_lc_valid > 0 else "No data"
     breakdown = [
