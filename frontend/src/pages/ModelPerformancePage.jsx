@@ -23,7 +23,7 @@ import {
   YAxis,
 } from "recharts";
 import DownloadControls from "../components/DownloadControls";
-import { apiUrl } from "../config/api";
+import { apiUrl, parseJsonResponse } from "../config/api";
 import ValidationMap from "../components/ValidationMap";
 import { useProjectData } from "../context/DataContext";
 
@@ -207,7 +207,7 @@ export default function ModelPerformancePage() {
 
   useEffect(() => {
     fetch(apiUrl("/api/validation-points"))
-      .then((r) => (r.ok ? r.json() : null))
+      .then((r) => parseJsonResponse(r, "Validation points API"))
       .then((d) => {
         if (d?.points) setValPoints(d.points);
       })

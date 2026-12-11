@@ -13,7 +13,7 @@ import {
 } from "recharts";
 import HeatMap from "../components/HeatMap";
 import { useProjectData } from "../context/DataContext";
-import { apiUrl } from "../config/api";
+import { apiUrl, parseJsonResponse } from "../config/api";
 
 const TOOLTIP_STYLE = {
   backgroundColor: "#291C17",
@@ -95,8 +95,7 @@ function LocationSearchCard({
         const resp = await fetch(apiUrl(`/api/geocode?q=${encodeURIComponent(trimmed)}&fast=1`), {
           signal: controller.signal,
         });
-        if (!resp.ok) return;
-        const json = await resp.json();
+        const json = await parseJsonResponse(resp, "Geocode API");
         const items = json.results || [];
         if (cacheRef.current.size > 100) cacheRef.current.clear();
         cacheRef.current.set(key, items);
@@ -148,9 +147,11 @@ function LocationSearchCard({
             resolved.rawText || resolved.name
           )}`)
         );
-        if (resp.ok) {
-          const json = await resp.json();
+        try {
+          const json = await parseJsonResponse(resp, "Geocode resolve API");
           if (json?.result) resolved = json.result;
+        } catch {
+          // Ignore transient resolution error
         }
       } finally {
         setSearching(false);
@@ -189,8 +190,7 @@ function LocationSearchCard({
     setNotice(null);
     try {
       const resp = await fetch(apiUrl(`/api/geocode?q=${encodeURIComponent(trimmed)}`));
-      if (!resp.ok) return;
-      const json = await resp.json();
+      const json = await parseJsonResponse(resp, "Geocode API");
       const items = json.results || [];
       setResults(items);
       if (items.length === 1) {
@@ -202,6 +202,9 @@ function LocationSearchCard({
         setOpen(true);
         setNotice("No matching places found");
       }
+    } catch {
+      setOpen(true);
+      setNotice("Unable to search locations right now");
     } finally {
       setSearching(false);
     }
@@ -419,8 +422,7 @@ export default function CompareLocationsPage() {
     }
     try {
       const resp = await fetch(apiUrl(`/api/pixel?lat=${lat}&lon=${lon}`));
-      if (!resp.ok) throw new Error(`API error (${resp.status})`);
-      const data = await resp.json();
+      const data = await parseJsonResponse(resp, "Pixel API");
       if (opts.preferredName && !data.area_name) {
         data.area_name = opts.preferredName;
       }

@@ -1,5 +1,5 @@
 import React, { createContext, useContext, useEffect, useState } from "react";
-import { apiUrl } from "../config/api";
+import { apiUrl, parseJsonResponse } from "../config/api";
 
 const DataContext = createContext(null);
 
@@ -42,20 +42,31 @@ export function DataProvider({ children }) {
         fetchWithRetry(apiUrl("/api/zones")),
         fetchWithRetry(apiUrl("/api/downloads/list")),
       ]);
-      if (!sumRes.ok) throw new Error(`API error (${sumRes.status})`);
-      const sumJson = await sumRes.json();
+      const sumJson = await parseJsonResponse(sumRes, "Summary API");
       setSummary(sumJson.data);
       setDataSources(sumJson.data_sources);
-      if (bndRes.ok) setBoundary(await bndRes.json());
-      if (znRes.ok) setZones(await znRes.json());
-      if (dlRes.ok) {
-        const dlJson = await dlRes.json();
+      if (bndRes.ok) {
+        try {
+          setBoundary(await parseJsonResponse(bndRes, "Boundary API"));
+        } catch {
+          // Boundary optional if malformed
+        }
+      }
+      if (znRes.ok) {
+        try {
+          setZones(await parseJsonResponse(znRes, "Zones API"));
+        } catch {
+          // Zones optional if malformed
+        }
+      }
+      try {
+        const dlJson = await parseJsonResponse(dlRes, "Downloads API");
         const verified = (dlJson.items || []).filter(
           (item) => item && item.filename && item.url && Number(item.size_bytes) > 0
         );
         setDownloads(verified);
-      } else {
-        setDownloadsError(`Downloads unavailable (${dlRes.status})`);
+      } catch (dlErr) {
+        setDownloadsError(dlErr.message || `Downloads unavailable (${dlRes.status})`);
       }
     } catch (err) {
       setError(err.message || "Unable to reach data service");

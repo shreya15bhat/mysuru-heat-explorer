@@ -13,7 +13,7 @@ import {
 import DownloadControls from "../components/DownloadControls";
 import HeatMap from "../components/HeatMap";
 import { useProjectData } from "../context/DataContext";
-import { apiUrl } from "../config/api";
+import { apiUrl, parseJsonResponse } from "../config/api";
 
 const TOOLTIP_STYLE = {
   backgroundColor: "#291C17",
@@ -44,7 +44,7 @@ export default function HotspotAnalysisPage() {
 
   useEffect(() => {
     fetch(apiUrl("/api/hotspot-context"))
-      .then((r) => (r.ok ? r.json() : null))
+      .then((r) => parseJsonResponse(r, "Hotspot context API"))
       .then((d) => {
         if (d) setAreaContext(d);
       })
@@ -55,8 +55,7 @@ export default function HotspotAnalysisPage() {
     const reqId = ++selectReqRef.current;
     try {
       const resp = await fetch(apiUrl(`/api/pixel?lat=${lat}&lon=${lon}`));
-      if (!resp.ok) return;
-      const data = await resp.json();
+      const data = await parseJsonResponse(resp, "Pixel API");
       if (reqId === selectReqRef.current) {
         setSelectedPoint(data);
       }
@@ -71,7 +70,7 @@ export default function HotspotAnalysisPage() {
     const val = mode === "threshold" ? thresholdVal : percentileVal;
     const timer = setTimeout(() => {
       fetch(apiUrl(`/api/hotspots?mode=${mode}&value=${encodeURIComponent(val)}`))
-        .then((r) => (r.ok ? r.json() : null))
+        .then((r) => parseJsonResponse(r, "Hotspots API"))
         .then((d) => {
           if (!cancelled && d) setHotspotStats(d);
         })

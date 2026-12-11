@@ -4,7 +4,7 @@ import { AlertTriangle, ArrowLeft, Eye, EyeOff, Info } from "lucide-react";
 import DownloadControls from "./DownloadControls";
 import HeatMap from "./HeatMap";
 import { useProjectData } from "../context/DataContext";
-import { apiUrl } from "../config/api";
+import { apiUrl, parseJsonResponse } from "../config/api";
 
 /**
  * Reusable page layout for all 8 individual layer detail views (/map/layer/:layerId).
@@ -37,8 +37,7 @@ export default function LayerDetailLayout({
     if (disablePixelSampling) return;
     try {
       const resp = await fetch(apiUrl(`/api/pixel?lat=${lat}&lon=${lon}`));
-      if (!resp.ok) return;
-      const data = await resp.json();
+      const data = await parseJsonResponse(resp, "Pixel API");
       setPointA(data);
     } catch {
       // Transient click error ignored

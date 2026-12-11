@@ -18,7 +18,7 @@ import {
   AlertTriangle,
 } from "lucide-react";
 import MapLegend from "./MapLegend";
-import { apiUrl } from "../config/api";
+import { apiUrl, parseJsonResponse } from "../config/api";
 
 function haversineMeters(a, b) {
   const R = 6371000;
@@ -176,7 +176,7 @@ export default function HeatMap({
             headers: { "Content-Type": "application/json" },
             body: JSON.stringify({ geometry: gj.geometry }),
           });
-          const data = await resp.json();
+          const data = await parseJsonResponse(resp, "Polygon stats API");
           onPolyRef.current({ loading: false, stats: data });
         } catch (err) {
           onPolyRef.current({ loading: false, error: err.message });
@@ -618,8 +618,7 @@ export default function HeatMap({
         const resp = await fetch(apiUrl(`/api/geocode?q=${encodeURIComponent(trimmed)}&fast=1`), {
           signal: controller.signal,
         });
-        if (!resp.ok) return;
-        const json = await resp.json();
+        const json = await parseJsonResponse(resp, "Geocode API");
         const items = json.results || [];
         if (searchCacheRef.current.size > 100) searchCacheRef.current.clear();
         searchCacheRef.current.set(key, items);
@@ -672,11 +671,13 @@ export default function HeatMap({
         const resp = await fetch(
           apiUrl(`/api/geocode/resolve?magic_key=${encodeURIComponent(resolved.magicKey)}&text=${encodeURIComponent(resolved.rawText || resolved.name)}`)
         );
-        if (resp.ok) {
-          const json = await resp.json();
+        try {
+          const json = await parseJsonResponse(resp, "Geocode resolve API");
           if (json?.result) {
             resolved = json.result;
           }
+        } catch {
+          // Keep unresolved suggestion if lookup fails transiently
         }
       } finally {
         setSearching(false);
@@ -744,8 +745,7 @@ export default function HeatMap({
     setSearchNotice(null);
     try {
       const resp = await fetch(apiUrl(`/api/geocode?q=${encodeURIComponent(trimmed)}`));
-      if (!resp.ok) return;
-      const json = await resp.json();
+      const json = await parseJsonResponse(resp, "Geocode API");
       const items = json.results || [];
       setSearchResults(items);
       if (items.length === 1) {
@@ -757,6 +757,9 @@ export default function HeatMap({
         setDropdownOpen(true);
         setSearchNotice("No matching places found");
       }
+    } catch {
+      setDropdownOpen(true);
+      setSearchNotice("Unable to search locations right now");
     } finally {
       setSearching(false);
     }

@@ -4,7 +4,7 @@ import { Columns, Flame, Layers, MapPin, X } from "lucide-react";
 import HeatMap from "../components/HeatMap";
 import LayerSelectorModal from "../components/LayerSelectorModal";
 import { useProjectData } from "../context/DataContext";
-import { apiUrl } from "../config/api";
+import { apiUrl, parseJsonResponse } from "../config/api";
 
 export default function MapExplorerPage() {
   const navigate = useNavigate();
@@ -17,8 +17,7 @@ export default function MapExplorerPage() {
   const handleSelectLocation = async (lat, lon) => {
     try {
       const resp = await fetch(apiUrl(`/api/pixel?lat=${lat}&lon=${lon}`));
-      if (!resp.ok) return;
-      const data = await resp.json();
+      const data = await parseJsonResponse(resp, "Pixel API");
       setPointA(data);
     } catch {
       // Transient error ignored; user can click again
