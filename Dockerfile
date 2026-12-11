@@ -9,10 +9,16 @@ ENV PYTHONDONTWRITEBYTECODE=1 \
 
 WORKDIR /app
 
+# Install runtime system library required by Rasterio/GDAL wheels on python:3.11-slim
+RUN apt-get update && apt-get install -y --no-install-recommends \
+    libexpat1 \
+    && rm -rf /var/lib/apt/lists/*
+
 # Install Python dependencies (rasterio/rio-tiler wheels ship GDAL/PROJ with ZSTD/WEBP/CURL)
 COPY backend/requirements.txt ./backend/requirements.txt
 RUN pip install --no-cache-dir --upgrade pip && \
-    pip install --no-cache-dir -r backend/requirements.txt
+    pip install --no-cache-dir -r backend/requirements.txt && \
+    python -c "import rasterio, rio_tiler, shapely, pyproj, matplotlib, reportlab, fastapi"
 
 # Copy backend code, lightweight processed metadata/GeoJSONs, CSVs, and provenance JSON
 COPY backend ./backend
