@@ -318,12 +318,23 @@ export default function HeatMap({
         zIndex: zIdx,
       });
       tl.on("loading", () => setTilesLoading(true));
-      tl.on("load", () => setTilesLoading(false));
+      tl.on("load", () => {
+        setTilesLoading(false);
+        if (errCount === 0) setTileError(null);
+      });
+      tl.on("tileload", () => {
+        errCount = 0;
+        setTileError(null);
+      });
       tl.on("tileerror", () => {
         errCount += 1;
         setTilesLoading(false);
         if (errCount >= 2) {
-          setTileError(`Tile server unavailable for layer "${layerName}". Verify backend is running on port 8010.`);
+          setTileError(
+            import.meta.env.PROD
+              ? `Tile server temporarily unavailable for layer "${layerName}". The backend service may be waking up or busy.`
+              : `Tile server unavailable for layer "${layerName}". Verify backend is running on port 8010.`
+          );
         }
       });
       return tl;
